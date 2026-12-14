@@ -65,7 +65,7 @@ The main analysis uses only the mice in which all 8 areas pass the 20-unit cutof
 
 ## Before running
 
-- Notebook 16 needs each mouse's information onsets (saved by notebook 05) and response onsets (saved by notebook 13). They are in `data/derived/` on this Mac (rerun 2026-12-14, identical to the committed outputs); on a fresh machine, run notebooks 04, 05 and 13 first.
+- Notebook 16 needs each mouse's information onsets (saved by notebook 05) and response onsets (saved by notebook 13). They are in `data/derived/` on this Mac (notebook 13 rerun 2026-12-14 with the response-onset line set from the data, matching the committed notebook); on a fresh machine, run notebooks 04, 05 and 13 first.
 - Run with `OPENBLAS_CORETYPE=Haswell` if numpy's matrix-multiply check fails (see Setup in the README). The check never fails on Apple Silicon.
 
 ## Open design points
