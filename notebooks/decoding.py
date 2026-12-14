@@ -10,6 +10,7 @@ from project import DERIVED_DIR
 N_IMAGES = 118
 CHANCE = 1 / N_IMAGES
 N_FOLDS = 5
+SLOT_S = 0.2502  # one image lasts 250.2 ms (notebook 07)
 
 
 def load_cumulative(session_id):
@@ -27,6 +28,22 @@ def load_cumulative(session_id):
     return cumulative, window_ms, image, data["area"], round_robin_folds(image)
 
 
+def images_back(image, block, onset):
+    """How many image slots ago the same image was last shown in the same block; NaN for its first showing there (notebook 14)."""
+    back = np.full(len(image), np.nan)
+    last = {}
+    for i, key in enumerate(zip(image, block)):
+        if key in last:
+            back[i] = np.round((onset[i] - last[key]) / SLOT_S)
+        last[key] = onset[i]
+    return back
+
+
+def follows_image(onset):
+    """True where another image was on the screen just before, with no blank or block break in between (notebook 14)."""
+    return np.r_[False, np.isclose(np.diff(onset), SLOT_S, atol=0.005)]
+
+
 def round_robin_folds(labels):
     """Fold (0..4) per showing: the nth showing of each label goes to fold n % 5, so every fold holds each label about equally often."""
     return pd.Series(labels).groupby(labels).cumcount().values % N_FOLDS
@@ -39,8 +56,13 @@ def nearest_centroid_accuracy(X, y, fold, picks=None):
     unit-index arrays), each pick is decoded on its own units and the result is picks x windows. Z-scores and
     centroids are per unit, so they are computed once for all units and shared by the picks.
     """
+    return nearest_centroid_correct(X, y, fold, picks).mean(axis=-1)
+
+
+def nearest_centroid_correct(X, y, fold, picks=None):
+    """Like nearest_centroid_accuracy, but whether each showing was named correctly: windows x showings, or picks x windows x showings."""
     unit_sets = [np.arange(X.shape[2])] if picks is None else picks
-    correct = np.zeros((len(unit_sets), X.shape[1]))
+    correct = np.zeros((len(unit_sets), X.shape[1], len(y)), dtype=bool)
     for f in np.unique(fold):
         train, test = fold != f, fold == f
         mean, sd = X[train].mean(axis=0), X[train].std(axis=0)
@@ -52,9 +74,8 @@ def nearest_centroid_accuracy(X, y, fold, picks=None):
             c = centroids[:, :, units]
             # Squared distance = |z|^2 - 2 z.c + |c|^2. |z|^2 is the same for every centroid, so it can't change the closest one.
             score = (c ** 2).sum(axis=2)[:, None, :] - 2 * Z_test[:, :, units] @ np.ascontiguousarray(c.transpose(0, 2, 1))
-            correct[p] += (score.argmin(axis=2) == y[test]).sum(axis=1)  # score is windows x test showings x images
-    accuracy = correct / len(y)
-    return accuracy[0] if picks is None else accuracy
+            correct[p][:, test] = score.argmin(axis=2) == y[test]  # score is windows x test showings x images
+    return correct[0] if picks is None else correct
 
 
 def logistic_accuracy(X, y, fold, C):
@@ -76,12 +97,17 @@ def logistic_accuracy(X, y, fold, C):
 
 
 def sustained_onset(curve, threshold, window_ms):
-    """Time of the first window from which the curve stays at or above the threshold to the end, or NaN if the last window is below."""
-    below = curve < threshold
-    if below[-1]:
-        return np.nan
-    first_kept = len(curve) - np.argmax(below[::-1]) if below.any() else 0  # the window after the last one below
-    return float(window_ms[first_kept])
+    """Time of the first window from which the curve stays at or above the threshold to the end, or NaN if the last window is below.
+
+    curve may also hold many curves (last axis = windows); then the result has one onset per curve. A curve that is all NaN
+    (an area left out) gets the first window, not NaN, so callers mask left-out areas themselves, as session_onsets does.
+    """
+    below = np.asarray(curve) < threshold
+    after_last_below = below.shape[-1] - np.argmax(below[..., ::-1], axis=-1)  # the window after the last one below
+    first_kept = np.where(below.any(axis=-1), after_last_below, 0)
+    # np.where computes both outcomes, so the clamp keeps the unused index in range for curves whose last window is below.
+    onset = np.where(below[..., -1], np.nan, np.asarray(window_ms, float)[np.minimum(first_kept, below.shape[-1] - 1)])
+    return float(onset) if onset.ndim == 0 else onset
 
 
 def session_onsets(accuracy, threshold, window_ms):

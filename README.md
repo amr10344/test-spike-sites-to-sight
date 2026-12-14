@@ -49,5 +49,6 @@ Then open `notebooks/01_check_session.ipynb`. The first run downloads about 2.2 
 - `notebooks/12_flash_latency.ipynb`: experiment 2, part 1: response latency and spike-timing jitter to full-field flashes, per area and per unit; checks against Siegle et al. (2021); writes `figures/fig2ab.pdf` and `.png`
 - `notebooks/13_response_gap.ipynb`: experiment 2, part 2: response onset to natural images per unit and area, the gap to experiment 1's information onset within each mouse, and Figure 2C (`figures/fig2c.pdf` and `.png`)
 - `notebooks/14_repeat_size.ipynb`: experiment 3, part A: how much a recent repeat of the same image shrinks each area's early (30-80 ms) and late (80-250 ms) response, and how fast that fades with distance (τ); writes Figure 3A and 3B (`figures/fig3ab.pdf` and `.png`) (about 10 minutes)
+- `notebooks/15_repeat_timing.ipynb`: experiment 3, part B: whether a recent repeat (2 to 5 images back) makes the image readable sooner, against far showings of the same image as a matched baseline; writes Figure 3C (`figures/fig3c.pdf` and `.png`) (about 17 minutes)
 - `figures/`: figures for the paper and talk
 - `data/`: Allen cache and derived arrays (not tracked by git)
