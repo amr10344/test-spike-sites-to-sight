@@ -15,7 +15,7 @@ We ask how early after a natural image appears each part of the mouse visual sys
 
 1. **Decoding over time (core):** decoding accuracy against time after image onset, per area. Done: notebooks 03 to 11.
 2. **Latency and jitter:** when each area first fires after a flash, how much that varies, and how far image identity trails it. Done: notebooks 12 and 13.
-3. **Repeats:** whether seeing an image a few presentations earlier changes response size (part A) and decoding timing (part B), plus a replication of Fritsche et al. (2022) with static gratings (part C). Parts A and B done (notebooks 14 and 15); part C next.
+3. **Repeats:** whether seeing an image a few presentations earlier changes response size (part A) and decoding timing (part B), plus a replication of Fritsche et al. (2022) with static gratings (part C, spec: `docs/experiment3c.md`). Parts A and B done (notebooks 14 and 15); part C next.
 4. **Pooled decoding (after experiment 3):** how well the image can be decoded at each moment from all the areas that are already online, compared with the same number of units from one area. Spec: `docs/experiment4.md`. Planned.
 5. **Simulated implant (add-on):** a modelled 60-electrode implant stimulating V1. Can the decoder read which image it tried to show, and how much do recording-based calibration and a decoder-judged stimulation code help? Spec: `docs/experiment5.md`. Planned.
 
@@ -36,6 +36,7 @@ Then open `notebooks/01_check_session.ipynb`. The first run downloads about 2.2 
 ## Layout
 
 - `environment.yml`: the conda environment
+- `docs/experiment3c.md`: plan for experiment 3, part C (gratings replication of Fritsche et al. 2022)
 - `docs/experiment4.md`: plan for experiment 4 (pooled decoding across online areas)
 - `docs/experiment5.md`: plan for experiment 5 (simulated implant, decoder as judge)
 - `notebooks/project.py`: settings the notebooks share (sessions, areas, cache location)
