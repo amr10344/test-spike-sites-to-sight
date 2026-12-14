@@ -55,7 +55,7 @@ The main analysis uses only the mice in which all 8 areas pass the 20-unit cutof
 
 ## Outputs
 
-- `notebooks/15_pooled_decoding.ipynb`: a short notebook.
+- `notebooks/16_pooled_decoding.ipynb`: a short notebook (15 is experiment 3, part B).
 - `figures/fig4_pooled.png`: accuracy against t for four curves, with chance and threshold lines, and the mean over mice with a spread. The curves are:
   - pooled, response-onset set
   - pooled, information-onset set
@@ -65,7 +65,7 @@ The main analysis uses only the mice in which all 8 areas pass the 20-unit cutof
 
 ## Before running
 
-- Notebook 15 needs each mouse's information onsets (saved by notebook 05) and response onsets (saved by notebook 13). On this Mac, `data/derived/` has only the spike counts and experiment 3's results so far. Run notebooks 04, 05 and 13 first.
+- Notebook 16 needs each mouse's information onsets (saved by notebook 05) and response onsets (saved by notebook 13). They are in `data/derived/` on this Mac (rerun 2026-12-14, identical to the committed outputs); on a fresh machine, run notebooks 04, 05 and 13 first.
 - Run with `OPENBLAS_CORETYPE=Haswell` if numpy's matrix-multiply check fails (see Setup in the README). The check never fails on Apple Silicon.
 
 ## Open design points

@@ -1,4 +1,4 @@
-"""Simple properties of the natural images, one number per image (or per pair of images). Notebook 15 explains each."""
+"""Simple properties of the natural images, one number per image (or per pair of images). Notebook A explains each."""
 import numpy as np
 from scipy import fft, ndimage
 
