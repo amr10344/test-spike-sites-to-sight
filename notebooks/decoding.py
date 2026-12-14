@@ -99,11 +99,13 @@ def logistic_accuracy(X, y, fold, C):
 def sustained_onset(curve, threshold, window_ms):
     """Time of the first window from which the curve stays at or above the threshold to the end, or NaN if the last window is below.
 
-    curve may also hold many curves (last axis = windows); then the result has one onset per curve.
+    curve may also hold many curves (last axis = windows); then the result has one onset per curve. A curve that is all NaN
+    (an area left out) gets the first window, not NaN, so callers mask left-out areas themselves, as session_onsets does.
     """
     below = np.asarray(curve) < threshold
     after_last_below = below.shape[-1] - np.argmax(below[..., ::-1], axis=-1)  # the window after the last one below
     first_kept = np.where(below.any(axis=-1), after_last_below, 0)
+    # np.where computes both outcomes, so the clamp keeps the unused index in range for curves whose last window is below.
     onset = np.where(below[..., -1], np.nan, np.asarray(window_ms, float)[np.minimum(first_kept, below.shape[-1] - 1)])
     return float(onset) if onset.ndim == 0 else onset
 
