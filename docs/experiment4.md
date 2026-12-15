@@ -1,6 +1,6 @@
 # Experiment 4: how decodable is the image, given which areas are online?
 
-Planned for after experiment 3. Spec written 2026-12-07.
+Planned for after experiment 3. Spec written 2026-12-07. Done 2026-12-15 in `notebooks/17_pooled_decoding.ipynb`, with the fixed-total control below added.
 
 ## Question
 
@@ -61,7 +61,7 @@ The main analysis uses only the mice in which all 8 areas pass the 20-unit cutof
   - pooled, information-onset set
   - unit-matched single area, V1
   - unit-matched single area, the best area in S(t)
-- `results/exp4_pooled_curves.csv`: what the demo reads. Columns: `mouse, t, curve, n_areas, n_units, median_acc`. `results/` is a new folder tracked by git. It is kept apart from `data/`, which git ignores.
+- `results/exp4_pooled_curves.csv`: what the demo reads. Columns: `mouse, t, curve, n_areas, n_units, median_acc`, plus `area` (the area a single-area curve used) and `threshold` (luck for that many units). Curve names end in `_response` or `_information`. `results/` is a new folder tracked by git. It is kept apart from `data/`, which git ignores.
 
 ## Before running
 
@@ -72,9 +72,16 @@ The main analysis uses only the mice in which all 8 areas pass the 20-unit cutof
 - **NaN means never online.** In the 3 qualifying mice every area has enough units, so a NaN onset means the area never reliably beat luck (or never responded); it never joins S(t). One such case exists: LP's information onset in 755434585.
 - **Recompute the luck threshold for each population size.** Notebook 05's shuffle null was built for 20 units. A pool of 20·|S| units, and each unit-matched control, needs its own shuffles, because luck's spread can change with the number of units.
 
+## Result (notebook 17)
+
+- With the total fixed at 40 units, the pool is behind 40 units from the best single online area (LGN or V1) in every mouse with an area online at every window from 60 ms (2 mice at 60 ms with information onsets), for both onset types: on average 1.5 points at 60 ms, 6 to 7 points at 250 ms.
+- The 20-units-per-area pool beats the best single area only from about 90 to 100 ms on, where every single-area control is capped (52 to 82 units against 120 to 160), so that is more units, not more areas.
+- Response and information onsets give nearly the same curves (LP never comes online by information onset in 755434585, so that mouse pools 7 areas instead of 8).
+- Logistic regression (follow-up, 40 units, information onsets, 5 windows, 10 draws, online areas only) gives the same answer, with a wider gap from 100 ms on: the pool is behind the better of LGN and V1 in every mouse at every window, by 1.5 points at 60 ms to 7.4 at 250 ms.
+
 ## Open design points
 
-- **The control runs out of units.** Every V1 recording in the 3 qualifying mice has fewer than 80 units (52, 75 and 51 in sessions 750749662, 755434585 and 756029989), and 80 is what a pool of 4 areas needs. In those sessions, the V1 control stops being unit-matched once 3 to 4 areas are online. Even the largest single area (142 units, LP in 750749662) runs out by 8 areas (160 units). The comparison is fair only while |S| is small. A fix to consider: add a second control at a fixed total, such as 40 units split evenly across S(t) against 40 units from one area. It stays matched at every t.
+- **The control runs out of units (resolved: the fixed 40-unit control was added).** Every V1 recording in the 3 qualifying mice has fewer than 80 units (52, 75 and 51 in sessions 750749662, 755434585 and 756029989), and 80 is what a pool of 4 areas needs. In those sessions, the V1 control stops being unit-matched once 3 to 4 areas are online. Even the largest single area (142 units, LP in 750749662) runs out by 8 areas (160 units). The comparison is fair only while |S| is small. Fix adopted: a second control at a fixed total of 40 units, split as evenly as possible across S(t), against 40 units from V1 and from the best online area with 40 or more units. It stays matched at every t, and it carries the main conclusion.
 - **Three mice is a thin spread.** The figure's spread across mice rests on n = 3.
 
 ## Caveats for the write-up (results or limitations)
