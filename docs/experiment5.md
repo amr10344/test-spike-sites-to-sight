@@ -83,7 +83,7 @@ After calibration, redraw a_k with 30% change and shift positions a further 1° 
 
 ## Outputs
 
-- `notebooks/17_implant_simulation.ipynb` (16 is experiment 4).
+- `notebooks/18_implant_simulation.ipynb` (17 is experiment 4).
 - `figures/fig5_implant.png`: accuracy for A to D, with chance, a shuffle-control bar and the upper-bound line; drift panel beside it.
 - `results/exp5_conditions.csv`: `condition, sigma, image, accuracy, median_rank`.
 - `results/exp5_image19.json`: for image #19, each condition's 60 currents c_k and true phosphene positions. The demo's live renderer draws the "current" panel from A and the "improved" panel from D.

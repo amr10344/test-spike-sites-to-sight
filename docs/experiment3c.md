@@ -1,6 +1,6 @@
 # Experiment 3, part C: gratings replication (Fritsche et al. 2022)
 
-Planned 2026-12-14. Notebook: `notebooks/16_gratings_repeat.ipynb`. Experiment 4 moves to notebook 17.
+Planned and done 2026-12-14; results in the notebook's "What this shows". Notebook: `notebooks/16_gratings_repeat.ipynb`. Experiment 4 moves to notebook 17.
 
 ## Why
 
@@ -12,7 +12,7 @@ If our pipeline finds their effect on their stimulus, then its findings on natur
 
 - **Conditions:** 6 orientations (0°, 30° … 150°) × 5 spatial frequencies (0.02 to 0.32 cycles per degree) × 4 phases = 120 conditions. Each condition is shown about 50 times, about 6,000 presentations in 3 blocks.
 - **Timing:** 250 ms each, back to back, like the natural images.
-- **Blank screens:** a blank (gray) screen comes about once every 25 gratings.
+- **Blank screens:** a blank (gray) screen comes about once every 31 gratings.
 
 ## What they did (the parts we copy)
 
@@ -32,7 +32,7 @@ ratio(n) = mean rate when the grating n back had the **same** orientation ÷ mea
 **Statistics**
 - Per area, test the log ratio against 0 at each n with a t-test across units. Correct over the 20 distances with Benjamini–Hochberg (false discovery rate 5%).
 
-**Decay over distance**, per area, fitted to the log of the mean ratio:
+**Decay over distance**, per area, fitted to the log of the geometric-mean ratio (the mean of the per-unit log ratios, the average the t-tests use):
 - *one exponential*: r(n) = 1 − a·e^(−(n−1)/τ)
 - *two exponentials*: a fast and a slow part, r(n) = 1 − a_fast·e^(−(n−1)/τ_fast) − a_slow·e^(−(n−1)/τ_slow)
 - Compare the two with an F-test. Get 95% CIs by bootstrapping units (1,000 refits).
