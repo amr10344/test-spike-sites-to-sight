@@ -12,12 +12,12 @@ If our pipeline finds their effect on their stimulus, then its findings on natur
 
 - **Conditions:** 6 orientations (0°, 30° … 150°) × 5 spatial frequencies (0.02 to 0.32 cycles per degree) × 4 phases = 120 conditions. Each condition is shown about 50 times, about 6,000 presentations in 3 blocks.
 - **Timing:** 250 ms each, back to back, like the natural images.
-- **Blank screens:** a blank (gray) screen comes about once every 31 gratings.
+- **Blank screens:** a blank (gray) screen comes about once every 31 presentations.
 
 ## What they did (the parts we copy)
 
 **Units**
-- AllenSDK's default quality filters, the same ones `main` already uses.
+- AllenSDK's default quality filters, the same ones notebook 02 uses.
 - *Visually responsive*: the firing rate over 0–250 ms at the unit's best orientation must be above 5 spikes/s, and more than 1 SD above its rate on the gray screen.
 - All orientations are analysed. No unit is selected by its preferred orientation.
 
