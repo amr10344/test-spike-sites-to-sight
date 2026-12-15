@@ -74,8 +74,8 @@ The main analysis uses only the mice in which all 8 areas pass the 20-unit cutof
 
 ## Result (notebook 17)
 
-- With the total fixed at 40 units, the pool is behind 40 units from the best single online area (LGN or V1) in every mouse with an area online at every window from 60 ms (2 mice at 60 ms with information onsets), for both onset types: on average 1.5 points at 60 ms, 6 to 7 points at 250 ms.
-- The 20-units-per-area pool beats the best single area only from about 90 to 100 ms on, where every single-area control is capped (52 to 82 units against 120 to 160), so that is more units, not more areas.
+- With the total fixed at 40 units, the pool is behind 40 units from the best single online area (LGN or V1) in every mouse with an area online at every window from 60 ms (2 mice at 60 ms with information onsets), for both onset types: on average 1.5 to 1.6 points at 60 ms, 6 to 7 points at 250 ms.
+- The 20-units-per-area pool beats the best single area only from 100 ms on (in 2 of 3 mice at 90 ms), where every single-area control is capped (52 to 82 units against 120 to 160), so that is more units, not more areas.
 - Response and information onsets give nearly the same curves (LP never comes online by information onset in 755434585, so that mouse pools 7 areas instead of 8).
 - Logistic regression (follow-up, 40 units, information onsets, 5 windows, 10 draws, online areas only) gives the same answer, with a wider gap from 100 ms on: the pool is behind the better of LGN and V1 in every mouse at every window, by 1.5 points at 60 ms to 7.4 at 250 ms.
 
