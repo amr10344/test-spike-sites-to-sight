@@ -1,6 +1,6 @@
 # Experiment 5: could a simulated implant make V1 "say" the right image?
 
-Planned add-on, after experiment 4. Spec written 2026-12-14. Section 1 (data) done 2026-12-15 in notebook 18. It feeds the "implant improvements" view of the demo page.
+Planned add-on, after experiment 4. Spec written 2026-12-14. Sections 1 (data) and 2 (implant, true brain, calibration) done 2026-12-15 in notebook 18. It feeds the "implant improvements" view of the demo page.
 
 ## Question
 
