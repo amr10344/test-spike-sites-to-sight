@@ -67,7 +67,7 @@ The main analysis uses only the mice in which all 8 areas pass the 20-unit cutof
 
 - Notebook 16 needs each mouse's information onsets (saved by notebook 05) and response onsets (saved by notebook 13). They are in `data/derived/` on this Mac (notebook 13 rerun 2026-12-14 with the response-onset line set from the data, matching the committed notebook); on a fresh machine, run notebooks 04, 05 and 13 first.
 - Run with `OPENBLAS_CORETYPE=Haswell` if numpy's matrix-multiply check fails (see Setup in the README). The check never fails on Apple Silicon.
-- Notebooks 04 and 13 read notebook 02's spike counts, so on a fresh machine run 02 before them.
+- Notebooks 04, 05 and 13 read notebook 02's spike counts, so on a fresh machine run 02 before them.
 - **Which onsets:** information onset is `session_onset` in `e1_onsets_all_sessions.npz` (notebook 05, the strict level); response onset is `session_response_onset` in `e2_response_gap.npz` (notebook 13). Both are sessions × areas, in `project.AREAS` order.
 - **NaN means never online.** In the 3 qualifying mice every area has enough units, so a NaN onset means the area never reliably beat luck (or never responded); it never joins S(t). One such case exists: LP's information onset in 755434585.
 - **Recompute the luck threshold for each population size.** Notebook 05's shuffle null was built for 20 units. A pool of 20·|S| units, and each unit-matched control, needs its own shuffles, because luck's spread can change with the number of units.

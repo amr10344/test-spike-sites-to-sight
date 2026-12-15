@@ -8,7 +8,7 @@ We ask how early after a natural image appears each part of the mouse visual sys
 - **D:** We measure how accurately a decoder identifies which of 118 natural images was shown (y), using spikes from only the first t milliseconds after the image appears (x, from 10 to 250 ms). We do this separately for the thalamus (LGN, LP) and six visual cortex areas, in Allen Neuropixels recordings.
 - **A:** Assumption: if visual areas work like a relay, an area can only know what's on screen after the areas feeding it do, and neurons' response delays already grow step by step along the hierarchy (Siegle et al. 2021). Prediction: the time at which image identity becomes readable should grow with each area's rank in the hierarchy, and may lag behind response onset, because the first spikes may signal only that something changed, not what it is.
 - **F (predicted):** information arrives first in LGN and V1 and later in higher areas, trailing each area's first spikes by some tens of milliseconds.
-- **F (found so far, notebooks 05, 06 and 13):** information arrives first in LGN (58 ms, mean over mice) and V1 (68 ms), then LM, AL and RL (73 to 76 ms), PM and AM (88 to 98 ms), with LP latest (127 ms). Within each mouse, onset grows by about 36 ms per unit of hierarchy score, but with all 8 areas this is borderline (*p* = 0.066; *p* = 0.008 without LP, which was left out after seeing it). Information trails each area's first spikes by about 20 to 50 ms (75 ms in LP); that gap tends to grow along the hierarchy but not significantly (*p* = 0.11 to 0.15).
+- **F (found so far, notebooks 05, 06 and 13):** LGN is first (58 ms, mean over mice). V1, LM, AL and RL follow close together (68 to 76 ms, too close to order), PM and AM come later (88 to 98 ms), and LP is latest (127 ms, from 3 of 4 mice; in the fourth it never beat luck). Within each mouse, going from V1 to AM adds about 29 ms, but with all 8 areas this trend is borderline (*p* = 0.066; 0.008 without LP, which was left out after seeing it). The image becomes readable about 20 to 50 ms after each area's firing first changes (75 ms in LP). That gap tends to grow up the hierarchy, but not significantly (*p* = 0.11 to 0.15; 0.022 without LP's single 210 ms onset, again chosen after seeing it).
 - **I:** If confirmed, the timing of information, not just of spikes, follows the hierarchy. If higher areas turn out as fast as V1, that would fit the thalamus feeding several cortical areas in parallel rather than one chain.
 
 ## Planned experiments
@@ -31,7 +31,7 @@ If a notebook stops with "numpy's matrix multiply gives wrong answers on this CP
 
 If you made the environment before, run `conda env update -f environment.yml` after pulling, so it picks up new packages (scikit-learn, from notebook 10 on).
 
-Then open `notebooks/01_check_session.ipynb`. The first run downloads about 2.2 GB into `data/` (gitignored); notebook 02 downloads the other five sessions, about 15 GB in all.
+Then open `notebooks/01_check_session.ipynb`. The first run downloads about 2.2 GB into `data/` (gitignored); notebook 02 downloads the other five sessions (about 13 GB; about 15 GB in all).
 
 ## Layout
 
