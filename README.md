@@ -7,14 +7,17 @@ We ask how early after a natural image appears each part of the mouse visual sys
 - **Q:** How soon after a natural image appears can each area of the mouse visual system tell which image it is?
 - **D:** We measure how accurately a decoder identifies which of 118 natural images was shown (y), using spikes from only the first t milliseconds after the image appears (x, from 10 to 250 ms). We do this separately for the thalamus (LGN, LP) and six visual cortex areas, in Allen Neuropixels recordings.
 - **A:** Assumption: if visual areas work like a relay, an area can only know what's on screen after the areas feeding it do, and neurons' response delays already grow step by step along the hierarchy (Siegle et al. 2021). Prediction: the time at which image identity becomes readable should grow with each area's rank in the hierarchy, and may lag behind response onset, because the first spikes may signal only that something changed, not what it is.
-- **F (predicted, nothing run yet):** information arrives first in LGN and V1 and later in higher areas, trailing each area's first spikes by some tens of milliseconds.
+- **F (predicted):** information arrives first in LGN and V1 and later in higher areas, trailing each area's first spikes by some tens of milliseconds.
+- **F (found so far, notebooks 05, 06 and 13):** LGN is first (58 ms, mean over mice). V1, LM, AL and RL follow close together (68 to 76 ms, too close to order), PM and AM come later (88 to 98 ms), and LP is latest (127 ms, from 3 of 4 mice; in the fourth it never beat luck). Within each mouse, going from V1 to AM adds about 29 ms, but with all 8 areas this trend is borderline (*p* = 0.066; 0.008 without LP, which was left out after seeing it). The image becomes readable about 20 to 50 ms after each area's firing first changes (75 ms in LP). That gap tends to grow up the hierarchy, but not significantly (*p* = 0.11 to 0.15; 0.022 without LP's single 210 ms onset, again chosen after seeing it).
 - **I:** If confirmed, the timing of information, not just of spikes, follows the hierarchy. If higher areas turn out as fast as V1, that would fit the thalamus feeding several cortical areas in parallel rather than one chain.
 
 ## Planned experiments
 
-1. **Decoding over time (core):** decoding accuracy against time after image onset, per area.
-2. **Latency and jitter:** when each area first fires after a flash, how much that varies, and how far image identity trails it.
-3. **Repeats (optional):** whether seeing an image a few presentations earlier changes response size and timing.
+1. **Decoding over time (core):** decoding accuracy against time after image onset, per area. Done: notebooks 03 to 11.
+2. **Latency and jitter:** when each area first fires after a flash, how much that varies, and how far image identity trails it. Done: notebooks 12 and 13.
+3. **Repeats:** whether seeing an image a few presentations earlier changes response size (part A) and decoding timing (part B), plus a replication of Fritsche et al. (2022) with static gratings (part C, spec: `docs/experiment3c.md`). Done: notebooks 14 to 16.
+4. **Pooled decoding (after experiment 3):** how well the image can be decoded at each moment from all the areas that are already online, compared with the same number of units from one area. Spec: `docs/experiment4.md`. Done: notebook 17. With the total fixed at 40 units, spreading them across the online areas decodes worse than 40 units from the best single area (LGN or V1), in every mouse from 60 ms on (70 ms for one mouse with information onsets, when its first area comes online); pooling only looks better when it simply has more units. Logistic regression gives the same answer.
+5. **Simulated implant (add-on):** a modelled 60-electrode implant stimulating V1. Can the decoder read which image it tried to show, and how much do recording-based calibration and a decoder-judged stimulation code help? Spec: `docs/experiment5.md`. Planned.
 
 ## Setup
 
@@ -28,11 +31,14 @@ If a notebook stops with "numpy's matrix multiply gives wrong answers on this CP
 
 If you made the environment before, run `conda env update -f environment.yml` after pulling, so it picks up new packages (scikit-learn, from notebook 10 on).
 
-Then open `notebooks/01_check_session.ipynb`. The first run downloads about 2.2 GB into `data/` (gitignored); notebook 02 downloads the other five sessions, about 13 GB in all.
+Then open `notebooks/01_check_session.ipynb`. The first run downloads about 2.2 GB into `data/` (gitignored); notebook 02 downloads the other five sessions (about 13 GB; about 15 GB in all).
 
 ## Layout
 
 - `environment.yml`: the conda environment
+- `docs/experiment3c.md`: plan for experiment 3, part C (gratings replication of Fritsche et al. 2022)
+- `docs/experiment4.md`: plan for experiment 4 (pooled decoding across online areas)
+- `docs/experiment5.md`: plan for experiment 5 (simulated implant, decoder as judge)
 - `notebooks/project.py`: settings the notebooks share (sessions, areas, cache location)
 - `notebooks/decoding.py`: the nearest-centroid and logistic regression decoders (and the right image's rank for every showing), data loading, timing measures and the shuffle and hierarchy tests the decoding notebooks share
 - `notebooks/01_check_session.ipynb`: loads one session and checks the facts the plan depends on
@@ -46,14 +52,18 @@ Then open `notebooks/01_check_session.ipynb`. The first run downloads about 2.2 
 - `notebooks/09_running.ipynb`: experiment 1 control, onsets and the hierarchy trend using only showings when the mouse was still, against a matched random set
 - `notebooks/10_logistic_regression.ipynb`: experiment 1 with logistic regression as the decoder (penalty chosen on the pilot session), compared with nearest-centroid on the same units; saves the results to `data/derived/` (about 40 minutes)
 - `notebooks/11_figure1.ipynb`: draws the paper's Figure 1 (accuracy over time, onset against hierarchy, previous vs current image) from saved results; writes `figures/fig1.pdf` and `figures/fig1.png`
-- `notebooks/12_flash_latency.ipynb`: experiment 2, part 1: response latency and spike-timing jitter to full-field flashes, per area and per unit; checks against Siegle et al. (2021); writes `figures/fig2ab.pdf` and `.png`
-- `notebooks/13_response_gap.ipynb`: experiment 2, part 2: response onset to natural images per unit and area, the gap to experiment 1's information onset within each mouse, and Figure 2C (`figures/fig2c.pdf` and `.png`)
-- `notebooks/14_repeat_size.ipynb`: experiment 3, part A: how much a recent repeat of the same image shrinks each area's early (30-80 ms) and late (80-250 ms) response, and how fast that fades with distance (τ); writes Figure 3A and 3B (`figures/fig3ab.pdf` and `.png`) (about 10 minutes)
+- `notebooks/12_flash_latency.ipynb`: experiment 2, part 1: response latency and spike-timing jitter to full-field flashes, per area and per unit; checks against Siegle et al. (2021); saves the flash counts, latencies and per-unit table to `data/derived/`; writes `figures/fig2ab.pdf` and `.png`
+- `notebooks/13_response_gap.ipynb`: experiment 2, part 2: response onset to natural images per unit and area, the gap to experiment 1's information onset within each mouse, and Figure 2C (`figures/fig2c.pdf` and `.png`); saves each unit's PSTH, the onsets and gaps (`e2_response_gap.npz`) and a per-unit table to `data/derived/`
+- `notebooks/14_repeat_size.ipynb`: experiment 3, part A: how much a recent repeat of the same image shrinks each area's early (30-80 ms) and late (80-250 ms) response, and how fast that fades with distance (τ); writes Figure 3A and 3B (`figures/fig3ab.pdf` and `.png`) and saves the fits to `data/derived/` (about 10 minutes)
+- `notebooks/15_repeat_timing.ipynb`: experiment 3, part B: whether a recent repeat (2 to 5 images back) makes the image readable sooner, against far showings of the same image as a matched baseline; writes Figure 3C (`figures/fig3c.pdf` and `.png`) and saves the results to `data/derived/` (about 17 minutes)
+- `notebooks/16_gratings_repeat.ipynb`: experiment 3, part C: replication of Fritsche et al. (2022) on the static gratings (the same ÷ orthogonal adaptation ratio, 1 to 20 gratings back, with one- and two-exponential fits), and part A's fade measure on exact grating repeats; saves the grating counts and results to `data/derived/` and writes Figure 3D (`figures/fig3d.pdf` and `.png`); reads notebook 02's spike counts and notebook 14's fits, so run those first (about 11 minutes the first time, then 7)
+- `notebooks/17_pooled_decoding.ipynb`: experiment 4: the image decoded from all areas online at each moment (by response or information onset), against the same number of units from one area and against a fixed 40 units, with a logistic-regression follow-up; writes `results/exp4_pooled_curves.csv` and Figure 4 (`figures/fig4_pooled.pdf` and `.png`); reads notebook 02's spike counts and the onsets of notebooks 05 and 13, so run 02, 04, 05 and 13 first (about 15 minutes)
 - `notebooks/image_features.py`: properties of the natural images (brightness, contrast, edges at pixel and mouse scale, dark share, orientation bias, distinctiveness, screen change between images, contrast in coarse, medium and fine spatial-frequency bands), measured on the images as shown and blurred to mouse acuity
 - `notebooks/image_speed.py`: per-image decoding speed (time to half from the measured guessing level) and the shuffle tests that notebooks A to D share
 - `notebooks/A_image_properties.ipynb`: the first of the lettered notebooks A to D, an added question rather than one of the planned experiments: whether some images become readable sooner than others, and whether the image properties predict it, alone, at equal response strength and with the other properties held fixed; also whether a bigger screen change from the previous image speeds up a single showing. Uses notebook 04's units; saves per-image and per-showing rank scores and the image properties to `data/derived/` (about 25 minutes)
-- `notebooks/B_coarse_to_fine.ipynb`: B: which scale of detail goes with later reading (contrast split into coarse, medium and fine spatial-frequency bands), and how the lag unfolds over time; reads A's results (about 5 minutes)
-- `notebooks/C_unit_halves.ipynb`: C: A and B's main tests repeated with each area's units split into two halves with no unit in common (about 5 minutes)
-- `notebooks/D_logistic_regression.ipynb`: D: the same tests with the logistic regression decoder (notebook 10's penalty, 5 picks), against nearest-centroid on the same picks (about 45 minutes the first time, then 2)
+- `notebooks/B_coarse_to_fine.ipynb`: B: which scale of detail goes with later reading (contrast split into coarse, medium and fine spatial-frequency bands), and how the lag unfolds over time; reads A's results and saves the band contrasts to `data/derived/` (about 5 minutes)
+- `notebooks/C_unit_halves.ipynb`: C: A and B's main tests repeated with each area's units split into two halves with no unit in common; saves the halves' rank scores to `data/derived/` (about 5 minutes)
+- `notebooks/D_logistic_regression.ipynb`: D: the same tests with the logistic regression decoder (notebook 10's penalty, 5 picks), against nearest-centroid on the same picks; saves the rank scores to `data/derived/` (about 40 minutes the first time, then 2)
 - `figures/`: figures for the paper and talk
+- `results/`: small result tables the demo reads (tracked by git, unlike `data/`)
 - `data/`: Allen cache and derived arrays (not tracked by git)
