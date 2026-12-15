@@ -259,6 +259,12 @@ h1,.ptitle,.step h3,.pcol h3,.ecard h3{color:var(--purple)}
 @media(max-width:700px){.pair{gap:14px}.track{gap:16px}.cprev,.cnext{display:none}#car{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
 @media(prefers-reduced-motion:reduce){.track,.slide,.cdots button{transition:none}.ccap.swap{animation:none}}
 /* nav tabs hidden until the other tabs are ready */.tabs[hidden]{display:none}.titlerow:has(.tabs[hidden]){grid-template-columns:1fr}
+/* last pipeline slide holds the camera image; carousel height follows the active slide */
+.track{align-items:flex-start}#car{transition:height .5s cubic-bezier(.3,.7,.2,1)}
+.camrow{display:flex;flex-direction:column;align-items:center;margin-bottom:20px}.camrow h4{font:700 13px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--purple);margin:0 0 8px}
+.camimg{width:min(220px,60%);aspect-ratio:1174/918;border-radius:6px;overflow:hidden}.camimg img{display:block;width:100%;height:100%;object-fit:cover}
+#finalCtl{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}#finalCtl[hidden]{display:none}#finalCtl .imeta{width:min(480px,100%);margin-top:0}
+@media(prefers-reduced-motion:reduce){#car{transition:none}}
 </style>
 </head>
 <body>
@@ -342,28 +348,11 @@ h1,.ptitle,.step h3,.pcol h3,.ecard h3{color:var(--purple)}
 
 
 <section class="band stage" data-view="implant" hidden><div class="wrap">
-<div class="panel simpanel" id="imTop">
-  <div class="simhead"><h2 class="ptitle lbl">simulation</h2><p class="psub">compare two 60-electrode implants</p></div>
-  <div class="imgbox" id="camBox"><img id="cam19" alt="Allen natural image 19: a bird in flight against a plain sky"></div>
-  <div class="imeta">
-    <div class="clock" id="moClock"></div>
-    <div class="status" id="moStatus"></div>
-    <div class="ctl">
-      <input id="moScrub" type="range" min="0" max="72" step="0.1" value="0" aria-label="Months since implant">
-      <div class="btns">
-        <span class="spdwrap"><span class="spdbox"><button id="moSpeed" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="playback speed" data-tip="playback speed">6 mo/s</button>
-          <ul id="moSpeedList" role="listbox" hidden><li role="option" data-v="3">3 mo/s</li><li role="option" data-v="6" aria-selected="true">6 mo/s</li><li role="option" data-v="12">12 mo/s</li></ul></span></span>
-        <button id="moPlay" type="button">Play</button>
-        <button id="moRestart" type="button" aria-label="restart" data-tip="restart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
-      </div>
-    </div>
-  </div>
-</div>
 <div class="panel ipanel" id="pipe">
   <div class="chead"><h2 class="ptitle lbl">encoding pipeline</h2><p class="psub">camera image to phosphenes, one step at a time. open-loop only stimulates; closed-loop also records.</p></div>
   <div class="car" id="car" tabindex="0" aria-roledescription="carousel" aria-label="encoding pipeline steps">
     <div class="track" id="track">
-      <div class="slide" id="finalSlide"><div class="pair">
+      <div class="slide" id="finalSlide"><div class="camrow"><h4>camera</h4><div class="camimg"><img id="cam19" alt="Allen natural image 19: a bird in flight against a plain sky"></div></div><div class="pair">
         <div class="pcol"><h4>open-loop</h4><div class="pbox"><canvas id="cvCur" aria-label="Simulated percept from today's open-loop Orion implant"></canvas></div></div>
         <div class="pcol"><h4>closed-loop</h4><div class="pbox"><canvas id="cvImp" aria-label="Simulated percept with recording-based improvements"></canvas></div></div>
       </div></div>
@@ -374,9 +363,24 @@ h1,.ptitle,.step h3,.pcol h3,.ecard h3{color:var(--purple)}
   <div class="ccap" id="ccap" aria-live="polite">
     <span class="tag" id="capTag"></span><h3 id="capT"></h3><p id="capD"></p>
     <div id="capCtl"></div>
-    <div class="knobrow" id="knobs" hidden>
+    <div id="finalCtl" hidden>
+  <div class="imeta">
+      <div class="clock" id="moClock"></div>
+      <div class="status" id="moStatus"></div>
+      <div class="ctl">
+        <input id="moScrub" type="range" min="0" max="72" step="0.1" value="0" aria-label="Months since implant">
+        <div class="btns">
+          <span class="spdwrap"><span class="spdbox"><button id="moSpeed" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="playback speed" data-tip="playback speed">6 mo/s</button>
+            <ul id="moSpeedList" role="listbox" hidden><li role="option" data-v="3">3 mo/s</li><li role="option" data-v="6" aria-selected="true">6 mo/s</li><li role="option" data-v="12">12 mo/s</li></ul></span></span>
+          <button id="moPlay" type="button">Play</button>
+          <button id="moRestart" type="button" aria-label="restart" data-tip="restart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="knobrow" id="knobs">
       <label>phosphene size <output id="sizeOut">1.0x</output><input id="sizeIn" type="range" min="0.5" max="2" step="0.1" value="1"></label>
       <label class="sw2"><input id="ghostIn" type="checkbox" checked> bird reference</label>
+    </div>
     </div>
   </div>
   <div class="cnav"><button class="cbtn" id="carPlay" type="button" aria-label="pause" data-tip="pause"></button><div class="cdots" id="carDots" role="tablist" aria-label="steps"></div></div>
@@ -860,17 +864,17 @@ const svgs=host.map(el=>[...el.querySelectorAll('.vbox svg')]);
 const paint=(k,t)=>svgs[k].forEach((sv,j)=>{sv.innerHTML=V[k](t,!same[k]&&j===1)});
 host.forEach((el,k)=>paint(k,2.2));
 const N=slides.length,car=$('car'),tr=$('track'),dots=$('carDots'),pb=$('carPlay'),cap=$('ccap'),DUR=6000;
-const FINAL={t:'what the user sees',g:'out',d:'the result of all ten steps, with the same 60 electrodes on both sides. the month is set by the player above; switches on steps 2, 3 and 7 change the closed-loop side.'};
+const FINAL={t:'what the user sees',g:'out',d:'the result of all ten steps, with the same 60 electrodes on both sides. the month is set by the player below; switches on steps 2, 3 and 7 change the closed-loop side.'};
 const ICON={play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>',again:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>'};
 dots.innerHTML=slides.map((_,k)=>`<button type="button" role="tab" aria-label="${k<N-1?'step '+(k+1):'what the user sees'}"></button>`).join('');
 let cur=0,auto=!still,t1=performance.now(),started=false;
 function setPB(){const end=cur===N-1;const m=auto?'pause':end?'again':'play';pb.innerHTML=ICON[m];pb.setAttribute('aria-label',m==='again'?'replay':m);pb.dataset.tip=m==='again'?'replay':m}
-function layout(){const w=car.clientWidth,sw=Math.min(560,Math.round(w*(w<700?.92:.6)));car.style.setProperty('--sw',sw+'px');const g=w<700?16:40;tr.style.transform=`translateX(${(w-sw)/2-cur*(sw+g)}px)`}
+function layout(){car.style.height=slides[cur].offsetHeight+'px';const w=car.clientWidth,sw=Math.min(560,Math.round(w*(w<700?.92:.6)));car.style.setProperty('--sw',sw+'px');const g=w<700?16:40;tr.style.transform=`translateX(${(w-sw)/2-cur*(sw+g)}px)`}
 function go(k,user){k=Math.max(0,Math.min(N-1,k));if(user)auto=false;const ch=k!==cur||!cap.dataset.set;cur=k;t1=performance.now();
   slides.forEach((el,i)=>{el.classList.toggle('on',i===k);el.classList.toggle('near',Math.abs(i-k)===1);el.setAttribute('aria-hidden',String(i!==k))});
   [...dots.children].forEach((d,i)=>d.setAttribute('aria-selected',String(i===k)));
   const st=k<N-1?STEPS[k]:FINAL;$('capTag').hidden=st.g==='out';$('capTag').className='tag '+st.g;$('capTag').textContent=st.g==='proj'?'your project':st.g==='field'?'field idea':'same in both';
-  $('capT').textContent=st.t;$('capD').innerHTML=caps(st.d);$('capCtl').innerHTML=st.k?`<label><input type="checkbox" data-k="${st.k}"${ON[st.k]?' checked':''}> on in closed-loop</label>`:'';$('knobs').hidden=k!==N-1;
+  $('capT').textContent=st.t;$('capD').innerHTML=caps(st.d);$('capCtl').innerHTML=st.k?`<label><input type="checkbox" data-k="${st.k}"${ON[st.k]?' checked':''}> on in closed-loop</label>`:'';$('finalCtl').hidden=k!==N-1;
   if(ch){cap.dataset.set=1;cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap')}
   if(k===N-1)auto=false;if(k<N-1)paint(k,0);layout();setPB()}
 $('carPrev').addEventListener('click',()=>go(cur-1,true));$('carNext').addEventListener('click',()=>go(cur+1,true));
@@ -878,7 +882,7 @@ dots.addEventListener('click',e=>{const i=[...dots.children].indexOf(e.target);i
 tr.addEventListener('click',e=>{const sl=e.target.closest('.slide');if(sl&&!sl.classList.contains('on')&&sl.classList.contains('near'))go(+sl.dataset.i,true)});
 car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1,true)}if(e.key==='ArrowRight'){e.preventDefault();go(cur+1,true)}});
 pb.addEventListener('click',()=>{if(auto){auto=false;setPB();return}if(cur===N-1)go(0);auto=true;t1=performance.now();setPB()});
-new ResizeObserver(layout).observe(car);
+{const ro=new ResizeObserver(layout);ro.observe(car);ro.observe($('finalSlide'))}
 // autoplay starts at step 1 the first time the card comes into view
 new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;go(0)}},{threshold:.35}).observe($('pipe'));
 go(0);
