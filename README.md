@@ -64,6 +64,7 @@ Then open `notebooks/01_check_session.ipynb`. The first run downloads about 2.2 
 - `notebooks/B_coarse_to_fine.ipynb`: B: which scale of detail goes with later reading (contrast split into coarse, medium and fine spatial-frequency bands), and how the lag unfolds over time; reads A's results and saves the band contrasts to `data/derived/` (about 5 minutes)
 - `notebooks/C_unit_halves.ipynb`: C: A and B's main tests repeated with each area's units split into two halves with no unit in common; saves the halves' rank scores to `data/derived/` (about 5 minutes)
 - `notebooks/D_logistic_regression.ipynb`: D: the same tests with the logistic regression decoder (notebook 10's penalty, 5 picks), against nearest-centroid on the same picks; saves the rank scores to `data/derived/` (about 40 minutes the first time, then 2)
+- `demo/index.html`: the visualizations page for the talk (onsets demo with its edge-case views, and the implant sim with the encoding pipeline). One self-contained file: open it in a browser and edit it directly. The 3D mouse brain loads three.js from a CDN; offline it falls back to a 2D map
 - `figures/`: figures for the paper and talk
 - `results/`: small result tables the demo reads (tracked by git, unlike `data/`)
 - `data/`: Allen cache and derived arrays (not tracked by git)
