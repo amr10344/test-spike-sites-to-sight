@@ -161,7 +161,7 @@ def session_onsets(accuracy, threshold, window_ms):
     """Each session's onset per area (sessions x areas) from accuracy curves (sessions x areas x picks x windows).
 
     The onset of each pick is found with sustained_onset, then median_onset takes the median over picks. threshold is one
-    value, or one per session. NaN where the area was left out (NaN accuracy) or most picks never stay above luck.
+    value, or one per session. NaN where the area was left out (NaN accuracy) or half or more of the picks never stay above luck.
     """
     threshold = np.broadcast_to(threshold, accuracy.shape[:1])
     onset = np.full(accuracy.shape[:3], np.nan)
@@ -171,7 +171,7 @@ def session_onsets(accuracy, threshold, window_ms):
 
 
 def median_onset(onset):
-    """Median over picks (last axis), counting a pick with no onset as later than every window; NaN when that is most of them."""
+    """Median over picks (last axis), counting a pick with no onset as later than every window; NaN when that is half of them or more."""
     m = np.median(np.nan_to_num(onset, nan=np.inf), axis=-1)
     return np.where(np.isfinite(m), m, np.nan)
 
