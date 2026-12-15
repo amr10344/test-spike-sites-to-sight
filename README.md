@@ -15,7 +15,7 @@ We ask how early after a natural image appears each part of the mouse visual sys
 
 1. **Decoding over time (core):** decoding accuracy against time after image onset, per area. Done: notebooks 03 to 11.
 2. **Latency and jitter:** when each area first fires after a flash, how much that varies, and how far image identity trails it. Done: notebooks 12 and 13.
-3. **Repeats:** whether seeing an image a few presentations earlier changes response size (part A) and decoding timing (part B), plus a replication of Fritsche et al. (2022) with static gratings (part C). Parts A and B done (notebooks 14 and 15); part C next.
+3. **Repeats:** whether seeing an image a few presentations earlier changes response size (part A) and decoding timing (part B), plus a replication of Fritsche et al. (2022) with static gratings (part C, spec: `docs/experiment3c.md`). Done: notebooks 14 to 16.
 4. **Pooled decoding (after experiment 3):** how well the image can be decoded at each moment from all the areas that are already online, compared with the same number of units from one area. Spec: `docs/experiment4.md`. Planned.
 5. **Simulated implant (add-on):** a modelled 60-electrode implant stimulating V1. Can the decoder read which image it tried to show, and how much do recording-based calibration and a decoder-judged stimulation code help? Spec: `docs/experiment5.md`. Planned.
 
@@ -36,6 +36,7 @@ Then open `notebooks/01_check_session.ipynb`. The first run downloads about 2.2 
 ## Layout
 
 - `environment.yml`: the conda environment
+- `docs/experiment3c.md`: plan for experiment 3, part C (gratings replication of Fritsche et al. 2022)
 - `docs/experiment4.md`: plan for experiment 4 (pooled decoding across online areas)
 - `docs/experiment5.md`: plan for experiment 5 (simulated implant, decoder as judge)
 - `notebooks/project.py`: settings the notebooks share (sessions, areas, cache location)
@@ -55,6 +56,7 @@ Then open `notebooks/01_check_session.ipynb`. The first run downloads about 2.2 
 - `notebooks/13_response_gap.ipynb`: experiment 2, part 2: response onset to natural images per unit and area, the gap to experiment 1's information onset within each mouse, and Figure 2C (`figures/fig2c.pdf` and `.png`); saves each unit's PSTH, the onsets and gaps (`e2_response_gap.npz`) and a per-unit table to `data/derived/`
 - `notebooks/14_repeat_size.ipynb`: experiment 3, part A: how much a recent repeat of the same image shrinks each area's early (30-80 ms) and late (80-250 ms) response, and how fast that fades with distance (τ); writes Figure 3A and 3B (`figures/fig3ab.pdf` and `.png`) and saves the fits to `data/derived/` (about 10 minutes)
 - `notebooks/15_repeat_timing.ipynb`: experiment 3, part B: whether a recent repeat (2 to 5 images back) makes the image readable sooner, against far showings of the same image as a matched baseline; writes Figure 3C (`figures/fig3c.pdf` and `.png`) and saves the results to `data/derived/` (about 17 minutes)
+- `notebooks/16_gratings_repeat.ipynb`: experiment 3, part C: replication of Fritsche et al. (2022) on the static gratings (the same ÷ orthogonal adaptation ratio, 1 to 20 gratings back, with one- and two-exponential fits), and part A's fade measure on exact grating repeats; saves the grating counts and results to `data/derived/` and writes Figure 3D (`figures/fig3d.pdf` and `.png`); reads notebook 02's spike counts and notebook 14's fits, so run those first (about 11 minutes the first time, then 7)
 - `notebooks/image_features.py`: properties of the natural images (brightness, contrast, edges at pixel and mouse scale, dark share, orientation bias, distinctiveness, screen change between images, contrast in coarse, medium and fine spatial-frequency bands), measured on the images as shown and blurred to mouse acuity
 - `notebooks/image_speed.py`: per-image decoding speed (time to half from the measured guessing level) and the shuffle tests that notebooks A to D share
 - `notebooks/A_image_properties.ipynb`: the first of the lettered notebooks A to D, an added question rather than one of the planned experiments: whether some images become readable sooner than others, and whether the image properties predict it, alone, at equal response strength and with the other properties held fixed; also whether a bigger screen change from the previous image speeds up a single showing. Uses notebook 04's units; saves per-image and per-showing rank scores and the image properties to `data/derived/` (about 25 minutes)
