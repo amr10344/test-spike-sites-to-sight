@@ -1,6 +1,6 @@
 # Experiment 5: could a simulated implant make V1 "say" the right image?
 
-Planned add-on, after experiment 4. Spec written 2026-12-14. It feeds the "implant improvements" view of the demo page.
+Planned add-on, after experiment 4. Spec written 2026-12-14. Section 1 (data) done 2026-12-15 in notebook 18. It feeds the "implant improvements" view of the demo page.
 
 ## Question
 
@@ -33,7 +33,8 @@ These papers are cited from memory. Check the details before quoting them in the
 ## Data
 
 - **Units:** V1 units in the six experiment-1 sessions with a significant receptive field that lies on the screen. Checked 2026-12-14 from the Allen cache files on S3 (`brain_observatory_1.1_analysis_metrics.csv`, with the AllenSDK default quality filters): **308 of 445 V1 units**. Per session: 719161530: 37, 750749662: 38, 754312389: 66, 755434585: 63, 756029989: 40, 791319847: 64.
-  - In that csv, the `p_value_rf` and `on_screen_rf` columns look swapped: `p_value_rf` holds True/False and `on_screen_rf` holds numbers between 0 and 1. The counts above assume they are swapped. Confirm with AllenSDK's `get_unit_analysis_metrics_by_session_type` before running.
+  - In that csv, the `p_value_rf` and `on_screen_rf` columns look swapped: `p_value_rf` holds True/False and `on_screen_rf` holds numbers between 0 and 1. **Checked 2026-12-15:** read through AllenSDK's `get_unit_analysis_metrics_by_session_type`, they are not swapped.
+  - **Notebook 18 keeps 297 units** (34, 37, 66, 60, 38, 62 per session), starting from notebook 02's 425 V1 units so every unit has spike counts. One unit has no map and is not kept. Decoding their real 0 to 250 ms responses gives 79.5% correct: the upper bound.
 - **Receptive fields:** `azimuth_rf`, `elevation_rf` (centre, degrees) and `area_rf`. These V1 units cluster in a small patch: azimuth 48 to 60°, elevation 3 to 10° (middle half). Their fields are large: median area 500 deg², about 25° across.
 - **Pseudo-population:** one session has at most 66 such units, so pool the 308 units across the six mice. Match trials by image and showing number (showing n of image i in one mouse goes with showing n of image i in another). This is standard practice, but it removes correlated noise between units; say so in the write-up.
 - **Decoder:** the experiment-1 nearest-centroid decoder (`notebooks/decoding.py`), trained on real responses to the 118 images in the 0 to 250 ms window. Real-response accuracy on this pool is the **upper bound**.
@@ -91,8 +92,8 @@ After calibration, redraw a_k with 30% change and shift positions a further 1° 
 ## Before running
 
 - Run with `OPENBLAS_CORETYPE=Haswell` if numpy's matrix-multiply check fails (see Setup in the README).
-- Confirm the receptive-field coordinate frame. The RF azimuths (14 to 90°) and the image's extent on screen (notebook A: 0.1033° per pixel, about 121° × 95°) need to be in the same frame before the image can be placed under the phosphene grid.
-- Confirm the swapped columns noted under Data.
+- **Receptive-field frame (confirmed 2026-12-15).** AllenSDK adds fixed offsets when it turns the Gabor grid into degrees, so `azimuth_rf` = Gabor *x* + 50° and `elevation_rf` = Gabor *y* + 10°, where *x* and *y* are degrees from the screen centre. Notebook 18 checks this on the pilot session (median offset 50.0°, 10.6°). The natural scenes fill the middle of the screen, so a field sits at (`azimuth_rf` − 50, `elevation_rf` − 10) degrees from the image centre, up positive. The kept fields cluster from −2 to 10° across and −8 to 0° up (middle half). This assumes the scenes and the Gabors are warped the same way on the screen; near the centre, where the fields are, any difference is small.
+- **Swapped columns:** not swapped when read through AllenSDK (see Data).
 
 ## Open design points
 
