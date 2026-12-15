@@ -9,7 +9,7 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 CACHE_DIR = DATA_DIR / "allen_cache"
 DERIVED_DIR = DATA_DIR / "derived"
 
-# Records all eight areas, and is the smallest such file (2.2 GB). See notebook 01.
+# The pilot session: records all eight areas (a 2.2 GB file). See notebook 01.
 SESSION_ID = 755434585
 
 # The six Brain Observatory 1.1 sessions that record all eight areas (notebook 01). Experiment 1 runs on all of them.

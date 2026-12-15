@@ -171,7 +171,7 @@ def session_onsets(accuracy, threshold, window_ms):
 
 
 def median_onset(onset):
-    """Median over picks (last axis), counting a pick with no onset as later than every window; NaN when that is most of them."""
+    """Median over picks (last axis), counting a pick with no onset as later than every window; NaN when that is half of them or more."""
     m = np.median(np.nan_to_num(onset, nan=np.inf), axis=-1)
     return np.where(np.isfinite(m), m, np.nan)
 
