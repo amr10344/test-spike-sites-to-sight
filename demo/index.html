@@ -260,9 +260,9 @@ h1,.ptitle,.step h3,.pcol h3,.ecard h3{color:var(--purple)}
 @media(prefers-reduced-motion:reduce){.track,.slide,.cdots button{transition:none}.ccap.swap{animation:none}}
 /* nav tabs hidden until the other tabs are ready */.tabs[hidden]{display:none}.titlerow:has(.tabs[hidden]){grid-template-columns:1fr}
 /* last pipeline slide holds the camera image; carousel height follows the active slide */
-.track{align-items:flex-start}#car{transition:height .5s cubic-bezier(.3,.7,.2,1)}
-.camrow{display:flex;flex-direction:column;align-items:center;margin-bottom:20px}.camrow h4{font:700 13px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--purple);margin:0 0 8px}
-.camimg{width:min(220px,60%);aspect-ratio:1174/918;border-radius:6px;overflow:hidden}.camimg img{display:block;width:100%;height:100%;object-fit:cover}
+.track{align-items:stretch}.slide{display:flex;flex-direction:column;justify-content:center}
+.camrow{display:flex;flex-direction:column;align-items:center;margin-bottom:12px}.camrow h4{font:700 13px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--purple);margin:0 0 8px}
+.camimg{width:min(130px,40%);aspect-ratio:1174/918;border-radius:6px;overflow:hidden}.camimg img{display:block;width:100%;height:100%;object-fit:cover}
 #finalCtl{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}#finalCtl[hidden]{display:none}#finalCtl .imeta{width:min(480px,100%);margin-top:0}
 @media(prefers-reduced-motion:reduce){#car{transition:none}}
 </style>
@@ -376,10 +376,6 @@ h1,.ptitle,.step h3,.pcol h3,.ecard h3{color:var(--purple)}
           <button id="moRestart" type="button" aria-label="restart" data-tip="restart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
         </div>
       </div>
-    </div>
-    <div class="knobrow" id="knobs">
-      <label>phosphene size <output id="sizeOut">1.0x</output><input id="sizeIn" type="range" min="0.5" max="2" step="0.1" value="1"></label>
-      <label class="sw2"><input id="ghostIn" type="checkbox" checked> bird reference</label>
     </div>
     </div>
   </div>
@@ -801,11 +797,9 @@ function render(){
   const dead=Object.values(dies).filter(d=>mo>=d).length;
   $('moClock').innerHTML=`<span class="tnum">${Math.floor(mo)}</span><small>months since implant</small><span class="sep">|</span><span class="cnt"><b class="cr">${60-dead}</b> of 60 electrodes working</span>`;
   {const ev=Object.entries(dies).filter(([e,d])=>mo>=d).sort((p,q)=>p[1]-q[1]);$('moStatus').textContent=ev.length?`electrode ${ev.at(-1)[0]} failed at month ${ev.at(-1)[1]}`:mo<1?'just calibrated':'mapping drifting since calibration'}
-  $('moScrub').value=mo;$('sizeOut').textContent=size.toFixed(1)+'x';
+  $('moScrub').value=mo;
 }
 $('capCtl').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){ON[k]=e.target.checked;render()}});
-$('ghostIn').addEventListener('change',e=>{ghost=e.target.checked;render()});
-$('sizeIn').addEventListener('input',e=>{size=+e.target.value;render()});
 $('moScrub').addEventListener('input',e=>{mo=+e.target.value;stop();render()});
 function stop(){playing=false;$('moPlay').textContent='Play'}
 function tick(now){if(!playing)return;mo+=(now-last)/1000*rate;last=now;if(mo>=72){mo=72;playing=false;$('moPlay').textContent='Replay'}render();if(playing)requestAnimationFrame(tick)}
@@ -869,7 +863,7 @@ const ICON={play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentC
 dots.innerHTML=slides.map((_,k)=>`<button type="button" role="tab" aria-label="${k<N-1?'step '+(k+1):'what the user sees'}"></button>`).join('');
 let cur=0,auto=!still,t1=performance.now(),started=false;
 function setPB(){const end=cur===N-1;const m=auto?'pause':end?'again':'play';pb.innerHTML=ICON[m];pb.setAttribute('aria-label',m==='again'?'replay':m);pb.dataset.tip=m==='again'?'replay':m}
-function layout(){car.style.height=slides[cur].offsetHeight+'px';const w=car.clientWidth,sw=Math.min(560,Math.round(w*(w<700?.92:.6)));car.style.setProperty('--sw',sw+'px');const g=w<700?16:40;tr.style.transform=`translateX(${(w-sw)/2-cur*(sw+g)}px)`}
+function layout(){const w=car.clientWidth,sw=Math.min(560,Math.round(w*(w<700?.92:.6)));car.style.setProperty('--sw',sw+'px');const g=w<700?16:40;tr.style.transform=`translateX(${(w-sw)/2-cur*(sw+g)}px)`}
 function go(k,user){k=Math.max(0,Math.min(N-1,k));if(user)auto=false;const ch=k!==cur||!cap.dataset.set;cur=k;t1=performance.now();
   slides.forEach((el,i)=>{el.classList.toggle('on',i===k);el.classList.toggle('near',Math.abs(i-k)===1);el.setAttribute('aria-hidden',String(i!==k))});
   [...dots.children].forEach((d,i)=>d.setAttribute('aria-selected',String(i===k)));
