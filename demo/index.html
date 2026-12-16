@@ -260,9 +260,9 @@ h1,.ptitle,.step h3,.pcol h3,.ecard h3{color:var(--purple)}
 @media(max-width:700px){.pair{gap:14px}.track{gap:16px}.cprev,.cnext{display:none}#car{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
 @media(prefers-reduced-motion:reduce){.track,.slide,.cdots button{transition:none}.ccap.swap{animation:none}}
 /* nav tabs hidden until the other tabs are ready */.tabs[hidden]{display:none}.titlerow:has(.tabs[hidden]){grid-template-columns:1fr}
-/* last pipeline slide holds the camera image; carousel height follows the active slide */
+/* carousel height follows the active slide */
 .track{align-items:stretch}.slide{display:flex;flex-direction:column;justify-content:center}
-.camrow{display:flex;flex-direction:column;align-items:center;margin-bottom:12px}.camrow h4{font:700 13px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--purple);margin:0 0 8px}
+#pipeHead .camimg{margin:0 auto}#pipe .chead .psub{line-height:1.4}.pair h4{margin:8px 0 0}.pcap{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--text-2);text-align:center}.slide.same .pair{grid-template-columns:minmax(0,1fr);width:calc(50% - 7px);margin:0 auto}.ccap{min-height:36px}
 .camimg{width:min(130px,40%);aspect-ratio:1174/918;border-radius:6px;overflow:hidden}.camimg img{display:block;width:100%;height:100%;object-fit:cover}
 #finalCtl{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}#finalCtl[hidden]{display:none}#finalCtl .imeta{width:min(480px,100%);margin-top:0}
 @media(prefers-reduced-motion:reduce){#car{transition:none}}
@@ -279,12 +279,12 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
 /* full-screen and close: bare icons on the title's line (11px tall, at the card's top padding), not buttons */
 .rclose,.rfull{position:absolute;top:18px;right:20px;height:11px;min-height:0;width:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:none;align-items:center;color:var(--purple-light)}.rclose:hover,.rfull:hover{color:var(--purple);background:none}.rfull{display:inline-flex}.rcard.big .rfull{display:none}.rcard.big .rclose{top:24px;right:32px}
 .rcard.big{position:fixed;inset:clamp(12px,3vw,40px);z-index:1001;cursor:default;overflow:auto;padding:24px 32px 16px}.rcard.big .rclose{display:inline-flex}
-.rcard.big .rcar{flex:1;min-height:0;margin:0 -32px}.rcard.big .rtrack{height:100%}.rcard.big .rslide{height:100%}.rcard.big .rplot{flex:1;min-height:0;align-items:stretch}.rcard.big .rchart{height:auto;min-height:220px}.rcard.big .rleg{align-self:center;max-width:200px}.rcard.big .psub{font-size:16px;min-height:0}.rcard.big .rtitle{font-size:20px}.rcard.big .rev{font-size:16px;min-height:0}
+.rcard.big .rcar{flex:1;min-height:0;margin:0 -32px}.rcard.big .rtrack{height:100%}.rcard.big .rslide{height:100%}.rcard.big .rplot{flex:1;min-height:0;align-items:stretch}.rcard.big .rchart{height:auto;min-height:220px}.rcard.big .rleg{align-self:center;max-width:200px}.rcard.big .psub{font-size:16px;min-height:0}.rcard.big .rtitle{font-size:20px}.rcard.big .rnum{font-size:11px}.rcard.big .rev{font-size:16px;min-height:0}
 .rshade{position:fixed;inset:0;z-index:1000;background:oklch(0 0 0 / .4)}
 .rchart svg text,.rtip{text-transform:none}
 /* every card the same size: rows share one height, and each part keeps a fixed height */
 .rgrid{grid-auto-rows:1fr}.rcard .psub{min-height:2.7em}.rcard .chead{margin-bottom:14px}.rcard .chead::after{content:'';align-self:center;width:calc(100% - 48px);height:1px;background:var(--rule);margin-top:10px}.rcard .psub{min-height:0}
-.rtitle{font:700 16px/1.3 Montserrat,sans-serif;color:var(--purple);text-align:center;margin:0}.rev{font-size:14px;line-height:1.4;color:var(--text-2);text-align:center;margin:8px 0 0;min-height:2.8em}.rcard .ptitle.lbl{color:var(--purple-light);font-size:11px}.rsep{color:oklch(0.783 0 0);font-weight:400;margin:0 10px}
+.rnum{font:700 10px/1.2 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-light);text-align:center;margin:0 0 4px}.rtitle{font:700 16px/1.3 Montserrat,sans-serif;color:var(--purple);text-align:center;margin:0}.rev{font-size:14px;line-height:1.4;color:var(--text-2);text-align:center;margin:8px 0 0;min-height:2.8em}.rcard .ptitle.lbl{color:var(--purple-light);font-size:11px}.rsep{color:oklch(0.783 0 0);font-weight:400;margin:0 10px}
 .rcar{position:relative;overflow:hidden;margin:0 -20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .rtrack{display:flex;gap:16px;transition:transform .6s cubic-bezier(.3,.7,.2,1)}.rslide{flex:0 0 calc(100% - 88px);display:flex;flex-direction:column;opacity:0;transition:opacity .5s ease,filter .5s ease}.rslide.near{opacity:.25;filter:saturate(.6);cursor:pointer}.rslide.on{opacity:1;filter:none}
 @media(prefers-reduced-motion:reduce){.rtrack,.rslide{transition:none}}
@@ -372,20 +372,23 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
 
 
 <section class="band stage" data-view="implant" hidden><div class="wrap">
-<div class="panel ipanel" id="pipe">
+<div class="panel ipanel" id="pipeHead">
   <div class="chead"><h2 class="ptitle lbl">encoding pipeline</h2><p class="psub">camera image to phosphenes, one step at a time. open-loop only stimulates; closed-loop also records.</p></div>
+  <div class="camimg"><img id="cam19" alt="Allen natural image 19: a bird in flight against a plain sky"></div>
+</div>
+<div class="panel ipanel" id="pipe">
+  <div class="chead" aria-live="polite"><h2 class="ptitle lbl" id="capT"></h2><p class="psub" id="capD"></p></div>
   <div class="car" id="car" tabindex="0" aria-roledescription="carousel" aria-label="encoding pipeline steps">
     <div class="track" id="track">
-      <div class="slide" id="finalSlide"><div class="camrow"><h4>camera</h4><div class="camimg"><img id="cam19" alt="Allen natural image 19: a bird in flight against a plain sky"></div></div><div class="pair">
-        <div class="pcol"><h4>open-loop</h4><div class="pbox"><canvas id="cvCur" aria-label="Simulated percept from today's open-loop Orion implant"></canvas></div></div>
-        <div class="pcol"><h4>closed-loop</h4><div class="pbox"><canvas id="cvImp" aria-label="Simulated percept with recording-based improvements"></canvas></div></div>
+      <div class="slide" id="finalSlide"><div class="pair">
+        <div class="pcol"><div class="pbox"><canvas id="cvCur" aria-label="Simulated percept from today's open-loop Orion implant"></canvas></div><h4>open-loop</h4></div>
+        <div class="pcol"><div class="pbox"><canvas id="cvImp" aria-label="Simulated percept with recording-based improvements"></canvas></div><h4>closed-loop</h4></div>
       </div></div>
     </div>
     <button class="cbtn cprev" id="carPrev" type="button" aria-label="previous step" data-tip="previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
     <button class="cbtn cnext" id="carNext" type="button" aria-label="next step" data-tip="next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
   <div class="ccap" id="ccap" aria-live="polite">
-    <span class="tag" id="capTag"></span><h3 id="capT"></h3><p id="capD"></p>
     <div id="capCtl"></div>
     <div id="finalCtl" hidden>
   <div class="imeta">
@@ -801,8 +804,11 @@ const STEPS=[
  {t:'10. patient learning',g:'same',d:'the brain gets better at reading the dots over months. same in both.'}];
 const ON={map:true,cal:true,drift:true};
 const caps=t=>t.replace(/\b(lgn|lp|v1|lm|rl|al|pm|am)\b/gi,m=>`<span class="ab">${m.toUpperCase()}</span>`);
-{const tr=$('track'),fin=$('finalSlide');STEPS.forEach((st,k)=>{const d=document.createElement('div');d.className='slide'+(st.g==='same'?' same':'');d.dataset.i=k;
-  d.innerHTML=`<div class="pair"><div class="pcol"><h4>open-loop</h4><div class="vbox"></div></div><div class="pcol"><h4>closed-loop</h4><div class="vbox"></div></div></div>`;tr.insertBefore(d,fin)});fin.dataset.i=STEPS.length}
+{const tr=$('track'),fin=$('finalSlide'),col=(h,c)=>`<div class="pcol"><div class="vbox"></div><h4>${h}</h4>${c?`<p class="pcap">${caps(c)}</p>`:''}</div>`;
+  STEPS.forEach((st,k)=>{const d=document.createElement('div');d.className='slide'+(st.g==='same'?' same':'');d.dataset.i=k;
+  // the step text moves under the images when it describes each side (today / with recording) or both at once (same in both)
+  const sp=st.d.match(/^today: (.*?) with recording: (.*)$/),both=st.g==='same'&&st.d.replace(/ same in both\.$/,'');if(sp||both)st.d='';
+  d.innerHTML=`<div class="pair">${both?col('both implants',both):col('open-loop',sp&&sp[1])+col('closed-loop',sp&&sp[2])}</div>`;tr.insertBefore(d,fin)});fin.dataset.i=STEPS.length}
 window.PIPE={STEPS,ON,caps};
 let ghost=true,mo=0,size=1,playing=false,last=0,rate=6;
 function amps(m,improved){
@@ -898,8 +904,8 @@ function layout(){const w=car.clientWidth,sw=Math.min(560,Math.round(w*(w<700?.9
 function go(k,user){k=Math.max(0,Math.min(N-1,k));if(user)auto=false;const ch=k!==cur||!cap.dataset.set;cur=k;t1=performance.now();
   slides.forEach((el,i)=>{el.classList.toggle('on',i===k);el.classList.toggle('near',Math.abs(i-k)===1);el.setAttribute('aria-hidden',String(i!==k))});
   [...dots.children].forEach((d,i)=>d.setAttribute('aria-selected',String(i===k)));
-  const st=k<N-1?STEPS[k]:FINAL;$('capTag').hidden=st.g!=='same';$('capTag').className='tag '+st.g;$('capTag').textContent=st.g==='proj'?'your project':st.g==='field'?'field idea':'same in both';
-  $('capT').textContent=st.t;$('capD').innerHTML=caps(st.d);$('capCtl').innerHTML=st.k?`<label><input type="checkbox" data-k="${st.k}"${ON[st.k]?' checked':''}> on in closed-loop</label>`:'';$('finalCtl').hidden=k!==N-1;
+  const st=k<N-1?STEPS[k]:FINAL;
+  $('capT').textContent=st.t;$('capD').innerHTML=caps(st.d);$('capD').hidden=!st.d;$('capCtl').innerHTML=st.k?`<label><input type="checkbox" data-k="${st.k}"${ON[st.k]?' checked':''}> on in closed-loop</label>`:'';$('finalCtl').hidden=k!==N-1;
   if(ch){cap.dataset.set=1;cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap')}
   if(k===N-1)auto=false;if(k<N-1)paint(k,0);layout();setPB()}
 $('carPrev').addEventListener('click',()=>go(cur-1,true));$('carNext').addEventListener('click',()=>go(cur+1,true));
@@ -942,7 +948,8 @@ function frame(svg,o){
   const tx=(x,y,t,a='middle',w=400,c='var(--text-2)')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="12" font-weight="${w}" fill="${c}">${t}</text>`;
   let s='';
   if(o.cats){(o.xt||[]).forEach(v=>{s+=`<line x1="${sx(v)}" x2="${sx(v)}" y1="${Tp}" y2="${H-B}" stroke="oklch(0 0 0 / .07)"/>`});
-    o.cats.forEach(c=>{s+=tx(L-8,sy(c)+4,c,'end',700,'var(--text)')})}
+    o.cats.forEach(c=>{const ln=[];if(o.wrap)c.split(' ').forEach(w=>{const k=ln.length-1;if(k>=0&&(ln[k]+' '+w).length<=o.wrap)ln[k]+=' '+w;else ln.push(w)});else ln.push(c);
+    const y0=sy(c)+4-(ln.length-1)*7;s+=`<text text-anchor="end" font-size="12" font-weight="700" fill="var(--text)">${ln.map((t,i)=>`<tspan x="${L-8}" y="${y0+i*14}">${t}</tspan>`).join('')}</text>`})}
   else (o.yt||[]).forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="oklch(0 0 0 / ${o.zero!=null&&v===o.zero?.3:.08})"/>`+tx(L-8,sy(v)+4,minus((o.fy||String)(v)),'end')});
   (o.xt||[]).forEach(v=>{s+=tx(sx(v),H-B+18,minus((o.fx||String)(v)))});
   if(o.xl)s+=tx((L+W-R)/2,H-6,o.xl,'middle',600,'var(--text)');
@@ -1111,7 +1118,7 @@ const CARDS=[
 {t:'7 · simulated implant',sub:'could a decoder read what a simulated V1 implant shows?',slides:[
  {t:'a decoder-judged code beats today’s code',ev:`${imp('C. + better code, no recording',5,60).toFixed(1)}% correct, ${(imp('C. + better code, no recording',5,60)/CHANCE).toFixed(1)}× chance, vs ${imp('real responses (upper bound)',null,null).toFixed(0)}% for real vision`,
   draw(svg,c){const v=IMPC.map(([k,n])=>[n,imp(k,5,60)]),top=Math.ceil(Math.max(...v.map(x=>x[1]),2)/2)*2,yt=[];for(let x=0;x<=top;x+=2)yt.push(x);
-   const f=frame(svg,{x:[0,top],cats:v.map(x=>x[0]),xt:yt,xl:'images named correctly (%), 60 electrodes, logistic decoder',L:186});
+   const f=frame(svg,{x:[0,top],cats:v.map(x=>x[0]),xt:yt,xl:'images named correctly (%), 60 electrodes, logistic decoder',L:124,wrap:16});
    f.s+=`<line x1="${f.sx(CHANCE)}" x2="${f.sx(CHANCE)}" y1="${f.T}" y2="${f.H-f.B}" stroke="${LIGHT}" stroke-width="1.5" stroke-dasharray="2 3"/>`+f.tx(f.sx(CHANCE)+4,f.T+10,'chance','start');
    v.forEach(([n,x])=>{const y=f.sy(n),h=Math.min(18,(f.H-f.T-f.B)/v.length-8);f.s+=`<rect x="${f.sx(0)}" y="${y-h/2}" width="${Math.max(0,f.sx(x)-f.sx(0))}" height="${h}" rx="4" fill="var(--purple)" opacity="${fade(c,n)}"/>`;
      f.hits.push({x:f.sx(x),y,a:n,t:`<b>${n}</b> · ${x.toFixed(1)}% (chance ${CHANCE.toFixed(2)}%)`});f.s+=`<text x="${f.sx(x)+6}" y="${y+4}" font-size="12" font-weight="700" fill="var(--text)" opacity="${fade(c,n)}">${x.toFixed(1)}%</text>`});return f}},
@@ -1130,7 +1137,7 @@ const cards=CARDS.map(cd=>{
   const [num,name]=cd.t.split(' · '),el=document.createElement('article');el.className='panel rcard';el.tabIndex=0;
   el.innerHTML=`<button class="rfull" type="button" aria-label="open full screen" data-tip="full screen">${arrow('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')}</button><button class="rclose" type="button" aria-label="close full screen" data-tip="close (esc)">${arrow('M18 6L6 18M6 6l12 12')}</button>
   <div class="chead"><h2 class="ptitle lbl">experiment ${num}<span class="rsep" aria-hidden="true">|</span>${name}</h2><p class="psub">${caps(cd.sub)}</p></div>
-  <div class="rcar"><div class="rtrack">${cd.slides.map(s=>`<div class="rslide"><h3 class="rtitle">${caps(s.t)}</h3>
+  <div class="rcar"><div class="rtrack">${cd.slides.map((s,k)=>`<div class="rslide"><p class="rnum">finding ${k+1} of ${cd.slides.length}</p><h3 class="rtitle">${caps(s.t)}</h3>
   <div class="rplot"><div class="rchart"><svg role="img" aria-label="${s.t}. ${s.ev.replace(/<[^>]+>/g,'')}"></svg><div class="rtip" hidden></div></div>
   <div class="key3 rleg">${caps(s.legend||'')}</div></div><p class="rev">${caps(s.ev)}</p></div>`).join('')}</div></div>
   <div class="cnav"><button class="cbtn rprev" type="button" aria-label="previous finding" data-tip="previous">${arrow('M15 18l-6-6 6-6')}</button><div class="cdots" role="tablist" aria-label="findings"></div><button class="cbtn rnext" type="button" aria-label="next finding" data-tip="next">${arrow('M9 18l6-6-6-6')}</button></div>`;
