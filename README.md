@@ -71,7 +71,7 @@ Then open `notebooks/01_check_session.ipynb`. The first run downloads about 2.2 
 - `notebooks/C_unit_halves.ipynb`: C: A and B's main tests repeated with each area's units split into two halves with no unit in common; saves the halves' rank scores to `data/derived/` and the over-time curves the demo draws to `results/` (about 5 minutes)
 - `notebooks/D_logistic_regression.ipynb`: D: the same tests with the logistic regression decoder (notebook 10's penalty, 5 picks), against nearest-centroid on the same picks; saves the rank scores to `data/derived/` and the over-time curves the demo draws to `results/` (about 40 minutes the first time, then 2)
 - `demo/index.html`: the visualizations page for the talk (onsets demo with its edge-case views, and the implant sim with the encoding pipeline). One self-contained file: open it in a browser and edit it directly. The 3D mouse brain loads three.js from a CDN; offline it falls back to a 2D map
-- `paper/`: the paper in LaTeX (`paper.tex`, `references.bib`); `paper/build.sh` makes Figure 4 (`paper/make_figure4.py`: notebook 14's fig3ab above notebook B's B1, saved as `figures/fig4_history.png`), runs latexmk and writes `paper/paper.pdf`
+- `paper/`: the paper in LaTeX (`paper.tex`, `references.bib`); `paper/build.sh` runs latexmk and writes `paper/paper.pdf`
 - `figures/`: figures for the paper and talk
 - `results/`: small result tables the demo reads (tracked by git, unlike `data/`)
 - `data/`: Allen cache and derived arrays (not tracked by git)
