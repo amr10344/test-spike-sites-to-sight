@@ -270,21 +270,20 @@ h1,.ptitle,.step h3,.pcol h3,.ecard h3{color:var(--purple)}
 body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:none!important}body:not([data-page=results]) #rpage{display:none}
 #rpage{padding-top:16px}.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 .rcard{display:flex;flex-direction:column;position:relative;padding:18px 20px 12px;outline:none}.rcard:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
-.rcard .chead{margin-bottom:10px;padding-right:40px}.rcard .psub{line-height:1.35}
-.rkey{display:flex;align-items:center;gap:10px;min-height:42px}.rkey b{font:700 26px/1 Montserrat,sans-serif;color:var(--purple);font-variant-numeric:tabular-nums;white-space:nowrap}.rkey span{font-size:13px;color:var(--text-2);line-height:1.3}
-.rchart{position:relative;height:270px;margin-top:6px}.rchart svg{display:block;width:100%;height:100%;overflow:visible}
+.rcard .chead{padding-right:40px}.rcard .psub{line-height:1.35}
+.rchart{position:relative;height:290px;margin-top:4px}.rchart svg{display:block;width:100%;height:100%;overflow:visible}
 .rleg{min-height:20px;margin-top:2px}.rleg .dot{display:inline-block;width:9px;height:9px;border-radius:50%;box-sizing:border-box}
-.rcap{font-size:14px;margin:8px 0 0;min-height:4.65em;color:var(--text)}.rcap b{font-weight:700}
 .rcard .cnav{margin-top:auto;padding-top:6px}.rcard .cbtn:disabled{opacity:.35;cursor:default}
 .rtip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));background:var(--text);color:oklch(1 0 0);font:400 12px/1.35 Montserrat,sans-serif;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:5;box-shadow:var(--shadow)}.rtip b{font-weight:700}
 /* full-screen and close: bare icons on the title's line (11px tall, at the card's top padding), not buttons */
 .rclose,.rfull{position:absolute;top:18px;right:20px;height:11px;min-height:0;width:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:none;align-items:center;color:var(--purple-light)}.rclose:hover,.rfull:hover{color:var(--purple);background:none}.rfull{display:inline-flex}.rcard.big .rfull{display:none}.rcard.big .rclose{top:24px;right:32px}
 .rcard.big{position:fixed;inset:clamp(12px,3vw,40px);z-index:1001;cursor:default;overflow:auto;padding:24px 32px 16px}.rcard.big .rclose{display:inline-flex}
-.rcard.big .rcar{flex:1;min-height:0;margin:0 -32px}.rcard.big .rtrack{height:100%}.rcard.big .rslide{height:100%}.rcard.big .rchart{flex:1;height:auto;min-height:220px}.rcard.big .psub{font-size:16px;min-height:0}.rcard.big .rcap{font-size:16px;min-height:0}.rcard.big .rkey b{font-size:34px}.rcard.big .rkey span{font-size:15px}
+.rcard.big .rcar{flex:1;min-height:0;margin:0 -32px}.rcard.big .rtrack{height:100%}.rcard.big .rslide{height:100%}.rcard.big .rchart{flex:1;height:auto;min-height:220px}.rcard.big .psub{font-size:16px;min-height:0}.rcard.big .rtitle{font-size:20px}.rcard.big .rev{font-size:16px;min-height:0}
 .rshade{position:fixed;inset:0;z-index:1000;background:oklch(0 0 0 / .4)}
 .rchart svg text,.rtip{text-transform:none}
 /* every card the same size: rows share one height, and each part keeps a fixed height */
-.rgrid{grid-auto-rows:1fr}.rcard .psub{min-height:2.7em}.rkey b{flex:none}.rcard .ptitle.lbl{color:var(--purple-light);font-size:11px}.rsep{color:oklch(0.783 0 0);font-weight:400;margin:0 10px}
+.rgrid{grid-auto-rows:1fr}.rcard .psub{min-height:2.7em}.rcard .chead{margin-bottom:14px}.rcard .chead::after{content:'';align-self:center;width:96px;height:1px;background:var(--rule);margin-top:10px}.rcard .psub{min-height:0}
+.rtitle{font:700 16px/1.3 Montserrat,sans-serif;color:var(--purple);text-align:center;margin:0}.rev{font-size:14px;line-height:1.4;color:var(--text-2);text-align:center;margin:8px 0 0;min-height:2.8em}.rcard .ptitle.lbl{color:var(--purple-light);font-size:11px}.rsep{color:oklch(0.783 0 0);font-weight:400;margin:0 10px}
 .rcar{position:relative;overflow:hidden;margin:0 -20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .rtrack{display:flex;gap:16px;transition:transform .6s cubic-bezier(.3,.7,.2,1)}.rslide{flex:0 0 calc(100% - 88px);display:flex;flex-direction:column;opacity:0;transition:opacity .5s ease,filter .5s ease}.rslide.near{opacity:.25;filter:saturate(.6);cursor:pointer}.rslide.on{opacity:1;filter:none}
 @media(prefers-reduced-motion:reduce){.rtrack,.rslide{transition:none}}
@@ -323,8 +322,8 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
       <input id="scrub" type="range" min="-25" max="150" step="1" value="-25" aria-label="Time after image onset, ms">
       <div class="btns">
         <span class="spdwrap">
-          <span class="spdbox"><button id="speed" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="playback speed" data-tip="playback speed"><span class="fr"><sup>1</sup><span class="sl">⁄</span><sub>40</sub>×</span></button>
-          <ul id="speedList" role="listbox" hidden><li role="option" data-v="20"><span class="fr"><sup>1</sup><span class="sl">⁄</span><sub>20</sub>×</span></li><li role="option" data-v="40" aria-selected="true"><span class="fr"><sup>1</sup><span class="sl">⁄</span><sub>40</sub>×</span></li><li role="option" data-v="80" class="last"><span class="fr"><sup>1</sup><span class="sl">⁄</span><sub>80</sub>×</span></li></ul></span>
+          <span class="spdbox"><button id="speed" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="playback speed" data-tip="playback speed"><span class="fr"><sup>1</sup><span class="sl">⁄</span><sub>80</sub>×</span></button>
+          <ul id="speedList" role="listbox" hidden><li role="option" data-v="20"><span class="fr"><sup>1</sup><span class="sl">⁄</span><sub>20</sub>×</span></li><li role="option" data-v="40"><span class="fr"><sup>1</sup><span class="sl">⁄</span><sub>40</sub>×</span></li><li role="option" data-v="80" class="last" aria-selected="true"><span class="fr"><sup>1</sup><span class="sl">⁄</span><sub>80</sub>×</span></li></ul></span>
         </span>
         <button id="play" type="button">Play</button>
         <button id="restart" type="button" aria-label="restart" data-tip="restart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
@@ -338,7 +337,7 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
     <div class="chead"><h2 class="ptitle lbl">Mouse Brain</h2><p class="psub">Eight recorded visual areas*</p></div>
     <div id="b3" role="img" aria-label="3D mouse brain with eight visual areas lighting up over time. Drag to rotate.">
       <canvas id="cv"></canvas><div id="labels"></div><div id="tip" hidden></div>
-      <button id="resetView" type="button">Reset view</button>
+      <button id="resetView" type="button">reset view</button>
       <label id="seeThru"><input type="checkbox" id="xray" checked> Transparent</label>
     </div>
     <div class="fig" id="map" role="img" aria-label="Top view of a mouse brain with eight visual areas lighting up over time" hidden><svg id="mapS" viewBox="0 0 1000 580" preserveAspectRatio="xMidYMid meet"></svg></div>
@@ -432,7 +431,7 @@ const cssv=n=>{const x=document.createElement('canvas').getContext('2d',{willRea
 const PAL={rp:cssv('--primary-response-color'),rs:cssv('--secondary-response-color'),ip:cssv('--primary-info-color'),is:cssv('--secondary-info-color'),pp:cssv('--primary-purple-accent'),ps:cssv('--secondary-purple-accent'),lg:cssv('--light-gray'),hp:cssv('--hover-purple')};
 const PURPLE_HOVER='color-mix(in srgb,var(--secondary-purple-accent),var(--primary-purple-accent) 30%)';
 const T0=-25,T1=150;
-let t=T0,playing=false,last=0,slow=40;
+let t=T0,playing=false,last=0,slow=80;
 const $=id=>document.getElementById(id);
 const mapS=$('mapS'),tlS=$('tlS');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -969,6 +968,7 @@ function ends(f,items){  // names at the right end of each line, nudged apart so
   const over=prev-(f.H-f.B+4);if(over>0)order.forEach(k=>pos[k]-=over);
   items.forEach((i,k)=>{f.s+=`<text x="${f.W-f.R+6}" y="${pos[k]+4}" font-size="12" font-weight="700" fill="var(--text)" opacity="${i.op??1}">${i.a}</text>`});
 }
+const lab=(f,x,y,t,o={})=>{f.s+=`<text x="${f.sx(x)+(o.dx||0)}" y="${f.sy(y)+(o.dy||0)}" text-anchor="${o.anchor||'start'}" font-size="12" font-weight="700" fill="var(--text)" opacity="${o.op??1}">${t}</text>`};
 const fade=(card,a)=>!card.hov||card.hov===a?1:.16;
 
 // ---- data
@@ -997,91 +997,80 @@ const k80end=ORDER.filter(a=>k80[a]).map(a=>k80[a][k80[a].length-1].k80);
 const span=c=>{const r=(POOL[c]||[]).find(r=>r.t===250);return r?(r['n_units min']===r['n_units max']?`${r['n_units min']}`:`${r['n_units min']}–${r['n_units max']}`):'–'};
 // both pooling slides: accuracy over time for two curves of results/exp4_pooled_curves.csv
 const poolDraw=S=>(svg,c)=>{const top=Math.ceil(Math.max(...S.flatMap(([k])=>(POOL[k]||[]).map(r=>100*r.median_acc)))/5)*5;
-   const yt=nice(top),f=frame(svg,{x:[40,250],y:[0,yt[yt.length-1]],xt:[50,100,150,200,250],yt,xl:'spikes counted from 0 ms up to (ms)',yl:'images named correctly (%)'});
+   const yt=nice(top),f=frame(svg,{x:[40,250],y:[0,yt[yt.length-1]],xt:[50,100,150,200,250],yt,xl:'spikes counted from 0 ms up to (ms)',yl:'images named correctly (%)',R:40});
    hline(f,CHANCE,LIGHT,'2 3','chance');
-   S.forEach(([k,cc,n])=>line(f,(POOL[k]||[]).map(r=>[r.t,100*r.median_acc]),cc,{w:2.5,op:fade(c,n),a:n,tip:q=>`<b>${n}</b> · ${q[0]} ms · ${q[1].toFixed(1)}%`}));return f};
+   S.forEach(([k,cc,n])=>{line(f,(POOL[k]||[]).map(r=>[r.t,100*r.median_acc]),cc,{w:2.5,op:fade(c,n),a:n,tip:q=>`<b>${n}</b> · ${q[0]} ms · ${q[1].toFixed(1)}%`});lab(f,250,pool(k,250),`${pool(k,250).toFixed(0)}%`,{dx:6,dy:4,op:fade(c,n)})});return f};
 const pool=(c,t)=>{const r=(POOL[c]||[]).find(r=>r.t===t);return r?100*r.median_acc:null};
 
 // ---- the cards, in paper order; captions: result, then what it means
 const CARDS=[
-{t:'1 · decoding over time',sub:'every area can name the image by 250 ms, and higher areas get there later',slides:[
- {key:[`${last(best)['accuracy (%)'].toFixed(1)}%`,`${best} at 250 ms, the best of 8 areas (chance ${CHANCE.toFixed(2)}%)`],
-  cap:'<b>Every area names the image above chance by 250 ms.</b> The decoder picks 1 of 118 images from 20 units; accuracy climbs from about 50 ms and keeps rising.',
+{t:'1 · decoding over time',sub:'how soon can each area tell which image it is?',slides:[
+ {t:'every area names the image by 250 ms',ev:`${best} is best at ${last(best)['accuracy (%)'].toFixed(1)}% correct by 250 ms; chance is ${CHANCE.toFixed(2)}%`,
   draw(svg,c){const top=Math.ceil(Math.max(...ORDER.filter(a=>acc[a]).map(a=>Math.max(...acc[a].map(r=>r['accuracy (%)']+(r['accuracy SEM']||0)))))/4)*4;
    const f=frame(svg,{x:[0,250],y:[0,top],xt:[0,50,100,150,200,250],yt:[0,top/4,top/2,3*top/4,top],xl:'spikes counted from 0 ms up to (ms)',yl:'images named correctly (%)',R:44});
    hline(f,CHANCE,LIGHT,'2 3','chance');
    ORDER.filter(a=>acc[a]).forEach(a=>{const p=acc[a].map(r=>[r['window (ms)'],r['accuracy (%)'],r['accuracy SEM']]);band(f,p,col(a),.1*fade(c,a));
      line(f,p,col(a),{op:fade(c,a),a,tip:q=>`<b>${a}</b> · ${q[0]} ms · ${q[1].toFixed(1)}%`})});
-   ends(f,ORDER.filter(a=>acc[a]).map(a=>({a,y:last(a)['accuracy (%)'],op:fade(c,a)})));return f}},
- {key:[`${SLOPE} ms`,'later per unit of hierarchy score, within each mouse'],
-  cap:'<b>Information onset rises with hierarchy score</b> (p = 0.066; 0.008 without LP, chosen post hoc). LGN is first and AM never earlier than V1, but LM, AL and RL are too close to V1 to order.',
+   ends(f,ORDER.filter(a=>acc[a]).map(a=>({a,y:last(a)['accuracy (%)'],op:fade(c,a)})));lab(f,250,last(best)['accuracy (%)'],`${last(best)['accuracy (%)'].toFixed(1)}%`,{dx:-4,dy:-9,anchor:'end'});return f}},
+ {t:'higher areas get there later',ev:`information onset rises ${SLOPE} ms per unit of hierarchy score, within each mouse (p = 0.066)`,
   draw(svg,c){const lo=Math.min(...ons.map(r=>r['onset minus mouse average (ms)']-(r.SEM||0))),hi=Math.max(...ons.map(r=>r['onset minus mouse average (ms)']+(r.SEM||0)));
    const ylo=Math.floor(lo/20)*20,yhi=Math.ceil(hi/20)*20,yt=[];for(let v=ylo;v<=yhi;v+=20)yt.push(v);
    const f=frame(svg,{x:[-0.6,0.5],y:[ylo,yhi],xt:[-0.5,-0.25,0,0.25,0.5],yt,zero:0,fy:v=>(v>0?'+':'')+v,xl:'anatomical hierarchy score',yl:'onset vs the mouse’s average (ms)'});
-   f.s+=`<line x1="${f.sx(-0.56)}" x2="${f.sx(0.47)}" y1="${f.sy(SLOPE*(-0.56-scoreMean))}" y2="${f.sy(SLOPE*(0.47-scoreMean))}" stroke="${GRAY}" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+   f.s+=`<line x1="${f.sx(-0.56)}" x2="${f.sx(0.47)}" y1="${f.sy(SLOPE*(-0.56-scoreMean))}" y2="${f.sy(SLOPE*(0.47-scoreMean))}" stroke="${GRAY}" stroke-width="1.5" stroke-dasharray="6 4"/>`;lab(f,-0.2,SLOPE*(-0.2-scoreMean),`${SLOPE} ms per unit`,{dy:22,anchor:'middle'});
    ons.forEach(r=>{const a=r.area,x=r['hierarchy score'],y=r['onset minus mouse average (ms)'];erry(f,x,y-r.SEM,y+r.SEM,col(a),fade(c,a));
      point(f,x,y,col(a),a,`<b>${a}</b> · onset ${r['onset (ms)'].toFixed(0)} ms (mean of ${r.mice} mice)`,{op:fade(c,a)});
      f.s+=f.tx(f.sx(x)+9,f.sy(y)-7,a,'start',700,'var(--text)').replace('<text','<text opacity="'+fade(c,a)+'"')});return f}},
- {key:[crossAt('V1')===crossAt('AM')?`${crossAt('V1')} ms`:`${crossAt('V1')} · ${crossAt('AM')} ms`,crossAt('V1')===crossAt('AM')?'when the current image overtakes the previous one, in both V1 and AM':'when the current image overtakes the previous one (V1 · AM)'],legend:`<span>${sw(GRAY)}current image</span><span>${sw(GRAY,1)}previous image</span>`,
-  cap:'<b>The previous image is still readable when a new one appears.</b> It peaks at 60 to 90 ms; the new image only overtakes it at about 130 ms, because images run back to back.',
+ {t:'the previous image lingers',ev:`it peaks at 60 to 90 ms; the new image overtakes it at ${crossAt('V1')} ms in V1${crossAt('AM')===crossAt('V1')?' and AM':`, ${crossAt('AM')} ms in AM`}`,legend:`<span>${sw(GRAY)}current image</span><span>${sw(GRAY,1)}previous image</span>`,
   draw(svg,c){const A=['V1','AM'],top=Math.ceil(Math.max(...A.map(a=>Math.max(...acc[a].map(r=>Math.max(r['current image, 20 picks (%)'],r['previous image, 20 picks (%)'])))))/4)*4;
    const f=frame(svg,{x:[0,250],y:[0,top],xt:[0,50,100,150,200,250],yt:[0,top/4,top/2,3*top/4,top],xl:'spikes counted from 0 ms up to (ms)',yl:'images named correctly (%)',R:44});
    hline(f,CHANCE,LIGHT,'2 3','chance');
    A.forEach(a=>{[['current image, 20 picks (%)',0,'current'],['previous image, 20 picks (%)',1,'previous']].forEach(([k,d,n])=>line(f,acc[a].map(r=>[r['window (ms)'],r[k]]),col(a),{dash:d,op:fade(c,a),a,tip:q=>`<b>${a}</b>, ${n} image · ${q[0]} ms · ${q[1].toFixed(1)}%`}));
      const x=crossAt(a);f.s+=`<line x1="${f.sx(x)}" x2="${f.sx(x)}" y1="${f.T}" y2="${f.H-f.B}" stroke="${col(a)}" stroke-width="1" opacity="${.5*fade(c,a)}"/>`});
-   ends(f,A.map(a=>({a,y:last(a)['current image, 20 picks (%)'],op:fade(c,a)})));return f}}]},
-{t:'2 · response vs information',sub:'firing changes 20 to 50 ms before the image can be named (75 ms in LP)',slides:[
- {key:[`${fl[0]['latency (ms): median'].toFixed(0)} → ${Math.max(...fl.map(r=>r['latency (ms): median'])).toFixed(0)} ms`,'median unit’s flash latency, LGN to the slowest area'],legend:`<span>${dot(RESP)}median unit, all mice</span><span>${sw(RESP)}middle half of units</span>`,
-  cap:'<b>To a full-field flash, latency rises along the hierarchy</b> (18 ms per unit of score, p = 0.036), reproducing Siegle et al. (2021). Higher areas also respond more weakly, which explains most of the rise.',
+   ends(f,A.map(a=>({a,y:last(a)['current image, 20 picks (%)'],op:fade(c,a)})));f.s+=f.tx(f.sx(crossAt('V1'))+5,f.T+12,`${crossAt('V1')} ms`,'start',700,'var(--text)');return f}}]},
+{t:'2 · response vs information',sub:'how long after an area starts firing can it name the image?',slides:[
+ {t:'flash latency follows the hierarchy',ev:`median first spike after a flash: LGN ${fl[0]['latency (ms): median'].toFixed(0)} ms, PM ${Math.max(...fl.map(r=>r['latency (ms): median'])).toFixed(0)} ms (p = 0.036)`,legend:`<span>${dot(RESP)}median unit, all mice</span><span>${sw(RESP)}middle half of units</span>`,
   draw(svg,c){const f=frame(svg,{x:[20,140],cats:fl.map(r=>r.area),xt:[20,40,60,80,100,120,140],xl:'first response after a flash (ms)'});
    fl.forEach(r=>{const a=r.area;errx(f,a,r['latency (ms): 25th'],r['latency (ms): 75th'],RESP,.45*fade(c,a));
-     point(f,r['latency (ms): median'],a,RESP,a,`<b>${a}</b> · median ${r['latency (ms): median'].toFixed(0)} ms, middle half ${r['latency (ms): 25th'].toFixed(0)}–${r['latency (ms): 75th'].toFixed(0)} ms · ${r.units} units`,{op:fade(c,a)})});return f}},
- {key:[`${gapRange[0].toFixed(0)}–${gapRange[1].toFixed(0)} ms`,'from firing changing to the image being named'],legend:`<span>${dot('oklch(1 0 0);border:2.5px solid '+RESP)}firing changes</span><span>${dot(INFO)}image named</span><span>${sw('var(--purple-22)')}gap</span>`,
-  cap:'<b>In every area the image is named well after firing first changes.</b> No mouse-area has a gap under 16 ms. Most of the hierarchy’s delay (26 of 36 ms per unit of score) is a longer gap, though that trend alone is not significant (p = 0.11).',
+     if(a==='LGN'||r['latency (ms): median']===Math.max(...fl.map(q=>q['latency (ms): median'])))lab(f,r['latency (ms): 75th'],a,`${r['latency (ms): median'].toFixed(0)} ms`,{dx:8,dy:4,op:fade(c,a)});point(f,r['latency (ms): median'],a,RESP,a,`<b>${a}</b> · median ${r['latency (ms): median'].toFixed(0)} ms, middle half ${r['latency (ms): 25th'].toFixed(0)}–${r['latency (ms): 75th'].toFixed(0)} ms · ${r.units} units`,{op:fade(c,a)})});return f}},
+ {t:'naming comes 20 to 50 ms after firing',ev:`the gap runs from ${gapRange[0].toFixed(0)} ms in LGN to 49 ms in PM, and ${gapRange[1].toFixed(0)} ms in LP`,legend:`<span>${dot('oklch(1 0 0);border:2.5px solid '+RESP)}firing changes</span><span>${dot(INFO)}image named</span><span>${sw('var(--purple-22)')}gap</span>`,
   draw(svg,c){const f=frame(svg,{x:[20,140],cats:gap.map(r=>r.area),xt:[20,40,60,80,100,120,140],xl:'ms after image onset (mean over mice)'});
    gap.forEach(r=>{const a=r.area,ro=r['response (ms)'],io=r['information (ms)'],y=f.sy(a);
      f.s+=`<line x1="${f.sx(ro)}" x2="${f.sx(io)}" y1="${y}" y2="${y}" stroke="var(--purple-22)" stroke-width="8" opacity="${fade(c,a)}"/>`;
      const t=`<b>${a}</b> · fires at ${ro.toFixed(0)} ms, named at ${io.toFixed(0)} ms · gap ${r['gap (ms)'].toFixed(0)} ms (${r.mice} mice)`;
-     point(f,ro,a,RESP,a,t,{hollow:1,op:fade(c,a)});point(f,io,a,INFO,a,t,{op:fade(c,a)})});return f}}]},
-{t:'3 · dimensions',sub:'identity starts in a few directions of activity and spreads into more over time',slides:[
- {key:[`${Math.round(Math.min(...k80end))}–${Math.round(Math.max(...k80end))} of 20`,'components for 80% of each area’s accuracy at 250 ms'],
-  legend:areaKey(ORDER.filter(a=>share[a])),cap:'<b>A few directions carry most of what an area knows.</b> At 250 ms, 80% of the above-chance accuracy needs 5 (LP) to 10 (V1) of 20 principal components.',
+     point(f,ro,a,RESP,a,t,{hollow:1,op:fade(c,a)});point(f,io,a,INFO,a,t,{op:fade(c,a)});lab(f,io,a,`${r['gap (ms)'].toFixed(0)} ms`,{dx:10,dy:4,op:fade(c,a)})});return f}}]},
+{t:'3 · dimensions',sub:'how many directions of activity carry the image?',slides:[
+ {t:'a few directions carry most of it',ev:`at 250 ms, ${Math.round(Math.min(...k80end))} (LP) to ${Math.round(Math.max(...k80end))} (V1) of 20 components give 80% of the accuracy`,legend:areaKey(ORDER.filter(a=>share[a])),
   draw(svg,c){const f=frame(svg,{x:[1,20],y:[0,1],xt:[1,5,10,15,20],yt:[0,.2,.4,.6,.8,1],fy:v=>Math.round(v*100)+'%',xl:'principal components kept (k)',yl:'share of full accuracy',R:44});
    hline(f,.8,GRAY,'6 4','80%');
    ORDER.filter(a=>share[a]).forEach(a=>line(f,share[a].map(r=>[r['components (k)'],r['share of full accuracy']]),col(a),{op:fade(c,a),a,tip:q=>`<b>${a}</b> · ${q[0]} components · ${Math.round(100*q[1])}%`}));
    return f}},
   // within-area slope and sign test: notebook 19, section on growth over time
- {key:['+2.8','components needed per 100 ms (38 of 39 mouse-areas grow)'],
-  cap:'<b>The number of directions needed grows over time</b> (sign test p &lt; 10<sup>−9</sup>), and still by 1.6 per 100 ms with accuracy held fixed. Across areas it tracks accuracy, not the hierarchy.',
+ {t:'more directions are needed over time',ev:'+2.8 components per 100 ms, growing in 38 of 39 mouse-areas',
   draw(svg,c){const top=Math.ceil(Math.max(...ORDER.filter(a=>k80[a]).flatMap(a=>k80[a].map(r=>r.k80||0)))/2)*2,yt=[];for(let v=0;v<=top;v+=2)yt.push(v);
    const f=frame(svg,{x:[40,250],y:[0,top],xt:[50,100,150,200,250],yt,xl:'spikes counted from 0 ms up to (ms)',yl:'k80 (components)',R:44});
    ORDER.filter(a=>k80[a]).forEach(a=>line(f,k80[a].filter(r=>r['window (ms)']>=40).map(r=>[r['window (ms)'],r.k80,r.mice]),col(a),{op:fade(c,a),a,tip:q=>`<b>${a}</b> · ${q[0]} ms · k80 ${q[1].toFixed(1)} (${q[2]} mice)`}));
    ends(f,ORDER.filter(a=>k80[a]).map(a=>({a,y:k80[a][k80[a].length-1].k80,op:fade(c,a)})));return f}}]},
-{t:'4 · repeats',sub:'a recent repeat shrinks the late response but does not make the image readable sooner',slides:[
- {key:[`−${biggest.v.toFixed(0)}%`,`late response 2 images after a repeat (${biggest.a}, the largest drop)`],legend:areaKey(lateFit.map(r=>r.area)),
-  cap:'<b>Two images after a repeat, the late (80–250 ms) response is 5 to 14% smaller in all six cortical areas.</b> The thalamus barely shows it; lines are exponential fits.',
+{t:'4 · repeats',sub:'does seeing an image again change the response or its timing?',slides:[
+ {t:'a recent repeat shrinks the late response',ev:`${biggest.v.toFixed(0)}% smaller in ${biggest.a} two images later; 5 to 14% across the cortex`,legend:areaKey(lateFit.map(r=>r.area)),
   draw(svg,c){const pts=fpts.filter(r=>r.window==='late'&&CORTEX.includes(r.area)),lo=Math.floor(Math.min(...pts.map(r=>r['change (%)']-(r.SEM||0)))/5)*5,yt=[];for(let v=lo;v<=5;v+=5)yt.push(v);
    const f=frame(svg,{x:[1.8,600],xlog:1,y:[lo,5],xt:[2,5,10,20,50,100,500],yt,zero:0,fy:v=>(v>0?'+':'')+v,xl:'images since the last showing',yl:'late response vs a fresh showing (%)',R:44});
    const xs=[];for(let d=2;d<=600;d*=1.08)xs.push(d);
    lateFit.forEach(r=>{const a=r.area;line(f,xs.map(d=>[d,-100*r.drop/r.far*Math.exp(-(d-2)/tauOf(r))]),col(a),{op:fade(c,a)});
      pts.filter(p=>p.area===a).forEach(p=>point(f,p['images back'],p['change (%)'],col(a),a,`<b>${a}</b> · ${p['images back'].toFixed(0)} images back · ${sg(p['change (%)'])}%`,{r:3.5,op:fade(c,a)}))});
-   return f}},
- {key:[tauRange.join('–'),'images for the drop to fade (time constant, about 2 to 5 s)'],
-  cap:`<b>The drop fades with a time constant of ${tauRange.join(' to ')} images</b>, with no trend along the hierarchy (p = 0.69). Bars are 95% confidence intervals.`,
+   lab(f,2,-biggest.v,`−${biggest.v.toFixed(0)}% (${biggest.a})`,{dx:10,dy:4});return f}},
+ {t:'the drop fades within seconds',ev:`time constant ${tauRange.join(' to ')} images (about 2 to 5 s), with no hierarchy trend`,
   draw(svg,c){const R=lateFit.filter(shownTau),hi=Math.max(...R.map(r=>r['tau high']));
    const f=frame(svg,{x:[-0.45,0.5],y:[1,Math.max(100,hi*1.1)],ylog:1,xt:[-0.25,0,0.25,0.5],yt:[1,3,10,30,100,300,1000].filter(v=>v<=Math.max(100,hi*1.1)),xl:'anatomical hierarchy score',yl:'time constant τ (images)'});
    R.forEach(r=>{const a=r.area,x=r['hierarchy score'];erry(f,x,r['tau low'],r['tau high'],col(a),.6*fade(c,a));
      point(f,x,tauOf(r),col(a),a,`<b>${a}</b> · τ ${tauOf(r).toFixed(1)} images (95% CI ${r['tau low'].toFixed(1)}–${r['tau high'].toFixed(1)})`,{op:fade(c,a)});
      f.s+=f.tx(f.sx(x)+9,f.sy(tauOf(r))+4,a,'start',700,'var(--text)').replace('<text','<text opacity="'+fade(c,a)+'"')});return f}},
- {key:[`${sg(meanShift)} ms`,'mean shift in information onset after a repeat (p = 0.66)'],legend:`<span>${dot(GRAY)}far baseline (51+ back)</span><span>${dot('var(--purple)')}recent repeat (2–5 back)</span>`,
-  cap:'<b>Repeats are not readable sooner.</b> Onsets move by a few ms either way; a shift of about 13 ms would likely have been caught. At 250 ms repeats are named slightly less often.',
+ {t:'repeats are not readable sooner',ev:`information onset moves ${sg(meanShift)} ms on average (p = 0.66)`,legend:`<span>${dot(GRAY)}far baseline (51+ back)</span><span>${dot('var(--purple)')}recent repeat (2–5 back)</span>`,
   draw(svg,c){const R=ronset.filter(r=>r['onset, recent (ms)']!=null||r['onset, baseline (ms)']!=null).sort((p,q)=>ORDER.indexOf(p.area)-ORDER.indexOf(q.area)),hi=Math.ceil(Math.max(160,...R.flatMap(r=>[r['onset, recent (ms)']||0,r['onset, baseline (ms)']||0]))/40)*40,xt=[];for(let v=40;v<=hi;v+=40)xt.push(v);
    const f=frame(svg,{x:[40,hi],cats:R.map(r=>r.area),xt,xl:'information onset (ms)'});
    R.forEach(r=>{const a=r.area,b=r['onset, baseline (ms)'],n=r['onset, recent (ms)'],t=`<b>${a}</b> · baseline ${b??'–'} ms, repeat ${n??'–'} ms${r['Δ (ms)']!=null?` · Δ ${sg(r['Δ (ms)'],0)} ms`:''}`;
      if(b!=null&&n!=null)f.s+=`<line x1="${f.sx(b)}" x2="${f.sx(n)}" y1="${f.sy(a)}" y2="${f.sy(a)}" stroke="var(--purple-22)" stroke-width="6" opacity="${fade(c,a)}"/>`;
      if(b!=null)point(f,b,a,GRAY,a,t,{op:fade(c,a)});if(n!=null)point(f,n,a,'var(--purple)',a,t,{op:fade(c,a)})});return f}},
- {key:[v1grat?v1grat['same / orthogonal'].toFixed(2)+' vs 0.90':'–','V1 same ÷ orthogonal grating, 1 back: ours vs Fritsche et al. (2022)'],legend:`<span>${dot('oklch(0.2 0 0)')}Fritsche et al., V1</span>`,
-  cap:'<b>The same measure replicates Fritsche et al. (2022) on static gratings.</b> A grating after the same orientation drives V1 less; the slow recovery has a time constant of 9.3 gratings (theirs: 9.1).',
+ {t:'it replicates Fritsche et al. (2022)',ev:`V1 same ÷ orthogonal grating ratio ${v1grat?v1grat['same / orthogonal'].toFixed(2):'–'}, theirs 0.90; slow recovery 9.3 vs 9.1 gratings`,legend:`<span>${dot('oklch(0.2 0 0)')}Fritsche et al., V1</span>`,
   draw(svg,c){const A=CORTEX.filter(a=>grat[a]),vals=A.flatMap(a=>grat[a].map(r=>r['same / orthogonal']).filter(v=>v!=null)),lo=Math.floor(Math.min(.86,...vals)*50)/50;
    const yt=[];for(let v=lo;v<=1.0201;v+=.04)yt.push(+v.toFixed(2));
    const f=frame(svg,{x:[0,20.5],y:[lo,1.02],xt:[1,5,10,15,20],yt,zero:1,fy:v=>v.toFixed(2),xl:'gratings back (n)',yl:'same ÷ orthogonal orientation',R:44});
@@ -1090,55 +1079,47 @@ const CARDS=[
      grat[a].filter(r=>r['same / orthogonal']!=null).forEach(r=>point(f,r['gratings back'],r['same / orthogonal'],col(a),a,`<b>${a}</b> · ${r['gratings back']} back · ${r['same / orthogonal'].toFixed(3)}`,{r:3,op:fade(c,a)}))});
    erry(f,0.6,.89,.91,'oklch(0.2 0 0)');point(f,0.6,.90,'oklch(0.2 0 0)','Fritsche','<b>Fritsche et al. (2022)</b> · V1, 1 back · 0.90');
    ends(f,A.map(a=>({a,y:grat[a].filter(r=>r.fit!=null).slice(-1)[0].fit,op:fade(c,a)})));return f}}]},
-{t:'5 · image content',sub:'images whose visible contrast lies in fine detail are read later',slides:[
+{t:'5 · image content',sub:'are some images read sooner than others?',slides:[
   // the paper’s summary of notebook A section 3 (0.47–0.66 outside LP)
- {key:['≈0.55','split-half reliability of each image’s speed, most areas'],
-  cap:'<b>Some images are reliably read sooner than others.</b> Two halves of the showings agree on which images are fast, so about half of the differences belong to the image; contrast alone does not predict it.',
+ {t:'some images are reliably read sooner',ev:'split-half reliability about 0.55 in most areas',
   draw(svg,c){const f=frame(svg,{x:[0,1],cats:reliab.map(r=>r.area),xt:[0,.25,.5,.75,1],fx:v=>v.toFixed(2),xl:'reliability of time to half (Spearman–Brown)'});
    reliab.forEach(r=>{const a=r.area,v=r['speed: reliability'],y=f.sy(a),h=Math.min(16,(f.H-f.T-f.B)/reliab.length-6);
      f.s+=`<rect x="${f.sx(0)}" y="${y-h/2}" width="${f.sx(v)-f.sx(0)}" height="${h}" rx="4" fill="${col(a)}" opacity="${fade(c,a)}"/>`;
-     f.hits.push({x:f.sx(v),y,a,t:`<b>${a}</b> · reliability ${v.toFixed(2)} · ${r['images kept']} images`})});return f}},
- {key:['90–160 ms','where fine-detail images trail coarse ones most'],legend:`<span>${sw(GRAY)}coarsest third of images</span><span>${sw('var(--purple)')}finest third</span><span>${sw('var(--purple-22)')}lag window</span>`,
-  cap:'<b>Images with their contrast in fine detail are read later</b> (partial r = +0.13, p = 0.003, the test fixed in advance), in 6 of 8 areas and 5 of 6 mice.',
+     f.hits.push({x:f.sx(v),y,a,t:`<b>${a}</b> · reliability ${v.toFixed(2)} · ${r['images kept']} images`});f.s+=`<text x="${f.sx(v)+6}" y="${y+4}" font-size="12" font-weight="700" fill="var(--text)" opacity="${fade(c,a)}">${v.toFixed(2)}</text>`});return f}},
+ {t:'fine-detail images are read later',ev:'they trail coarse ones most at 90 to 160 ms (partial r = +0.13, p = 0.003)',legend:`<span>${sw(GRAY)}coarsest third of images</span><span>${sw('var(--purple)')}finest third</span><span>${sw('var(--purple-22)')}lag window</span>`,
   draw(svg,c){const f=frame(svg,{x:[0,250],y:[0,.25],xt:[0,50,100,150,200,250],yt:[0,.05,.1,.15,.2,.25],fy:v=>v.toFixed(2),xl:'spikes counted from 0 ms up to (ms)',yl:'rank score above guessing'});
    f.s+=`<rect x="${f.sx(90)}" y="${f.T}" width="${f.sx(160)-f.sx(90)}" height="${f.H-f.T-f.B}" fill="var(--purple-22)" opacity=".5"/>`;
    [['coarse third: rank score above guessing',GRAY,'coarse'],['fine third: rank score above guessing','var(--purple)','fine']].forEach(([k,cc,n])=>line(f,RB.map(r=>[r.window_ms,r[k]]),cc,{w:2.5,op:fade(c,n),a:n,tip:q=>`<b>${n} third</b> · ${q[0]} ms · ${q[1].toFixed(3)}`}));return f}},
- {key:[`r = ${minus(deepest.r.toFixed(2))}`,`fine-detail share vs rank score at its lowest, ${deepest.t} ms`],legend:`<span>${sw('var(--purple)')}correlation over images</span><span>${dot('var(--purple)')}p &lt; 0.05</span>`,
-  cap:'<b>The fine-detail images fall behind from about 80 ms</b> and partly catch up by 250 ms, as expected if coarse structure is read first and detail later.',
+ {t:'the lag peaks around 100 ms',ev:`fine-detail share vs rank score reaches r = ${minus(deepest.r.toFixed(2))} at ${deepest.t} ms, then partly recovers`,legend:`<span>${sw('var(--purple)')}correlation over images</span><span>${dot('var(--purple)')}p &lt; 0.05</span>`,
   draw(svg,c){const k='fine share vs rank score above guessing: r',p='fine share vs rank score above guessing: p';
    const f=frame(svg,{x:[0,250],y:[-.2,.1],xt:[0,50,100,150,200,250],yt:[-.2,-.1,0,.1],zero:0,fy:v=>(v>0?'+':'')+v.toFixed(1),xl:'spikes counted from 0 ms up to (ms)',yl:'correlation with fine-detail share (r)'});
    f.s+=`<rect x="${f.sx(90)}" y="${f.T}" width="${f.sx(160)-f.sx(90)}" height="${f.H-f.T-f.B}" fill="var(--purple-22)" opacity=".5"/>`;
    line(f,RB.map(r=>[r.window_ms,r[k]]),'var(--purple)',{w:2.5});
    RB.forEach(r=>{if(r[k]==null)return;const sig=r[p]<.05;if(sig)point(f,r.window_ms,r[k],'var(--purple)',null,null,{r:4});
-     f.hits.push({x:f.sx(r.window_ms),y:f.sy(r[k]),a:'r',t:`${r.window_ms} ms · r ${sg(r[k],3)} · p ${r[p].toFixed(3)}`})});return f}},
+     f.hits.push({x:f.sx(r.window_ms),y:f.sy(r[k]),a:'r',t:`${r.window_ms} ms · r ${sg(r[k],3)} · p ${r[p].toFixed(3)}`})});lab(f,deepest.t,deepest.r,`r = ${minus(deepest.r.toFixed(2))}`,{dy:20,anchor:'middle'});return f}},
   // notebooks C (unit halves) and D (logistic regression)
- {key:['2 of 2','checks that find it again: separate neurons, another decoder'],legend:`<span>${sw('var(--purple)')}half A of the units</span><span>${sw('var(--purple)',1)}half B</span><span>${sw(RESP)}logistic regression</span>`,
-  cap:'<b>The lag holds in two halves of each area’s units with no unit in common, and with logistic regression</b>, where fine-detail images fall further behind and do not catch up.',
+ {t:'it holds with other neurons and another decoder',ev:'in two halves of each area’s units with none in common, and with logistic regression',legend:`<span>${sw('var(--purple)')}half A of the units</span><span>${sw('var(--purple)',1)}half B</span><span>${sw(RESP)}logistic regression</span>`,
   draw(svg,c){const f=frame(svg,{x:[0,250],y:[-.3,.1],xt:[0,50,100,150,200,250],yt:[-.3,-.2,-.1,0,.1],zero:0,fy:v=>(v>0?'+':'')+v.toFixed(1),xl:'spikes counted from 0 ms up to (ms)',yl:'correlation with fine-detail share (r)'});
    const S=[[RC,'half A: r','var(--purple)',0,'half A'],[RC,'half B: r','var(--purple)',1,'half B'],[RD,'logistic regression, picks 1-5: r',RESP,0,'logistic regression']];
    S.forEach(([rows,k,cc,d,n])=>line(f,rows.map(r=>[r.window_ms,r[k]]),cc,{dash:d,op:fade(c,n),a:n,tip:q=>`<b>${n}</b> · ${q[0]} ms · r ${q[1]==null?'–':sg(q[1],3)}`}));return f}}]},
-{t:'6 · pooling areas',sub:'spreading units across the areas already online does not beat the best single area',slides:[
- {key:[`${pool('pooled40_response',250)?.toFixed(0)}% vs ${pool('best40_response',250)?.toFixed(0)}%`,'at 250 ms: 40 units spread over areas vs 40 from the best area'],legend:`<span>${sw('var(--purple)')}40 units from the best single area</span><span>${sw(RESP)}40 units spread over online areas</span>`,
-  cap:'<b>With the total fixed at 40 units, spreading them across online areas decodes worse</b> than the best single area (LGN early, V1 later) from 60 ms on, in all 3 mice with every area, with either decoder.',
+{t:'6 · pooling areas',sub:'does combining the areas that are already online help?',slides:[
+ {t:'pooling areas doesn’t beat the best one',ev:`with 40 units: ${pool('pooled40_response',250).toFixed(0)}% spread over areas vs ${pool('best40_response',250).toFixed(0)}% from the best area, at 250 ms`,legend:`<span>${sw('var(--purple)')}40 units from the best single area</span><span>${sw(RESP)}40 units spread over online areas</span>`,
   draw:poolDraw([['best40_response','var(--purple)','best single area'],['pooled40_response',RESP,'spread over areas']])},
- {key:[`${sg(pool('pooled_response',250)-pool('best_matched_response',250),0)} points`,`at 250 ms for 20 units per online area, but the pool has ${span('pooled_response')} units and one area only ${span('best_matched_response')}`],legend:`<span>${sw(RESP)}20 units from each online area</span><span>${sw('var(--purple)')}best single area, all the units it has</span>`,
-  cap:'<b>Pooling looks better only when it simply has more units.</b> Once every single area runs out of units, the pool’s lead is population size, not the combination of areas.',
+ {t:'more units, not more areas, is what helps',ev:`the pool’s ${sg(pool('pooled_response',250)-pool('best_matched_response',250),0)}-point lead comes from ${span('pooled_response')} units vs ${span('best_matched_response')} in one area`,legend:`<span>${sw(RESP)}20 units from each online area</span><span>${sw('var(--purple)')}best single area, all the units it has</span>`,
   draw:poolDraw([['best_matched_response','var(--purple)','best single area, all its units'],['pooled_response',RESP,'20 units per online area']])}]},
-{t:'7 · simulated implant',sub:'a code chosen with the decoder as judge beats today’s brightness code, but stays far below vision',slides:[
- {key:[`${imp('C. + better code, no recording',5,60).toFixed(1)}%`,`decoder-judged code, 60 electrodes: ${(imp('C. + better code, no recording',5,60)/CHANCE).toFixed(1)}× chance (real vision: ${imp('real responses (upper bound)',null,null)?.toFixed(0)}%)`],
-  cap:'<b>Today’s brightness code is at chance in this model; a code chosen with the decoder as judge reaches about 5.6 times chance.</b> Calibration from recordings adds little at 60 electrodes.',
+{t:'7 · simulated implant',sub:'could a decoder read what a simulated V1 implant shows?',slides:[
+ {t:'a decoder-judged code beats today’s code',ev:`${imp('C. + better code, no recording',5,60).toFixed(1)}% correct, ${(imp('C. + better code, no recording',5,60)/CHANCE).toFixed(1)}× chance, vs ${imp('real responses (upper bound)',null,null).toFixed(0)}% for real vision`,
   draw(svg,c){const v=IMPC.map(([k,n])=>[n,imp(k,5,60)]),top=Math.ceil(Math.max(...v.map(x=>x[1]),2)/2)*2,yt=[];for(let x=0;x<=top;x+=2)yt.push(x);
    const f=frame(svg,{x:[0,top],cats:v.map(x=>x[0]),xt:yt,xl:'images named correctly (%), 60 electrodes, logistic decoder',L:186});
    f.s+=`<line x1="${f.sx(CHANCE)}" x2="${f.sx(CHANCE)}" y1="${f.T}" y2="${f.H-f.B}" stroke="${LIGHT}" stroke-width="1.5" stroke-dasharray="2 3"/>`+f.tx(f.sx(CHANCE)+4,f.T+10,'chance','start');
    v.forEach(([n,x])=>{const y=f.sy(n),h=Math.min(18,(f.H-f.T-f.B)/v.length-8);f.s+=`<rect x="${f.sx(0)}" y="${y-h/2}" width="${Math.max(0,f.sx(x)-f.sx(0))}" height="${h}" rx="4" fill="var(--purple)" opacity="${fade(c,n)}"/>`;
-     f.hits.push({x:f.sx(x),y,a:n,t:`<b>${n}</b> · ${x.toFixed(1)}% (chance ${CHANCE.toFixed(2)}%)`})});return f}},
- {key:[`${Math.max(...[240,960].map(n=>imp('D. + both',2.5,n))).toFixed(0)}%`,'best with both improvements and many small phosphenes'],legend:`<span>${dot('var(--purple)')}decoder-judged code</span><span>${dot(RESP)}+ calibration from recordings</span>`,
-  cap:'<b>Calibration from recordings helps only with 240 or more small phosphenes</b>, reaching up to 15%; with today’s electrode count the code matters more than the calibration.',
+     f.hits.push({x:f.sx(x),y,a:n,t:`<b>${n}</b> · ${x.toFixed(1)}% (chance ${CHANCE.toFixed(2)}%)`});f.s+=`<text x="${f.sx(x)+6}" y="${y+4}" font-size="12" font-weight="700" fill="var(--text)" opacity="${fade(c,n)}">${x.toFixed(1)}%</text>`});return f}},
+ {t:'calibration helps only with many electrodes',ev:`with both improvements and 960 small phosphenes, up to ${Math.max(...[240,960].map(n=>imp('D. + both',2.5,n))).toFixed(0)}%`,legend:`<span>${dot('var(--purple)')}decoder-judged code</span><span>${dot(RESP)}+ calibration from recordings</span>`,
   draw(svg,c){const N=[60,240,960],top=Math.ceil(Math.max(...N.flatMap(n=>[imp('C. + better code, no recording',2.5,n),imp('D. + both',2.5,n)]))/5)*5;
    const xt=nice(top),f=frame(svg,{x:[0,xt[xt.length-1]],cats:N.map(n=>n+' electrodes'),xt,xl:'images named correctly (%), small phosphenes (σ = 2.5°), logistic decoder',L:110});
    N.forEach(n=>{const C=imp('C. + better code, no recording',2.5,n),D=imp('D. + both',2.5,n),k=n+' electrodes',y=f.sy(k);
      f.s+=`<line x1="${f.sx(C)}" x2="${f.sx(D)}" y1="${y}" y2="${y}" stroke="var(--purple-22)" stroke-width="6" opacity="${fade(c,k)}"/>`;
-     const t=`<b>${n} electrodes</b> · code ${C.toFixed(1)}% · + calibration ${D.toFixed(1)}%`;point(f,C,k,'var(--purple)',k,t,{op:fade(c,k)});point(f,D,k,RESP,k,t,{op:fade(c,k)})});return f}}]}];
+     const t=`<b>${n} electrodes</b> · code ${C.toFixed(1)}% · + calibration ${D.toFixed(1)}%`;point(f,C,k,'var(--purple)',k,t,{op:fade(c,k)});lab(f,Math.max(C,D),k,`${D.toFixed(1)}%`,{dx:10,dy:4,op:fade(c,k)});point(f,D,k,RESP,k,t,{op:fade(c,k)})});return f}}]}];
 
 // ---- cards: build, carousel, hover, full screen
 const grid=$('rgrid'),shade=$('rshade'),arrow=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -1148,9 +1129,9 @@ const cards=CARDS.map(cd=>{
   const [num,name]=cd.t.split(' · '),el=document.createElement('article');el.className='panel rcard';el.tabIndex=0;
   el.innerHTML=`<button class="rfull" type="button" aria-label="open full screen" data-tip="full screen">${arrow('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')}</button><button class="rclose" type="button" aria-label="close full screen" data-tip="close (esc)">${arrow('M18 6L6 18M6 6l12 12')}</button>
   <div class="chead"><h2 class="ptitle lbl">experiment ${num}<span class="rsep" aria-hidden="true">|</span>${name}</h2><p class="psub">${caps(cd.sub)}</p></div>
-  <div class="rcar"><div class="rtrack">${cd.slides.map(s=>`<div class="rslide"><div class="rkey"><b>${caps(s.key[0])}</b><span>${caps(s.key[1])}</span></div>
-  <div class="rchart"><svg role="img" aria-label="${s.cap.replace(/<[^>]+>/g,'')}"></svg><div class="rtip" hidden></div></div>
-  <div class="key3 rleg">${caps(s.legend||'')}</div><p class="rcap">${caps(s.cap)}</p></div>`).join('')}</div></div>
+  <div class="rcar"><div class="rtrack">${cd.slides.map(s=>`<div class="rslide"><h3 class="rtitle">${caps(s.t)}</h3>
+  <div class="rchart"><svg role="img" aria-label="${s.t}. ${s.ev.replace(/<[^>]+>/g,'')}"></svg><div class="rtip" hidden></div></div>
+  <div class="key3 rleg">${caps(s.legend||'')}</div><p class="rev">${caps(s.ev)}</p></div>`).join('')}</div></div>
   <div class="cnav"><button class="cbtn rprev" type="button" aria-label="previous finding" data-tip="previous">${arrow('M15 18l-6-6 6-6')}</button><div class="cdots" role="tablist" aria-label="findings"></div><button class="cbtn rnext" type="button" aria-label="next finding" data-tip="next">${arrow('M9 18l6-6-6-6')}</button></div>`;
   el.setAttribute('aria-label',`experiment ${num}: ${name}. ${cd.sub}`);
   grid.appendChild(el);
