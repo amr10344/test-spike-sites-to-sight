@@ -160,9 +160,6 @@ header.band .stats{margin-top:15px}
 .viewbar{padding-block:24px 0}.viewbar+.stage{padding-top:20px}
 .vrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 
-
-
-
 .vin{animation:vin .35s cubic-bezier(.3,.7,.2,1)}@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.vin{animation:none}}
 .ipanel{margin-bottom:20px}.camfig{margin:6px auto 18px;width:min(420px,100%);text-align:center}.camfig img{width:100%;border-radius:6px;display:block}.camfig figcaption{font-size:13px;color:var(--text-2);margin-top:6px}
@@ -182,29 +179,18 @@ header.band .stats{margin-top:15px}
 @media(max-width:700px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .empty{min-height:320px}
 
-
-
-
-
-
 .tab{font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .simhead .ptitle{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .tag{text-transform:uppercase;letter-spacing:.06em}
-button,select,.vtoggle button,#speedList li,#moSpeedList li,.step label,.knobrow label,#seeThru,.ctl label{font-weight:600}
+button,select,#speedList li,#moSpeedList li,.step label,.knobrow label,#seeThru,.ctl label{font-weight:600}
 .knobrow output{font-weight:700}
 .glend{font-weight:700}
-
-
-
-
-
 
 .soon{font-weight:400;font-size:11px}
 
 /* fit the onsets-by-area demo on one laptop screen */
 header.band{padding-top:14px}header.band .stats{margin-top:4px;font-size:14px}.tstack{display:flex;flex-direction:column;align-items:center}.titlerow h1{font-size:clamp(26px,3vw,38px)}
 .viewbar{padding-block:10px 0}.viewbar~.stage[data-view]{padding-top:20px}.stage{padding-block:10px 12px}
-
 
 .ptitle.lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin:0 0 2px}
 .psub{font-size:13px;margin:0 0 6px}
@@ -253,9 +239,6 @@ h1,.ptitle,.step h3,.pcol h3,.ecard h3{color:var(--purple)}
 .cbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;min-height:34px;padding:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:var(--purple)}
 .cprev{left:calc(50% - var(--sw,560px)/2 - 54px)}.cnext{right:calc(50% - var(--sw,560px)/2 - 54px)}
 
-
-
-
 .cnav{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0 4px}.cnav .cbtn{position:static;transform:none;width:30px;min-height:30px}
 .cdots{display:flex;gap:6px}.cdots button{width:8px;min-height:8px;height:8px;padding:0;border-radius:999px;border:0;background:var(--purple-22);transition:width .3s,background .3s}.cdots button:hover{background:var(--purple-62)}.cdots button[aria-selected="true"]{width:22px;background:var(--purple)}
 @media(max-width:700px){.pair{--pg:14px}.track{gap:16px}.cprev,.cnext{display:none}#car{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
@@ -265,7 +248,7 @@ h1,.ptitle,.step h3,.pcol h3,.ecard h3{color:var(--purple)}
 .track{align-items:stretch}.slide{display:flex;flex-direction:column;justify-content:flex-start}
 #finalSlide .pair{width:min(100%,400px);margin:0 auto}#finalCtl .ctl{flex-direction:row-reverse;align-items:center;gap:24px;margin-top:14px}#finalCtl .status{margin-top:10px}#finalCtl .btns{gap:10px 16px}#finalCtl #moScrub{flex:1}.stephead{text-align:center;margin:0 auto 12px;max-width:820px}.stephead .ptitle{margin:0 0 4px}#capN:empty::before{content:'\00a0'}.stephead .psub{margin:0;line-height:1.4}.pair h4{margin:8px 0 0;color:var(--purple-light);font-size:12px}.pcap{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--text-2);text-align:center}.slide.same .pair{grid-template-columns:minmax(0,1fr);width:min(100%,330px);margin:0 auto}
 
-#finalCtl{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}#finalCtl[hidden]{display:none}#finalCtl .imeta{width:min(480px,100%);margin-top:0}
+#finalCtl{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}#finalCtl .imeta{width:min(480px,100%);margin-top:0}
 @media(prefers-reduced-motion:reduce){#car{transition:none}}
 /* results tab: two cards per row, all one size; a card opens full screen on click */
 body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:none!important}body:not([data-page=results]) #rpage{display:none}
@@ -301,7 +284,7 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
 @media(max-width:900px){.simpanel .vviews{position:static;max-width:none;justify-content:flex-start;margin:8px 0}}
 /* top-level navigation as underline tabs on a thin rule */
 .viewbar .vrow{border-bottom:1px solid var(--rule)}
-.vtoggle,.rtabs{display:flex;gap:28px}.rtabs{border-bottom:1px solid var(--rule);margin-bottom:20px}.rcard[hidden]{display:none}
+.vtoggle,.rtabs{display:flex;gap:28px}.rtabs{border-bottom:1px solid var(--rule);margin-bottom:20px}
 .vtoggle button,.rtabs button{min-height:0;padding:8px 0;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;font:600 11px Montserrat,sans-serif;letter-spacing:.08em;color:var(--purple-light);text-transform:uppercase;cursor:pointer}
 .vtoggle button:hover,.rtabs button:hover{background:none;color:var(--purple)}
 .vtoggle button[aria-selected=true],.rtabs button[aria-pressed=true]{color:var(--purple);border-bottom-color:var(--purple)}
@@ -806,40 +789,38 @@ const FX0=Math.min(...EL.map(e=>e[0]))-.3,FX1=Math.max(...EL.map(e=>e[0]))+.3,FY
 const lit=(x,y)=>{const L=DAT.lit,u=(x-FX0)/(FX1-FX0),v=(FY1-y)/(FY1-FY0);if(u<0||u>1||v<0||v>1)return 0;return L.v[Math.min(L.h-1,Math.floor(v*L.h))*L.w+Math.min(L.w-1,Math.floor(u*L.w))]/99};
 const STEPS=[
  {t:'simplify the camera image',g:'same',d:'crop, boost contrast, light up the bird and darken the sky. same in both.'},
- {t:'map each electrode',g:'field',k:'map',h:'find where each electrode\'s dot appears in view',d:'today: the device assumes a neat grid, so content lands on the wrong dots. with recording: it measures where each dot really appears.'},
- {t:'set each threshold',g:'field',k:'cal',h:'find the current each electrode needs to make a dot',d:'today: some electrodes are weak, some strong. with recording: it measures each one and evens them out.'},
+ {t:'map each electrode',g:'field',h:'find where each electrode\'s dot appears in view',d:'today: the device assumes a neat grid, so content lands on the wrong dots. with recording: it measures where each dot really appears.'},
+ {t:'set each threshold',g:'field',h:'find the current each electrode needs to make a dot',d:'today: some electrodes are weak, some strong. with recording: it measures each one and evens them out.'},
  {t:'learn a better code',g:'proj',d:'recording only pays off at 240+ electrodes; at 60, this code does as well without it.',o:'currents follow brightness, so the bright sky lights up.',c:'decoder picks currents v1 reads as #19, even if they don\'t look like the bird'},
  {t:'timing',g:'proj',d:'how soon the brain has the image sets when the device can check its work',c:'v1 has the image by ~68 ms, so the device could check its work within one glance (83 ms of a 250 ms glance).'},
  {t:'gaze compensation',g:'same',d:'shift the image when the eyes move. needs eye tracking, not recording. same in both.'},
- {t:'re-tune as things drift',g:'field',k:'drift',h:'electrode strengths and dot positions change over months',d:'today: tuned once, then strengths and positions wander. with recording: it keeps re-measuring. press play to see months pass.'},
+ {t:'re-tune as things drift',g:'field',h:'electrode strengths and dot positions change over months',d:'today: tuned once, then strengths and positions wander. with recording: it keeps re-measuring. press play to see months pass.'},
  {t:'adjust to brain state',g:'field',d:'running or alertness changes v1 responses (niell & stryker 2010).',c:'running control maintained onset order.'},
  {t:'safety limits',g:'field',d:'watch for seizure-like activity and cap current.'},
  {t:'patient learning',g:'same',d:'the brain gets better at reading the dots over months. same in both.'}];
-const ON={map:true,cal:true,drift:true};
 const caps=t=>t.replace(/\b(lgn|lp|v1|lm|rl|al|pm|am)\b/gi,m=>`<span class="ab">${m.toUpperCase()}</span>`);
 {const tr=$('track'),fin=$('finalSlide'),col=(h,c)=>`<div class="pcol"><div class="vbox"></div>${h?`<h4>${h}</h4>`:''}${c?`<p class="pcap">${caps(c.replace(/\.$/,''))}</p>`:''}</div>`;
   STEPS.forEach((st,k)=>{const d=document.createElement('div');d.className='slide'+(st.g==='same'?' same':'');d.dataset.i=k;
   // the step text moves under the images when it describes each side (today / with recording) or per side (o, c); same-in-both text stays under the title
   const sp=st.d.match(/^today: (.*?) with recording: (.*)$/),both=st.g==='same';if(sp)st.d=st.h||'';if(both)st.d=st.d.replace(/ same in both\.$/,'');
   d.innerHTML=`<div class="pair">${both?col():col('open-loop',sp?sp[1]:st.o)+col('closed-loop',sp?sp[2]:st.c)}</div>`;tr.insertBefore(d,fin)});fin.dataset.i=STEPS.length}
-window.PIPE={STEPS,ON,caps,img:DAT.img19};
-let ghost=true,mo=0,size=1,playing=false,last=0,rate=6;
+window.PIPE={STEPS,caps,img:DAT.img19};
+let mo=0,playing=false,last=0,rate=6;
 function amps(m,improved){
   return EL.map((e,k)=>{
-    const useMap=improved&&ON.map,useCal=improved&&ON.cal,retune=improved&&ON.drift;
+    const useMap=improved,useCal=improved,retune=improved;
     const known=retune?posT(k,m):posT(k,0);                               // where the device thinks dot k is
     let a=useMap?lit(known[0],known[1]):DAT.refamp[k];                    // grid assumption vs measured position
     if(useCal){const est=retune?aT(k,m):aT(k,0);a=est>0?Math.min(1,a/est*.8):0}  // divide out measured strength
     return a*aT(k,m)});                                                    // the brain applies the true strength
 }
-function draw(cv,m,improved,only){
+function draw(cv,m,improved){
   const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const r=devicePixelRatio||1;if(cv.width!==Math.round(W*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
-  const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);if(!only){c.fillStyle='oklch(0.000 0 0)';c.fillRect(0,0,W,H)}c.globalCompositeOperation='lighter';
+  const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);c.fillStyle='oklch(0.000 0 0)';c.fillRect(0,0,W,H);c.globalCompositeOperation='lighter';
   const A=amps(m,improved),sx=W/(X1-X0),sy=H/(Y1-Y0);
-  if(ghost){c.globalCompositeOperation='source-over';c.fillStyle='rgba(142,91,216,.28)';const L=DAT.lit,cw=(FX1-FX0)*sx/L.w,ch=(FY1-FY0)*sy/L.h;
+  {c.globalCompositeOperation='source-over';c.fillStyle='rgba(142,91,216,.28)';const L=DAT.lit,cw=(FX1-FX0)*sx/L.w,ch=(FY1-FY0)*sy/L.h;
     for(let j=0;j<L.h;j++)for(let i=0;i<L.w;i++)if(L.v[j*L.w+i]>45)c.fillRect((FX0-X0)*sx+i*cw,(Y1-FY1)*sy+j*ch,cw+.5,ch+.5);c.globalCompositeOperation='lighter'}
-  if(only)return;
-  EL.forEach((e,k)=>{const b=Math.min(1,A[k]);if(b<=.02)return;const p=posT(k,m),x=(p[0]-X0)*sx,y=(Y1-p[1])*sy,s=Math.max(1.5,e[2]*size*sx),R=s*2.6;
+  EL.forEach((e,k)=>{const b=Math.min(1,A[k]);if(b<=.02)return;const p=posT(k,m),x=(p[0]-X0)*sx,y=(Y1-p[1])*sy,s=Math.max(1.5,e[2]*sx),R=s*2.6;
     const g=c.createRadialGradient(x,y,0,x,y,R);const v=Math.round(255*Math.pow(b,.7));g.addColorStop(0,`rgba(${v},${v},${v},1)`);g.addColorStop(.45,`rgba(${v},${v},${v},.45)`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-R,y-R,2*R,2*R)});
 }
 function render(){
@@ -867,7 +848,7 @@ render();
 window.arrows=(atStart,atEnd,prev,next)=>{const f=document.activeElement;prev.disabled=atStart;next.disabled=atEnd;if(f===prev&&atStart)next.focus();else if(f===next&&atEnd)prev.focus()};
 // encoding pipeline carousel: one slide per step (open-loop left, closed-loop right), then the live percept
 {
-const $=id=>document.getElementById(id),{STEPS,ON,caps,img}=window.PIPE;
+const $=id=>document.getElementById(id),{STEPS,caps,img}=window.PIPE;
 const slides=[...document.querySelectorAll('#track .slide')],host=slides.slice(0,-1);if(host.length===10){
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const C={pu:css('--purple'),pl:css('--purple-light'),p22:css('--purple-22'),bl:css('--primary-info-color'),or:css('--primary-response-color'),tx:css('--text'),t2:css('--text-2'),ln:'oklch(0 0 0 / 0.12)'};
@@ -1016,12 +997,12 @@ const lateFit=CORTEX.map(a=>fits.find(r=>r.window==='late'&&r.area===a)).filter(
 const tauOf=r=>r['tau (images)'],shownTau=r=>r['tau reported']===true||r['tau reported']==='True';
 const tauRange=[Math.min(...lateFit.filter(shownTau).map(tauOf)),Math.max(...lateFit.filter(shownTau).map(tauOf))].map(v=>v.toFixed(0));
 const biggest=lateFit.reduce((m,r)=>r['drop at d=2, observed (%)']>m.v?{a:r.area,v:r['drop at d=2, observed (%)']}:m,{a:'',v:0});
-const gapRange=[Math.min(...gap.map(r=>r['gap (ms)'])),Math.max(...gap.map(r=>r['gap (ms)']))];
+const asc=(rows,k)=>[...rows].sort((p,q)=>p[k]-q[k]),gs=asc(gap,'gap (ms)'),fs=asc(fl,'latency (ms): median'),gms=r=>r['gap (ms)'].toFixed(0);
 const v1grat=grat.V1&&grat.V1.find(r=>r['gratings back']===1&&r['same / orthogonal']!=null);
 const reliab=rel.filter(r=>r['speed: reliability']!=null);
 const meanShift=ronset.filter(r=>r['Δ (ms)']!=null).reduce((s,r,_,A)=>s+r['Δ (ms)']/A.length,0);
 const deepest=RB.filter(r=>r['fine share vs rank score above guessing: r']!=null).reduce((m,r)=>r['fine share vs rank score above guessing: r']<m.r?{r:r['fine share vs rank score above guessing: r'],t:r.window_ms}:m,{r:0,t:0});
-const k80end=ORDER.filter(a=>k80[a]).map(a=>k80[a][k80[a].length-1].k80);
+const k80s=asc(ORDER.filter(a=>k80[a]).map(a=>({area:a,k:k80[a][k80[a].length-1].k80})),'k');
 const span=c=>{const r=(POOL[c]||[]).find(r=>r.t===250);return r?(r['n_units min']===r['n_units max']?`${r['n_units min']}`:`${r['n_units min']}–${r['n_units max']}`):'–'};
 // both pooling slides: accuracy over time for two curves of results/exp4_pooled_curves.csv
 const poolDraw=S=>(svg,c)=>{const top=Math.ceil(Math.max(...S.flatMap(([k])=>(POOL[k]||[]).map(r=>100*r.median_acc)))/5)*5;
@@ -1056,18 +1037,18 @@ const CARDS=[
      const x=crossAt(a);f.s+=`<line x1="${f.sx(x)}" x2="${f.sx(x)}" y1="${f.T}" y2="${f.H-f.B}" stroke="${col(a)}" stroke-width="1" opacity="${.5*fade(c,a)}"/>`});
    ends(f,A.map(a=>({a,y:last(a)['current image, 20 picks (%)'],op:fade(c,a)})));f.s+=f.tx(f.sx(crossAt('V1'))+5,f.T+12,`${crossAt('V1')} ms`,'start',700,'var(--text)');return f}}]},
 {t:'2 · response vs information',sub:'how long after an area starts firing can it name the image?',slides:[
- {t:'flash latency follows the hierarchy',ev:`median first spike after a flash: LGN ${fl[0]['latency (ms): median'].toFixed(0)} ms, PM ${Math.max(...fl.map(r=>r['latency (ms): median'])).toFixed(0)} ms (p = 0.036)`,legend:`<span>${dot(RESP)}median unit</span><span>${sw(RESP)}middle half</span>`,
+ {t:'flash latency follows the hierarchy',ev:`median first spike after a flash: ${fs[0].area} ${fs[0]['latency (ms): median'].toFixed(0)} ms, ${fs.at(-1).area} ${fs.at(-1)['latency (ms): median'].toFixed(0)} ms (p = 0.036)`,legend:`<span>${dot(RESP)}median unit</span><span>${sw(RESP)}middle half</span>`,
   draw(svg,c){const f=frame(svg,{x:[20,140],cats:fl.map(r=>r.area),xt:[20,40,60,80,100,120,140],xl:'first response after a flash (ms)'});
    fl.forEach(r=>{const a=r.area;errx(f,a,r['latency (ms): 25th'],r['latency (ms): 75th'],RESP,.45*fade(c,a));
      if(a==='LGN'||r['latency (ms): median']===Math.max(...fl.map(q=>q['latency (ms): median'])))lab(f,r['latency (ms): 75th'],a,`${r['latency (ms): median'].toFixed(0)} ms`,{dx:8,dy:4,op:fade(c,a)});point(f,r['latency (ms): median'],a,RESP,a,`<b>${a}</b> · median ${r['latency (ms): median'].toFixed(0)} ms, middle half ${r['latency (ms): 25th'].toFixed(0)}–${r['latency (ms): 75th'].toFixed(0)} ms · ${r.units} units`,{op:fade(c,a)})});return f}},
- {t:'naming comes 20 to 50 ms after firing',ev:`the gap runs from ${gapRange[0].toFixed(0)} ms in LGN to 49 ms in PM, and ${gapRange[1].toFixed(0)} ms in LP`,legend:`<span>${dot('oklch(1 0 0);border:2.5px solid '+RESP)}firing changes</span><span>${dot(INFO)}image named</span><span>${sw('var(--purple-22)')}gap</span>`,
+ {t:'naming comes 20 to 50 ms after firing',ev:`the gap runs from ${gms(gs[0])} ms in ${gs[0].area} to ${gms(gs.at(-2))} ms in ${gs.at(-2).area}, and ${gms(gs.at(-1))} ms in ${gs.at(-1).area}`,legend:`<span>${dot('oklch(1 0 0);border:2.5px solid '+RESP)}firing changes</span><span>${dot(INFO)}image named</span><span>${sw('var(--purple-22)')}gap</span>`,
   draw(svg,c){const f=frame(svg,{x:[20,140],cats:gap.map(r=>r.area),xt:[20,40,60,80,100,120,140],xl:'ms after image onset (mean over mice)',R:48});
    gap.forEach(r=>{const a=r.area,ro=r['response (ms)'],io=r['information (ms)'],y=f.sy(a);
      f.s+=`<line x1="${f.sx(ro)}" x2="${f.sx(io)}" y1="${y}" y2="${y}" stroke="var(--purple-22)" stroke-width="8" opacity="${fade(c,a)}"/>`;
      const t=`<b>${a}</b> · fires at ${ro.toFixed(0)} ms, named at ${io.toFixed(0)} ms · gap ${r['gap (ms)'].toFixed(0)} ms (${r.mice} mice)`;
      point(f,ro,a,RESP,a,t,{hollow:1,op:fade(c,a)});point(f,io,a,INFO,a,t,{op:fade(c,a)});lab(f,io,a,`${r['gap (ms)'].toFixed(0)} ms`,{dx:10,dy:4,op:fade(c,a)})});return f}}]},
 {t:'3 · dimensions',sub:'how many directions of activity carry the image?',slides:[
- {t:'a few directions carry most of it',ev:`at 250 ms, ${Math.round(Math.min(...k80end))} (LP) to ${Math.round(Math.max(...k80end))} (V1) of 20 components give 80% of the accuracy`,legend:areaKey(ORDER.filter(a=>share[a])),
+ {t:'a few directions carry most of it',ev:`at 250 ms, ${Math.round(k80s[0].k)} (${k80s[0].area}) to ${Math.round(k80s.at(-1).k)} (${k80s.at(-1).area}) of 20 components give 80% of the accuracy`,legend:areaKey(ORDER.filter(a=>share[a])),
   draw(svg,c){const f=frame(svg,{x:[1,20],y:[0,1],xt:[1,5,10,15,20],yt:[0,.2,.4,.6,.8,1],fy:v=>Math.round(v*100)+'%',xl:'principal components kept (k)',yl:'share of full accuracy',R:44});
    hline(f,.8,GRAY,'6 4','80%');
    ORDER.filter(a=>share[a]).forEach(a=>line(f,share[a].map(r=>[r['components (k)'],r['share of full accuracy']]),col(a),{op:fade(c,a),a,tip:q=>`<b>${a}</b> · ${q[0]} components · ${Math.round(100*q[1])}%`}));
@@ -1147,7 +1128,7 @@ const CARDS=[
    const xt=nice(top),f=frame(svg,{x:[0,xt[xt.length-1]],cats:N.map(n=>n+' electrodes'),xt,xl:'images named correctly (%)',L:110,R:48});
    N.forEach(n=>{const C=imp('C. + better code, no recording',2.5,n),D=imp('D. + both',2.5,n),k=n+' electrodes',y=f.sy(k);
      f.s+=`<line x1="${f.sx(C)}" x2="${f.sx(D)}" y1="${y}" y2="${y}" stroke="var(--purple-22)" stroke-width="6" opacity="${fade(c,k)}"/>`;
-     const t=`<b>${n} electrodes</b> · code ${C.toFixed(1)}% · + calibration ${D.toFixed(1)}%`;point(f,C,k,'var(--purple)',k,t,{op:fade(c,k)});lab(f,Math.max(C,D),k,`${D.toFixed(1)}%`,{dx:10,dy:4,op:fade(c,k)});point(f,D,k,RESP,k,t,{op:fade(c,k)})});return f}}]}];
+     const t=`<b>${n} electrodes</b> · code ${C.toFixed(1)}% · + calibration ${D.toFixed(1)}%`;point(f,C,k,'var(--purple)',k,t,{op:fade(c,k)});lab(f,Math.max(C,D),k,`${Math.max(C,D).toFixed(1)}%`,{dx:10,dy:4,op:fade(c,k)});point(f,D,k,RESP,k,t,{op:fade(c,k)})});return f}}]}];
 
 // ---- cards: build, carousel, hover, full screen
 const grid=$('rgrid'),shade=$('rshade'),arrow=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
