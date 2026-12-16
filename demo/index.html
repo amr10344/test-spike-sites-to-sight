@@ -272,17 +272,18 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
 .rcard{display:flex;flex-direction:column;position:relative;padding:18px 20px 12px;outline:none}.rcard:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 .rcard .chead{padding-right:40px}.rcard .psub{line-height:1.35}
 .rchart{position:relative;height:290px;margin-top:4px}.rchart svg{display:block;width:100%;height:100%;overflow:visible}
-.rleg{min-height:20px;margin-top:2px}.rleg .dot{display:inline-block;width:9px;height:9px;border-radius:50%;box-sizing:border-box}
+/* the key sits right of the chart, in one column */
+.rplot{display:flex;align-items:center;gap:10px}.rplot .rchart{flex:1;min-width:0}.rleg{display:grid;grid-template-columns:auto;align-content:center;gap:8px 14px;margin:0;width:max-content;max-width:132px}.rleg:empty{display:none}.rleg span{align-items:flex-start;line-height:1.3}.rleg .sw,.rleg .dot{flex:none;margin-top:.45em}.rleg .dot{margin-top:.3em}.rleg .dot{display:inline-block;width:9px;height:9px;border-radius:50%;box-sizing:border-box}
 .rcard .cnav{margin-top:auto;padding-top:6px}.rcard .cbtn:disabled{opacity:.35;cursor:default}
 .rtip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));background:var(--text);color:oklch(1 0 0);font:400 12px/1.35 Montserrat,sans-serif;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:5;box-shadow:var(--shadow)}.rtip b{font-weight:700}
 /* full-screen and close: bare icons on the title's line (11px tall, at the card's top padding), not buttons */
 .rclose,.rfull{position:absolute;top:18px;right:20px;height:11px;min-height:0;width:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:none;align-items:center;color:var(--purple-light)}.rclose:hover,.rfull:hover{color:var(--purple);background:none}.rfull{display:inline-flex}.rcard.big .rfull{display:none}.rcard.big .rclose{top:24px;right:32px}
 .rcard.big{position:fixed;inset:clamp(12px,3vw,40px);z-index:1001;cursor:default;overflow:auto;padding:24px 32px 16px}.rcard.big .rclose{display:inline-flex}
-.rcard.big .rcar{flex:1;min-height:0;margin:0 -32px}.rcard.big .rtrack{height:100%}.rcard.big .rslide{height:100%}.rcard.big .rchart{flex:1;height:auto;min-height:220px}.rcard.big .psub{font-size:16px;min-height:0}.rcard.big .rtitle{font-size:20px}.rcard.big .rev{font-size:16px;min-height:0}
+.rcard.big .rcar{flex:1;min-height:0;margin:0 -32px}.rcard.big .rtrack{height:100%}.rcard.big .rslide{height:100%}.rcard.big .rplot{flex:1;min-height:0;align-items:stretch}.rcard.big .rchart{height:auto;min-height:220px}.rcard.big .rleg{align-self:center;max-width:200px}.rcard.big .psub{font-size:16px;min-height:0}.rcard.big .rtitle{font-size:20px}.rcard.big .rev{font-size:16px;min-height:0}
 .rshade{position:fixed;inset:0;z-index:1000;background:oklch(0 0 0 / .4)}
 .rchart svg text,.rtip{text-transform:none}
 /* every card the same size: rows share one height, and each part keeps a fixed height */
-.rgrid{grid-auto-rows:1fr}.rcard .psub{min-height:2.7em}.rcard .chead{margin-bottom:14px}.rcard .chead::after{content:'';align-self:center;width:96px;height:1px;background:var(--rule);margin-top:10px}.rcard .psub{min-height:0}
+.rgrid{grid-auto-rows:1fr}.rcard .psub{min-height:2.7em}.rcard .chead{margin-bottom:14px}.rcard .chead::after{content:'';align-self:center;width:calc(100% - 48px);height:1px;background:var(--rule);margin-top:10px}.rcard .psub{min-height:0}
 .rtitle{font:700 16px/1.3 Montserrat,sans-serif;color:var(--purple);text-align:center;margin:0}.rev{font-size:14px;line-height:1.4;color:var(--text-2);text-align:center;margin:8px 0 0;min-height:2.8em}.rcard .ptitle.lbl{color:var(--purple-light);font-size:11px}.rsep{color:oklch(0.783 0 0);font-weight:400;margin:0 10px}
 .rcar{position:relative;overflow:hidden;margin:0 -20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .rtrack{display:flex;gap:16px;transition:transform .6s cubic-bezier(.3,.7,.2,1)}.rslide{flex:0 0 calc(100% - 88px);display:flex;flex-direction:column;opacity:0;transition:opacity .5s ease,filter .5s ease}.rslide.near{opacity:.25;filter:saturate(.6);cursor:pointer}.rslide.on{opacity:1;filter:none}
@@ -891,7 +892,7 @@ const N=slides.length,car=$('car'),tr=$('track'),dots=$('carDots'),pb=$('carPlay
 const FINAL={t:'what the user sees',g:'out',d:'the result of all ten steps, with the same 60 electrodes on both sides. the month is set by the player below; switches on steps 2, 3 and 7 change the closed-loop side.'};
 const ICON={play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>',again:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>'};
 dots.innerHTML=slides.map((_,k)=>`<button type="button" role="tab" aria-label="${k<N-1?'step '+(k+1):'what the user sees'}"></button>`).join('');
-let cur=0,auto=!still,t1=performance.now(),started=false;
+let cur=0,auto=false,t1=performance.now(),started=false;
 function setPB(){const end=cur===N-1;const m=auto?'pause':end?'again':'play';pb.innerHTML=ICON[m];pb.setAttribute('aria-label',m==='again'?'replay':m);pb.dataset.tip=m==='again'?'replay':m}
 function layout(){const w=car.clientWidth,sw=Math.min(560,Math.round(w*(w<700?.92:.6)));car.style.setProperty('--sw',sw+'px');const g=w<700?16:40;tr.style.transform=`translateX(${(w-sw)/2-cur*(sw+g)}px)`}
 function go(k,user){k=Math.max(0,Math.min(N-1,k));if(user)auto=false;const ch=k!==cur||!cap.dataset.set;cur=k;t1=performance.now();
@@ -907,7 +908,7 @@ tr.addEventListener('click',e=>{const sl=e.target.closest('.slide');if(sl&&!sl.c
 car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1,true)}if(e.key==='ArrowRight'){e.preventDefault();go(cur+1,true)}});
 pb.addEventListener('click',()=>{if(auto){auto=false;setPB();return}if(cur===N-1)go(0);auto=true;t1=performance.now();setPB()});
 {const ro=new ResizeObserver(layout);ro.observe(car);ro.observe($('finalSlide'))}
-// autoplay starts at step 1 the first time the card comes into view
+// starts in manual stepping; play advances only once the card has come into view
 new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;go(0)}},{threshold:.35}).observe($('pipe'));
 go(0);
 let last=0;const loop=now=>{if(car.offsetParent&&now-last>40){last=now;const dt=now-t1;if(!still&&cur<N-1)paint(cur,dt/1000);if(auto&&started&&dt>DUR)go(cur+1)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
@@ -931,7 +932,7 @@ const caps=t=>t.replace(/(?<!et )\b(lgn|lp|v1|lm|rl|al|pm|am)\b/gi,m=>`<span cla
 const minus=s=>String(s).replace(/-/g,'−'),sg=(v,d=1)=>(v>0?'+':'')+minus(v.toFixed(d));
 const sw=(c,dash)=>`<i class="sw" style="background:${dash?`repeating-linear-gradient(90deg,${c} 0 5px,transparent 5px 8px)`:c}"></i>`;
 const dot=c=>`<i class="dot" style="background:${c}"></i>`;
-const areaKey=A=>A.map(a=>`<span>${sw(col(a))}${a}</span>`).join('');
+const areaKey=A=>A.map(a=>`<span class="ak">${sw(col(a))}${a}</span>`).join('');
 
 // ---- chart kit: a frame with axes, then marks; every mark can leave a hover hit {x,y,a,t}
 function frame(svg,o){
@@ -1028,7 +1029,7 @@ const CARDS=[
      const x=crossAt(a);f.s+=`<line x1="${f.sx(x)}" x2="${f.sx(x)}" y1="${f.T}" y2="${f.H-f.B}" stroke="${col(a)}" stroke-width="1" opacity="${.5*fade(c,a)}"/>`});
    ends(f,A.map(a=>({a,y:last(a)['current image, 20 picks (%)'],op:fade(c,a)})));f.s+=f.tx(f.sx(crossAt('V1'))+5,f.T+12,`${crossAt('V1')} ms`,'start',700,'var(--text)');return f}}]},
 {t:'2 · response vs information',sub:'how long after an area starts firing can it name the image?',slides:[
- {t:'flash latency follows the hierarchy',ev:`median first spike after a flash: LGN ${fl[0]['latency (ms): median'].toFixed(0)} ms, PM ${Math.max(...fl.map(r=>r['latency (ms): median'])).toFixed(0)} ms (p = 0.036)`,legend:`<span>${dot(RESP)}median unit, all mice</span><span>${sw(RESP)}middle half of units</span>`,
+ {t:'flash latency follows the hierarchy',ev:`median first spike after a flash: LGN ${fl[0]['latency (ms): median'].toFixed(0)} ms, PM ${Math.max(...fl.map(r=>r['latency (ms): median'])).toFixed(0)} ms (p = 0.036)`,legend:`<span>${dot(RESP)}median unit</span><span>${sw(RESP)}middle half</span>`,
   draw(svg,c){const f=frame(svg,{x:[20,140],cats:fl.map(r=>r.area),xt:[20,40,60,80,100,120,140],xl:'first response after a flash (ms)'});
    fl.forEach(r=>{const a=r.area;errx(f,a,r['latency (ms): 25th'],r['latency (ms): 75th'],RESP,.45*fade(c,a));
      if(a==='LGN'||r['latency (ms): median']===Math.max(...fl.map(q=>q['latency (ms): median'])))lab(f,r['latency (ms): 75th'],a,`${r['latency (ms): median'].toFixed(0)} ms`,{dx:8,dy:4,op:fade(c,a)});point(f,r['latency (ms): median'],a,RESP,a,`<b>${a}</b> · median ${r['latency (ms): median'].toFixed(0)} ms, middle half ${r['latency (ms): 25th'].toFixed(0)}–${r['latency (ms): 75th'].toFixed(0)} ms · ${r.units} units`,{op:fade(c,a)})});return f}},
@@ -1103,9 +1104,9 @@ const CARDS=[
    const S=[[RC,'half A: r','var(--purple)',0,'half A'],[RC,'half B: r','var(--purple)',1,'half B'],[RD,'logistic regression, picks 1-5: r',RESP,0,'logistic regression']];
    S.forEach(([rows,k,cc,d,n])=>line(f,rows.map(r=>[r.window_ms,r[k]]),cc,{dash:d,op:fade(c,n),a:n,tip:q=>`<b>${n}</b> · ${q[0]} ms · r ${q[1]==null?'–':sg(q[1],3)}`}));return f}}]},
 {t:'6 · pooling areas',sub:'does combining the areas that are already online help?',slides:[
- {t:'pooling areas doesn’t beat the best one',ev:`with 40 units: ${pool('pooled40_response',250).toFixed(0)}% spread over areas vs ${pool('best40_response',250).toFixed(0)}% from the best area, at 250 ms`,legend:`<span>${sw('var(--purple)')}40 units from the best single area</span><span>${sw(RESP)}40 units spread over online areas</span>`,
+ {t:'pooling areas doesn’t beat the best one',ev:`with 40 units: ${pool('pooled40_response',250).toFixed(0)}% spread over areas vs ${pool('best40_response',250).toFixed(0)}% from the best area, at 250 ms`,legend:`<span>${sw('var(--purple)')}best single area</span><span>${sw(RESP)}spread over areas</span>`,
   draw:poolDraw([['best40_response','var(--purple)','best single area'],['pooled40_response',RESP,'spread over areas']])},
- {t:'more units, not more areas, is what helps',ev:`the pool’s ${sg(pool('pooled_response',250)-pool('best_matched_response',250),0)}-point lead comes from ${span('pooled_response')} units vs ${span('best_matched_response')} in one area`,legend:`<span>${sw(RESP)}20 units from each online area</span><span>${sw('var(--purple)')}best single area, all the units it has</span>`,
+ {t:'more units, not more areas, is what helps',ev:`the pool’s ${sg(pool('pooled_response',250)-pool('best_matched_response',250),0)}-point lead comes from ${span('pooled_response')} units vs ${span('best_matched_response')} in one area`,legend:`<span>${sw(RESP)}20 per online area</span><span>${sw('var(--purple)')}best area, all its units</span>`,
   draw:poolDraw([['best_matched_response','var(--purple)','best single area, all its units'],['pooled_response',RESP,'20 units per online area']])}]},
 {t:'7 · simulated implant',sub:'could a decoder read what a simulated V1 implant shows?',slides:[
  {t:'a decoder-judged code beats today’s code',ev:`${imp('C. + better code, no recording',5,60).toFixed(1)}% correct, ${(imp('C. + better code, no recording',5,60)/CHANCE).toFixed(1)}× chance, vs ${imp('real responses (upper bound)',null,null).toFixed(0)}% for real vision`,
@@ -1130,8 +1131,8 @@ const cards=CARDS.map(cd=>{
   el.innerHTML=`<button class="rfull" type="button" aria-label="open full screen" data-tip="full screen">${arrow('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')}</button><button class="rclose" type="button" aria-label="close full screen" data-tip="close (esc)">${arrow('M18 6L6 18M6 6l12 12')}</button>
   <div class="chead"><h2 class="ptitle lbl">experiment ${num}<span class="rsep" aria-hidden="true">|</span>${name}</h2><p class="psub">${caps(cd.sub)}</p></div>
   <div class="rcar"><div class="rtrack">${cd.slides.map(s=>`<div class="rslide"><h3 class="rtitle">${caps(s.t)}</h3>
-  <div class="rchart"><svg role="img" aria-label="${s.t}. ${s.ev.replace(/<[^>]+>/g,'')}"></svg><div class="rtip" hidden></div></div>
-  <div class="key3 rleg">${caps(s.legend||'')}</div><p class="rev">${caps(s.ev)}</p></div>`).join('')}</div></div>
+  <div class="rplot"><div class="rchart"><svg role="img" aria-label="${s.t}. ${s.ev.replace(/<[^>]+>/g,'')}"></svg><div class="rtip" hidden></div></div>
+  <div class="key3 rleg">${caps(s.legend||'')}</div></div><p class="rev">${caps(s.ev)}</p></div>`).join('')}</div></div>
   <div class="cnav"><button class="cbtn rprev" type="button" aria-label="previous finding" data-tip="previous">${arrow('M15 18l-6-6 6-6')}</button><div class="cdots" role="tablist" aria-label="findings"></div><button class="cbtn rnext" type="button" aria-label="next finding" data-tip="next">${arrow('M9 18l6-6-6-6')}</button></div>`;
   el.setAttribute('aria-label',`experiment ${num}: ${name}. ${cd.sub}`);
   grid.appendChild(el);
