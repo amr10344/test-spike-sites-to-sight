@@ -31,13 +31,16 @@ def image_means(values, labels):
 
 def time_to_half_from(curve, floor, window_ms):
     """time_to_half in decoding.py, but from a measured guessing level instead of 1 in 118: the first time the curve gets
-    halfway from floor to its last value, with straight-line interpolation between windows."""
-    if np.isnan(curve).any():
+    halfway from floor to its last value, with straight-line interpolation between windows.
+
+    NaN where there is no halfway point to time: the curve doesn't end above floor, or it is already at or past halfway in
+    the first window (an image whose own first window sits well above its area's guessing level)."""
+    if np.isnan(curve).any() or curve[-1] <= floor:
         return np.nan
     half_level = floor + (curve[-1] - floor) / 2
+    if curve[0] >= half_level:
+        return np.nan
     k = np.argmax(curve >= half_level)
-    if k == 0:
-        return float(window_ms[0])
     return float(np.interp(half_level, curve[k - 1:k + 1], window_ms[k - 1:k + 1]))
 
 
