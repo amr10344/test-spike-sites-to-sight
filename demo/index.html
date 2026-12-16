@@ -867,7 +867,7 @@ function layout(){const w=car.clientWidth,sw=Math.min(560,Math.round(w*(w<700?.9
 function go(k,user){k=Math.max(0,Math.min(N-1,k));if(user)auto=false;const ch=k!==cur||!cap.dataset.set;cur=k;t1=performance.now();
   slides.forEach((el,i)=>{el.classList.toggle('on',i===k);el.classList.toggle('near',Math.abs(i-k)===1);el.setAttribute('aria-hidden',String(i!==k))});
   [...dots.children].forEach((d,i)=>d.setAttribute('aria-selected',String(i===k)));
-  const st=k<N-1?STEPS[k]:FINAL;$('capTag').hidden=st.g==='out';$('capTag').className='tag '+st.g;$('capTag').textContent=st.g==='proj'?'your project':st.g==='field'?'field idea':'same in both';
+  const st=k<N-1?STEPS[k]:FINAL;$('capTag').hidden=st.g!=='same';$('capTag').className='tag '+st.g;$('capTag').textContent=st.g==='proj'?'your project':st.g==='field'?'field idea':'same in both';
   $('capT').textContent=st.t;$('capD').innerHTML=caps(st.d);$('capCtl').innerHTML=st.k?`<label><input type="checkbox" data-k="${st.k}"${ON[st.k]?' checked':''}> on in closed-loop</label>`:'';$('finalCtl').hidden=k!==N-1;
   if(ch){cap.dataset.set=1;cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap')}
   if(k===N-1)auto=false;if(k<N-1)paint(k,0);layout();setPB()}
