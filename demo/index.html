@@ -33,6 +33,7 @@
    LAYOUT title band; stage = image | map, timeline full width beneath; phone stacks image, map, timeline */
 :root{color-scheme:light dark;--bg:light-dark(oklch(1.000 0 0),oklch(0.176 0.049 266.5));--ink:var(--text);--mute:var(--text-2);--rule:light-dark(var(--border),rgb(255 255 255 / 0.14));--stage:oklch(1.000 0 0);--stage2:oklch(1.000 0 0);--primary-response-color:oklch(0.704 0.164 56.3);--secondary-response-color:oklch(0.805 0.105 62.2);--primary-info-color:oklch(0.636 0.121 239.0);--secondary-info-color:oklch(0.795 0.073 231.8);--primary-purple-accent:var(--purple);--secondary-purple-accent:var(--purple-22);--light-gray:oklch(0.783 0 0);--hover-purple:var(--purple-62);--glow:var(--primary-response-color);--hot:var(--primary-info-color);--line:var(--border)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* the page is designed on white: a browser in dark mode otherwise paints the header band navy */:root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -219,7 +220,7 @@ header.band{padding-top:14px}header.band .stats{margin-top:4px;font-size:14px}.t
 /* palette roles */
 h1,.ptitle,.step h3,.pcol h3,.ecard h3{color:var(--purple)}
 .step.same h3{color:var(--text-2)}
-.tab{color:var(--purple-light)}.tab.cur{color:var(--purple);border-bottom-color:var(--purple)}.tab:hover{color:var(--purple)}
+.tab,.tab.cur{color:var(--purple-light)}.tab.cur{border-bottom-color:var(--purple-light)}.tab:hover{color:var(--purple)}
 .simhead .ptitle{color:var(--purple-light)}
 .tag.field{background:var(--purple-22);color:var(--purple)}.tag.proj{background:var(--purple)}
 .panel{box-shadow:var(--shadow)}
@@ -282,7 +283,7 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
 .rshade{position:fixed;inset:0;z-index:1000;background:oklch(0 0 0 / .4)}
 .rchart svg text,.rtip{text-transform:none}
 /* every card the same size: rows share one height, and each part keeps a fixed height */
-.rgrid{grid-auto-rows:1fr}.rcard .psub{min-height:2.7em}.rkey b{flex:none}.rcard .ptitle.lbl{color:var(--purple-light)}.rsep{color:oklch(0.783 0 0);font-weight:400;margin:0 10px}
+.rgrid{grid-auto-rows:1fr}.rcard .psub{min-height:2.7em}.rkey b{flex:none}.rcard .ptitle.lbl{color:var(--purple-light);font-size:11px}.rsep{color:oklch(0.783 0 0);font-weight:400;margin:0 10px}
 .rcar{position:relative;overflow:hidden;margin:0 -20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .rtrack{display:flex;gap:16px;transition:transform .6s cubic-bezier(.3,.7,.2,1)}.rslide{flex:0 0 calc(100% - 88px);display:flex;flex-direction:column;opacity:0;transition:opacity .5s ease,filter .5s ease}.rslide.near{opacity:.25;filter:saturate(.6);cursor:pointer}.rslide.on{opacity:1;filter:none}
 @media(prefers-reduced-motion:reduce){.rtrack,.rslide{transition:none}}
@@ -406,8 +407,7 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
 </div>
 </div></section>
 
-<section class="band stage" id="rpage" aria-label="results"><div class="wrap"><div class="rgrid" id="rgrid"></div>
-<p class="fn">numbers from the repo notebooks (results/ folder); means over mice unless a chart says otherwise. click a card to open it full screen; hover a mark for its value.</p></div></section>
+<section class="band stage" id="rpage" aria-label="results"><div class="wrap"><div class="rgrid" id="rgrid"></div></div></section>
 <div class="rshade" id="rshade" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
