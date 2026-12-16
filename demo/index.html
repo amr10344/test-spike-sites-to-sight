@@ -277,7 +277,8 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
 .rcap{font-size:14px;margin:8px 0 0;min-height:4.65em;color:var(--text)}.rcap b{font-weight:700}
 .rcard .cnav{margin-top:auto;padding-top:6px}.rcard .cbtn:disabled{opacity:.35;cursor:default}
 .rtip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));background:var(--text);color:oklch(1 0 0);font:400 12px/1.35 Montserrat,sans-serif;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:5;box-shadow:var(--shadow)}.rtip b{font-weight:700}
-.rclose,.rfull{position:absolute;top:14px;right:14px;width:32px;min-height:32px;padding:0;border-radius:999px;display:none;align-items:center;justify-content:center;color:var(--purple)}.rfull{display:inline-flex}.rcard.big .rfull{display:none}
+/* full-screen and close: bare icons on the title's line (11px tall, at the card's top padding), not buttons */
+.rclose,.rfull{position:absolute;top:18px;right:20px;height:11px;min-height:0;width:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:none;align-items:center;color:var(--purple-light)}.rclose:hover,.rfull:hover{color:var(--purple);background:none}.rfull{display:inline-flex}.rcard.big .rfull{display:none}.rcard.big .rclose{top:24px;right:32px}
 .rcard.big{position:fixed;inset:clamp(12px,3vw,40px);z-index:1001;cursor:default;overflow:auto;padding:24px 32px 16px}.rcard.big .rclose{display:inline-flex}
 .rcard.big .rcar{flex:1;min-height:0;margin:0 -32px}.rcard.big .rtrack{height:100%}.rcard.big .rslide{height:100%}.rcard.big .rchart{flex:1;height:auto;min-height:220px}.rcard.big .psub{font-size:16px;min-height:0}.rcard.big .rcap{font-size:16px;min-height:0}.rcard.big .rkey b{font-size:34px}.rcard.big .rkey span{font-size:15px}
 .rshade{position:fixed;inset:0;z-index:1000;background:oklch(0 0 0 / .4)}
@@ -1145,7 +1146,7 @@ let open=null;
 // each finding is a slide in a track: the current one centred, its neighbours faded at the edges (as in the implant sim carousel)
 const cards=CARDS.map(cd=>{
   const [num,name]=cd.t.split(' · '),el=document.createElement('article');el.className='panel rcard';el.tabIndex=0;
-  el.innerHTML=`<button class="cbtn rfull" type="button" aria-label="open full screen" data-tip="full screen">${arrow('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')}</button><button class="cbtn rclose" type="button" aria-label="close full screen" data-tip="close (esc)">${arrow('M18 6L6 18M6 6l12 12')}</button>
+  el.innerHTML=`<button class="rfull" type="button" aria-label="open full screen" data-tip="full screen">${arrow('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')}</button><button class="rclose" type="button" aria-label="close full screen" data-tip="close (esc)">${arrow('M18 6L6 18M6 6l12 12')}</button>
   <div class="chead"><h2 class="ptitle lbl">experiment ${num}<span class="rsep" aria-hidden="true">|</span>${name}</h2><p class="psub">${caps(cd.sub)}</p></div>
   <div class="rcar"><div class="rtrack">${cd.slides.map(s=>`<div class="rslide"><div class="rkey"><b>${caps(s.key[0])}</b><span>${caps(s.key[1])}</span></div>
   <div class="rchart"><svg role="img" aria-label="${s.cap.replace(/<[^>]+>/g,'')}"></svg><div class="rtip" hidden></div></div>
