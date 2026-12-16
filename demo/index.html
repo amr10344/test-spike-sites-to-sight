@@ -278,7 +278,7 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
 .rtip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));background:var(--text);color:oklch(1 0 0);font:400 12px/1.35 Montserrat,sans-serif;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:5;box-shadow:var(--shadow)}.rtip b{font-weight:700}
 .rclose{position:absolute;top:14px;right:14px;width:32px;min-height:32px;padding:0;border-radius:999px;display:none;align-items:center;justify-content:center;color:var(--purple)}
 .rcard.big{position:fixed;inset:clamp(12px,3vw,40px);z-index:1001;cursor:default;overflow:auto;padding:24px 32px 16px}.rcard.big .rclose{display:inline-flex}
-.rcard.big .rbody{flex:1;display:flex;flex-direction:column;min-height:0}.rcard.big .rchart{flex:1;height:auto;min-height:220px}.rcard.big .psub{font-size:16px}.rcard.big .rcap{font-size:16px;min-height:0}.rcard.big .psub{min-height:0}.rcard.big .rkey b{font-size:34px}.rcard.big .rkey span{font-size:15px}
+.rcard.big .rbody{flex:1;display:flex;flex-direction:column;min-height:0}.rcard.big .rchart{flex:1;height:auto;min-height:220px}.rcard.big .psub{font-size:16px;min-height:0}.rcard.big .rcap{font-size:16px;min-height:0}.rcard.big .rkey b{font-size:34px}.rcard.big .rkey span{font-size:15px}
 .rshade{position:fixed;inset:0;z-index:1000;background:oklch(0 0 0 / .4)}
 .rchart svg text,.rtip{text-transform:none}
 /* every card the same size: rows share one height, and each part keeps a fixed height */
@@ -981,7 +981,7 @@ const imp=(cond,sigma,n,dec='logistic')=>{const r=IMP.find(r=>r.condition===cond
 const IMPC=[['A. Today','today: brightness code'],['B. + mapping and calibration','+ calibration from recordings'],['C. + better code, no recording','+ decoder-judged code'],['D. + both','+ both']];
 const lateFit=CORTEX.map(a=>fits.find(r=>r.window==='late'&&r.area===a)).filter(Boolean);
 const tauOf=r=>r['tau (images)'],shownTau=r=>r['tau reported']===true||r['tau reported']==='True';
-const tauRange=`${Math.min(...lateFit.filter(shownTau).map(tauOf)).toFixed(0)} to ${Math.max(...lateFit.filter(shownTau).map(tauOf)).toFixed(0)}`;
+const tauRange=[Math.min(...lateFit.filter(shownTau).map(tauOf)),Math.max(...lateFit.filter(shownTau).map(tauOf))].map(v=>v.toFixed(0));
 const biggest=lateFit.reduce((m,r)=>r['drop at d=2, observed (%)']>m.v?{a:r.area,v:r['drop at d=2, observed (%)']}:m,{a:'',v:0});
 const gapRange=[Math.min(...gap.map(r=>r['gap (ms)'])),Math.max(...gap.map(r=>r['gap (ms)']))];
 const v1grat=grat.V1&&grat.V1.find(r=>r['gratings back']===1&&r['same / orthogonal']!=null);
@@ -1045,7 +1045,8 @@ const CARDS=[
    hline(f,.8,GRAY,'6 4','80%');
    ORDER.filter(a=>share[a]).forEach(a=>line(f,share[a].map(r=>[r['components (k)'],r['share of full accuracy']]),col(a),{op:fade(c,a),a,tip:q=>`<b>${a}</b> · ${q[0]} components · ${Math.round(100*q[1])}%`}));
    return f}},
- {key:['+2.8','components needed per 100 ms (38 of 39 mouse-areas grow)'],  // within-area slope and sign test: notebook 19, section on growth over time
+  // within-area slope and sign test: notebook 19, section on growth over time
+ {key:['+2.8','components needed per 100 ms (38 of 39 mouse-areas grow)'],
   cap:'<b>The number of directions needed grows over time</b> (sign test p &lt; 10<sup>−9</sup>), and still by 1.6 per 100 ms with accuracy held fixed. Across areas it tracks accuracy, not the hierarchy.',
   draw(svg,c){const top=Math.ceil(Math.max(...ORDER.filter(a=>k80[a]).flatMap(a=>k80[a].map(r=>r.k80||0)))/2)*2,yt=[];for(let v=0;v<=top;v+=2)yt.push(v);
    const f=frame(svg,{x:[40,250],y:[0,top],xt:[50,100,150,200,250],yt,xl:'spikes counted from 0 ms up to (ms)',yl:'k80 (components)',R:44});
@@ -1060,8 +1061,8 @@ const CARDS=[
    lateFit.forEach(r=>{const a=r.area;line(f,xs.map(d=>[d,-100*r.drop/r.far*Math.exp(-(d-2)/tauOf(r))]),col(a),{op:fade(c,a)});
      pts.filter(p=>p.area===a).forEach(p=>point(f,p['images back'],p['change (%)'],col(a),a,`<b>${a}</b> · ${p['images back'].toFixed(0)} images back · ${sg(p['change (%)'])}%`,{r:3.5,op:fade(c,a)}))});
    return f}},
- {key:[tauRange.replace(' to ','–'),'images for the drop to fade (time constant, about 2 to 5 s)'],
-  cap:`<b>The drop fades with a time constant of ${tauRange} images</b>, with no trend along the hierarchy (p = 0.69). Bars are 95% confidence intervals.`,
+ {key:[tauRange.join('–'),'images for the drop to fade (time constant, about 2 to 5 s)'],
+  cap:`<b>The drop fades with a time constant of ${tauRange.join(' to ')} images</b>, with no trend along the hierarchy (p = 0.69). Bars are 95% confidence intervals.`,
   draw(svg,c){const R=lateFit.filter(shownTau),hi=Math.max(...R.map(r=>r['tau high']));
    const f=frame(svg,{x:[-0.45,0.5],y:[1,Math.max(100,hi*1.1)],ylog:1,xt:[-0.25,0,0.25,0.5],yt:[1,3,10,30,100,300,1000].filter(v=>v<=Math.max(100,hi*1.1)),xl:'anatomical hierarchy score',yl:'time constant τ (images)'});
    R.forEach(r=>{const a=r.area,x=r['hierarchy score'];erry(f,x,r['tau low'],r['tau high'],col(a),.6*fade(c,a));
@@ -1085,7 +1086,8 @@ const CARDS=[
    erry(f,0.6,.89,.91,'oklch(0.2 0 0)');point(f,0.6,.90,'oklch(0.2 0 0)','Fritsche','<b>Fritsche et al. (2022)</b> · V1, 1 back · 0.90');
    ends(f,A.map(a=>({a,y:grat[a].filter(r=>r.fit!=null).slice(-1)[0].fit,op:fade(c,a)})));return f}}]},
 {t:'5 · image content',sub:'images whose visible contrast lies in fine detail are read later',slides:[
- {key:['≈0.55','split-half reliability of each image’s speed, most areas'],  // the paper’s summary of notebook A section 3 (0.47–0.66 outside LP)
+  // the paper’s summary of notebook A section 3 (0.47–0.66 outside LP)
+ {key:['≈0.55','split-half reliability of each image’s speed, most areas'],
   cap:'<b>Some images are reliably read sooner than others.</b> Two halves of the showings agree on which images are fast, so about half of the differences belong to the image; contrast alone does not predict it.',
   draw(svg,c){const f=frame(svg,{x:[0,1],cats:reliab.map(r=>r.area),xt:[0,.25,.5,.75,1],fx:v=>v.toFixed(2),xl:'reliability of time to half (Spearman–Brown)'});
    reliab.forEach(r=>{const a=r.area,v=r['speed: reliability'],y=f.sy(a),h=Math.min(16,(f.H-f.T-f.B)/reliab.length-6);
@@ -1104,7 +1106,8 @@ const CARDS=[
    line(f,RB.map(r=>[r.window_ms,r[k]]),'var(--purple)',{w:2.5});
    RB.forEach(r=>{if(r[k]==null)return;const sig=r[p]<.05;if(sig)point(f,r.window_ms,r[k],'var(--purple)',null,null,{r:4});
      f.hits.push({x:f.sx(r.window_ms),y:f.sy(r[k]),a:'r',t:`${r.window_ms} ms · r ${sg(r[k],3)} · p ${r[p].toFixed(3)}`})});return f}},
- {key:['2 of 2','checks that find it again: separate neurons, another decoder'],  // notebooks C (unit halves) and D (logistic regression)legend:`<span>${sw('var(--purple)')}half A of the units</span><span>${sw('var(--purple)',1)}half B</span><span>${sw(RESP)}logistic regression</span>`,
+  // notebooks C (unit halves) and D (logistic regression)
+ {key:['2 of 2','checks that find it again: separate neurons, another decoder'],legend:`<span>${sw('var(--purple)')}half A of the units</span><span>${sw('var(--purple)',1)}half B</span><span>${sw(RESP)}logistic regression</span>`,
   cap:'<b>The lag holds in two halves of each area’s units with no unit in common, and with logistic regression</b>, where fine-detail images fall further behind and do not catch up.',
   draw(svg,c){const f=frame(svg,{x:[0,250],y:[-.3,.1],xt:[0,50,100,150,200,250],yt:[-.3,-.2,-.1,0,.1],zero:0,fy:v=>(v>0?'+':'')+v.toFixed(1),xl:'spikes counted from 0 ms up to (ms)',yl:'correlation with fine-detail share (r)'});
    const S=[[RC,'half A: r','var(--purple)',0,'half A'],[RC,'half B: r','var(--purple)',1,'half B'],[RD,'logistic regression, picks 1-5: r',RESP,0,'logistic regression']];
@@ -1151,7 +1154,7 @@ const cards=CARDS.map(cd=>{
   q('.rprev').addEventListener('click',()=>go(card,card.i-1));q('.rnext').addEventListener('click',()=>go(card,card.i+1));
   q('.rclose').addEventListener('click',e=>{e.stopPropagation();close()});
   el.addEventListener('click',e=>{if(!e.target.closest('button')&&open!==card)expand(card)});
-  el.addEventListener('keydown',e=>{if(e.target!==el||open)return;if(e.key==='ArrowRight')go(card,card.i+1);else if(e.key==='ArrowLeft')go(card,card.i-1);else if(e.key==='Enter'&&open!==card)expand(card)});
+  el.addEventListener('keydown',e=>{if(e.target!==el||open)return;if(e.key==='ArrowRight')go(card,card.i+1);else if(e.key==='ArrowLeft')go(card,card.i-1);else if(e.key==='Enter')expand(card)});
   const ch=q('.rchart');
   ch.addEventListener('pointermove',e=>{const r=ch.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let h=null,dm=26;
     card.hits.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<dm){dm=d;h=p}});

@@ -11,9 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS, PAGE = ROOT / "results", ROOT / "demo" / "index.html"
-TABLES = ["e1_accuracy_curves", "e1_onsets", "e2_flash_latency", "e2_response_gap", "pca_share", "pca_k80",
-          "e3_repeat_fade_points", "e3_repeat_fade_fits", "e3_repeat_onsets", "e3_gratings_ratio",
-          "A_speed_reliability", "B_fine_detail_curves", "C_fine_detail_curves", "D_fine_detail_curves"]
+COMPUTED = ("exp4_pooled_curves", "exp5_conditions")  # summarised below; every other table in NEEDS is copied as it is
 
 
 def value(text):
@@ -25,7 +23,7 @@ def value(text):
 
 
 def table(rows):
-    cols = list(rows[0])
+    cols = list(rows[0]) if rows else []
     return {"cols": cols, "rows": [[value(r[c]) for c in cols] for r in rows]}
 
 
@@ -51,15 +49,7 @@ def mean_over(rows, keys, measure, complete=None, spread=None):
     return out
 
 
-data = {name: table(read(name)) for name in TABLES}
-# experiment 4: mean over the mice with every area recorded, at windows where all of them have the curve
-pooled = read("exp4_pooled_curves")
-data["exp4_pooled_curves"] = table(mean_over(pooled, ["curve", "t"], "median_acc", complete=len({r["mouse"] for r in pooled}),
-                                             spread="n_units"))
-# experiment 5: mean over the 118 images
-data["exp5_conditions"] = table(mean_over(read("exp5_conditions"), ["condition", "sigma", "n_electrodes", "decoder"], "accuracy"))
-
-# the columns the results tab reads: a renamed column fails here, not as a blank tab
+# the tables and columns the results tab reads: a renamed column fails here, not as a blank tab
 NEEDS = {"e1_accuracy_curves": ["area", "window (ms)", "accuracy (%)", "accuracy SEM", "current image, 20 picks (%)", "previous image, 20 picks (%)"],
          "e1_onsets": ["area", "hierarchy score", "onset (ms)", "onset minus mouse average (ms)", "SEM", "mice"],
          "e2_flash_latency": ["area", "units", "latency (ms): 25th", "latency (ms): median", "latency (ms): 75th"],
@@ -77,6 +67,14 @@ NEEDS = {"e1_accuracy_curves": ["area", "window (ms)", "accuracy (%)", "accuracy
          "D_fine_detail_curves": ["window_ms", "logistic regression, picks 1-5: r"],
          "exp4_pooled_curves": ["curve", "t", "median_acc", "n_units min", "n_units max"],
          "exp5_conditions": ["condition", "sigma", "n_electrodes", "decoder", "accuracy"]}
+data = {name: table(read(name)) for name in NEEDS if name not in COMPUTED}
+# experiment 4: mean over the mice with every area recorded, at windows where all of them have the curve
+pooled = read("exp4_pooled_curves")
+data["exp4_pooled_curves"] = table(mean_over(pooled, ["curve", "t"], "median_acc", complete=len({r["mouse"] for r in pooled}),
+                                             spread="n_units"))
+# experiment 5: mean over the 118 images
+data["exp5_conditions"] = table(mean_over(read("exp5_conditions"), ["condition", "sigma", "n_electrodes", "decoder"], "accuracy"))
+
 for name, cols in NEEDS.items():
     missing = set(cols) - set(data[name]["cols"])
     assert data[name]["rows"] and not missing, f"{name}: empty or missing columns {sorted(missing)}"
