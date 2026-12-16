@@ -11,6 +11,7 @@ N_IMAGES = 118
 CHANCE = 1 / N_IMAGES
 N_FOLDS = 5
 SLOT_S = 0.2502  # one image lasts 250.2 ms (notebook 07)
+LOGISTIC_C = 0.1  # inverse strength of the logistic decoder's L2 penalty (notebook 10)
 
 
 def load_cumulative(session_id):
@@ -49,6 +50,18 @@ def round_robin_folds(labels):
     return pd.Series(labels).groupby(labels).cumcount().values % N_FOLDS
 
 
+def zscore(X, train):
+    """X z-scored per unit (and window) with the mean and SD of the training showings; a unit silent in every training showing keeps SD 1, since it carries no information."""
+    mean, sd = X[train].mean(axis=0), X[train].std(axis=0)
+    sd[sd == 0] = 1
+    return (X - mean) / sd
+
+
+def rank_of_own(score, own):
+    """How many images score higher than the own image, along the last axis; ties count as half. own is the own image's score, with a last axis of length 1."""
+    return (score > own).sum(axis=-1) + ((score == own).sum(axis=-1) - 1) / 2  # the own image ties with itself
+
+
 def nearest_centroid_accuracy(X, y, fold, picks=None):
     """Accuracy for each window: the fraction of showings whose closest centroid, built without them, is their own image.
 
@@ -65,9 +78,7 @@ def nearest_centroid_correct(X, y, fold, picks=None):
     correct = np.zeros((len(unit_sets), X.shape[1], len(y)), dtype=bool)
     for f in np.unique(fold):
         train, test = fold != f, fold == f
-        mean, sd = X[train].mean(axis=0), X[train].std(axis=0)
-        sd[sd == 0] = 1  # a unit silent in every training showing carries no information
-        Z = (X - mean) / sd
+        Z = zscore(X, train)
         centroids = np.stack([Z[train & (y == i)].mean(axis=0) for i in range(N_IMAGES)], axis=1)  # windows x images x units
         Z_test = np.ascontiguousarray(Z[test].transpose(1, 0, 2))  # windows x test showings x units; contiguous copies make the per-pick products ~2x faster
         for p, units in enumerate(unit_sets):
@@ -87,9 +98,7 @@ def nearest_centroid_ranks(X, y, fold, picks):
     ranks = np.zeros((len(picks), X.shape[1], len(y)))
     for f in np.unique(fold):
         train, test = fold != f, fold == f
-        mean, sd = X[train].mean(axis=0), X[train].std(axis=0)
-        sd[sd == 0] = 1
-        Z = (X - mean) / sd
+        Z = zscore(X, train)
         centroids = np.stack([Z[train & (y == i)].mean(axis=0) for i in range(N_IMAGES)], axis=1)
         Z_test = np.ascontiguousarray(Z[test].transpose(1, 0, 2))
         rows = np.arange(test.sum())
@@ -97,8 +106,7 @@ def nearest_centroid_ranks(X, y, fold, picks):
             c = centroids[:, :, units]
             score = (c ** 2).sum(axis=2)[:, None, :] - 2 * Z_test[:, :, units] @ np.ascontiguousarray(c.transpose(0, 2, 1))
             own = score[:, rows, y[test]][:, :, None]  # windows x test showings x 1: the distance score of each showing's own image
-            closer, tied = (score < own).sum(axis=2), (score == own).sum(axis=2) - 1  # the own image ties with itself
-            ranks[p][:, test] = closer + tied / 2
+            ranks[p][:, test] = rank_of_own(-score, -own)  # a lower distance score is closer, so negate it
     return ranks
 
 
@@ -111,9 +119,7 @@ def logistic_accuracy(X, y, fold, C):
     correct = np.zeros(X.shape[1])
     for f in np.unique(fold):
         train, test = fold != f, fold == f
-        mean, sd = X[train].mean(axis=0), X[train].std(axis=0)
-        sd[sd == 0] = 1
-        Z = (X - mean) / sd
+        Z = zscore(X, train)
         for k in range(X.shape[1]):
             model = LogisticRegression(C=C, max_iter=1000).fit(Z[train, k], y[train])
             correct[k] += (model.predict(Z[test, k]) == y[test]).sum()
@@ -130,16 +136,14 @@ def logistic_ranks(X, y, fold, C):
     ranks = np.zeros((X.shape[1], len(y)))
     for f in np.unique(fold):
         train, test = fold != f, fold == f
-        mean, sd = X[train].mean(axis=0), X[train].std(axis=0)
-        sd[sd == 0] = 1
-        Z = (X - mean) / sd
+        Z = zscore(X, train)
         rows = np.arange(test.sum())
         for k in range(X.shape[1]):
             model = LogisticRegression(C=C, max_iter=1000).fit(Z[train, k], y[train])
             assert np.array_equal(model.classes_, np.arange(N_IMAGES))
             score = model.decision_function(Z[test, k])  # test showings x images
             own = score[rows, y[test]][:, None]
-            ranks[k, test] = (score > own).sum(axis=1) + ((score == own).sum(axis=1) - 1) / 2
+            ranks[k, test] = rank_of_own(score, own)
     return ranks
 
 
