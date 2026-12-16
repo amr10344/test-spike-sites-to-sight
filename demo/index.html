@@ -270,7 +270,7 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
 #rpage{padding-top:16px}.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 .rcard{display:flex;flex-direction:column;position:relative;cursor:zoom-in;padding:18px 20px 12px;outline:none}.rcard:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 .rcard .chead{margin-bottom:10px;padding-right:40px}.rcard .psub{line-height:1.35}
-.rkey{display:flex;align-items:flex-start;gap:10px;min-height:42px}.rkey b{font:700 26px/1 Montserrat,sans-serif;color:var(--purple);font-variant-numeric:tabular-nums;white-space:nowrap}.rkey span{font-size:13px;color:var(--text-2);line-height:1.3}
+.rkey{display:flex;align-items:center;gap:10px;min-height:42px}.rkey b{font:700 26px/1 Montserrat,sans-serif;color:var(--purple-light);font-variant-numeric:tabular-nums;white-space:nowrap}.rkey span{font-size:13px;color:var(--text-2);line-height:1.3}
 .rchart{position:relative;height:270px;margin-top:6px}.rchart svg{display:block;width:100%;height:100%;overflow:visible}
 .rleg{min-height:20px;margin-top:2px}.rleg .dot{display:inline-block;width:9px;height:9px;border-radius:50%;box-sizing:border-box}
 .rcap{font-size:14px;margin:8px 0 0;min-height:4.65em;color:var(--text)}.rcap b{font-weight:700}
@@ -278,11 +278,15 @@ body[data-page=results] .viewbar,body[data-page=results] [data-view]{display:non
 .rtip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));background:var(--text);color:oklch(1 0 0);font:400 12px/1.35 Montserrat,sans-serif;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:5;box-shadow:var(--shadow)}.rtip b{font-weight:700}
 .rclose{position:absolute;top:14px;right:14px;width:32px;min-height:32px;padding:0;border-radius:999px;display:none;align-items:center;justify-content:center;color:var(--purple)}
 .rcard.big{position:fixed;inset:clamp(12px,3vw,40px);z-index:1001;cursor:default;overflow:auto;padding:24px 32px 16px}.rcard.big .rclose{display:inline-flex}
-.rcard.big .rbody{flex:1;display:flex;flex-direction:column;min-height:0}.rcard.big .rchart{flex:1;height:auto;min-height:220px}.rcard.big .psub{font-size:16px;min-height:0}.rcard.big .rcap{font-size:16px;min-height:0}.rcard.big .rkey b{font-size:34px}.rcard.big .rkey span{font-size:15px}
+.rcard.big .rcar{flex:1;min-height:0;margin:0 -32px}.rcard.big .rtrack{height:100%}.rcard.big .rslide{height:100%}.rcard.big .rchart{flex:1;height:auto;min-height:220px}.rcard.big .psub{font-size:16px;min-height:0}.rcard.big .rcap{font-size:16px;min-height:0}.rcard.big .rkey b{font-size:34px}.rcard.big .rkey span{font-size:15px}
 .rshade{position:fixed;inset:0;z-index:1000;background:oklch(0 0 0 / .4)}
 .rchart svg text,.rtip{text-transform:none}
 /* every card the same size: rows share one height, and each part keeps a fixed height */
-.rgrid{grid-auto-rows:1fr}.rcard .psub{min-height:2.7em}.rkey b{margin-top:2px;flex:none}
+.rgrid{grid-auto-rows:1fr}.rcard .psub{min-height:2.7em}.rkey b{flex:none}.rsep{color:oklch(0.783 0 0);font-weight:400;margin:0 10px}
+.rcar{position:relative;overflow:hidden;margin:0 -20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.rtrack{display:flex;gap:16px;transition:transform .6s cubic-bezier(.3,.7,.2,1)}.rslide{flex:0 0 calc(100% - 88px);display:flex;flex-direction:column;opacity:0;transition:opacity .5s ease,filter .5s ease}.rslide.near{opacity:.25;filter:saturate(.6);cursor:pointer}.rslide.on{opacity:1;filter:none}
+@media(prefers-reduced-motion:reduce){.rtrack,.rslide{transition:none}}
+
 </style>
 </head>
 <body>
@@ -920,8 +924,8 @@ const T=n=>{const t=RES[n];return t.rows.map(r=>Object.fromEntries(t.cols.map((c
 const by=(rows,k)=>rows.reduce((m,r)=>((m[r[k]]=m[r[k]]||[]).push(r),m),{});
 const ORDER=['LGN','V1','LM','RL','LP','AL','PM','AM'];  // anatomical hierarchy order (Siegle et al. 2021 scores)
 const CORTEX=['V1','LM','RL','AL','PM','AM'];
-// one purple ramp in hierarchy order, dark (LGN) to light (AM); names sit on the marks or the axis, so colour is never the only key
-const col=a=>{const k=ORDER.indexOf(a)/7;return `oklch(${(0.30+0.36*k).toFixed(3)} ${(0.17-0.06*k).toFixed(3)} 302)`};
+// one colour per area, the same as the paper's figures (AREA_COLORS in notebooks/project.py); names sit on the marks or the axis too
+const AREA_COL={LGN:'#257de0',LP:'#f47230',V1:'#00b894',LM:'#f2a600',RL:'#ee7fac',AL:'#008a17',PM:'#6a4ce2',AM:'#ec4647'},col=a=>AREA_COL[a];
 const RESP='var(--primary-response-color)',INFO='var(--primary-info-color)',GRAY='oklch(0.510 0 0)',LIGHT='oklch(0.783 0 0)',CHANCE=100/118;
 const caps=t=>t.replace(/(?<!et )\b(lgn|lp|v1|lm|rl|al|pm|am)\b/gi,m=>`<span class="ab">${m.toUpperCase()}</span>`);  // body is lowercased; area names stay capitals (not the al of et al.)
 const minus=s=>String(s).replace(/-/g,'−'),sg=(v,d=1)=>(v>0?'+':'')+minus(v.toFixed(d));
@@ -1138,46 +1142,48 @@ const CARDS=[
 // ---- cards: build, carousel, hover, full screen
 const grid=$('rgrid'),shade=$('rshade'),arrow=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 let open=null;
+// each finding is a slide in a track: the current one centred, its neighbours faded at the edges (as in the implant sim carousel)
 const cards=CARDS.map(cd=>{
-  const el=document.createElement('article');el.className='panel rcard';el.tabIndex=0;
+  const [num,name]=cd.t.split(' · '),el=document.createElement('article');el.className='panel rcard';el.tabIndex=0;
   el.innerHTML=`<button class="cbtn rclose" type="button" aria-label="close full screen" data-tip="close (esc)">${arrow('M18 6L6 18M6 6l12 12')}</button>
-  <div class="chead"><h2 class="ptitle lbl">${cd.t}</h2><p class="psub">${caps(cd.sub)}</p></div>
-  <div class="rbody"><div class="rkey"><b></b><span></span></div>
-  <div class="rchart"><svg role="img"></svg><div class="rtip" hidden></div></div>
-  <div class="key3 rleg"></div><p class="rcap"></p></div>
+  <div class="chead"><h2 class="ptitle lbl">experiment ${num}<span class="rsep" aria-hidden="true">|</span>${name}</h2><p class="psub">${caps(cd.sub)}</p></div>
+  <div class="rcar"><div class="rtrack">${cd.slides.map(s=>`<div class="rslide"><div class="rkey"><b>${caps(s.key[0])}</b><span>${caps(s.key[1])}</span></div>
+  <div class="rchart"><svg role="img" aria-label="${s.cap.replace(/<[^>]+>/g,'')}"></svg><div class="rtip" hidden></div></div>
+  <div class="key3 rleg">${caps(s.legend||'')}</div><p class="rcap">${caps(s.cap)}</p></div>`).join('')}</div></div>
   <div class="cnav"><button class="cbtn rprev" type="button" aria-label="previous finding" data-tip="previous">${arrow('M15 18l-6-6 6-6')}</button><div class="cdots" role="tablist" aria-label="findings"></div><button class="cbtn rnext" type="button" aria-label="next finding" data-tip="next">${arrow('M9 18l6-6-6-6')}</button></div>`;
-  el.setAttribute('aria-label',cd.t+': '+cd.sub+'. Click to open full screen.');
+  el.setAttribute('aria-label',`experiment ${num}: ${name}. ${cd.sub}. Click to open full screen.`);
   grid.appendChild(el);
-  const q=s=>el.querySelector(s),card={cd,el,i:0,hov:null,hits:[],svg:q('.rchart svg'),tip:q('.rtip')};
+  const q=s=>el.querySelector(s),card={cd,el,i:0,hov:null,hits:[],slides:[...el.querySelectorAll('.rslide')],track:q('.rtrack'),car:q('.rcar')};
   const dots=q('.cdots');cd.slides.forEach((_,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','finding '+(k+1));b.addEventListener('click',()=>go(card,k));dots.appendChild(b)});
   if(cd.slides.length<2)q('.cnav').style.visibility='hidden';
   q('.rprev').addEventListener('click',()=>go(card,card.i-1));q('.rnext').addEventListener('click',()=>go(card,card.i+1));
   q('.rclose').addEventListener('click',e=>{e.stopPropagation();close()});
-  el.addEventListener('click',e=>{if(!e.target.closest('button')&&open!==card)expand(card)});
+  el.addEventListener('click',e=>{if(e.target.closest('button'))return;const sl=e.target.closest('.rslide'),k=card.slides.indexOf(sl);
+    if(sl&&k!==card.i){e.stopPropagation();go(card,k)}else if(open!==card)expand(card)});  // a faded neighbour brings itself to the centre
   el.addEventListener('keydown',e=>{if(e.target!==el||open)return;if(e.key==='ArrowRight')go(card,card.i+1);else if(e.key==='ArrowLeft')go(card,card.i-1);else if(e.key==='Enter')expand(card)});
-  const ch=q('.rchart');
-  ch.addEventListener('pointermove',e=>{const r=ch.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let h=null,dm=26;
-    card.hits.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<dm){dm=d;h=p}});
-    card.tip.hidden=!h;if(h){card.tip.innerHTML=h.t;card.tip.style.left=Math.min(Math.max(h.x,90),r.width-90)+'px';card.tip.style.top=h.y+'px'}
-    const a=h&&h.a;if(a!==card.hov){card.hov=a;draw(card)}});
-  ch.addEventListener('pointerleave',()=>{card.tip.hidden=true;if(card.hov){card.hov=null;draw(card)}});
-  new ResizeObserver(()=>draw(card)).observe(ch);
+  card.slides.forEach((sl,k)=>{const ch=sl.querySelector('.rchart'),tip=sl.querySelector('.rtip');
+    ch.addEventListener('pointermove',e=>{if(k!==card.i)return;const r=ch.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let h=null,dm=26;
+      card.hits.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<dm){dm=d;h=p}});
+      tip.hidden=!h;if(h){tip.innerHTML=h.t;tip.style.left=Math.min(Math.max(h.x,90),r.width-90)+'px';tip.style.top=h.y+'px'}
+      const a=h&&h.a;if(a!==card.hov){card.hov=a;draw(card,k)}});
+    ch.addEventListener('pointerleave',()=>{tip.hidden=true;if(card.hov){card.hov=null;draw(card,k)}})});
+  new ResizeObserver(()=>{place(card);drawAll(card)}).observe(card.car);
   go(card,0,true);return card});
-function draw(card){if(!card.svg.parentNode.clientWidth)return;const f=card.cd.slides[card.i].draw(card.svg,card);card.svg.innerHTML=f.s;card.hits=f.hits}
-function go(card,k,first){const n=card.cd.slides.length;k=Math.max(0,Math.min(n-1,k));if(k===card.i&&!first)return;card.i=k;card.hov=null;card.tip.hidden=true;
-  const s=card.cd.slides[k],q=sel=>card.el.querySelector(sel);
-  q('.rkey b').innerHTML=caps(s.key[0]);q('.rkey span').innerHTML=caps(s.key[1]);q('.rleg').innerHTML=caps(s.legend||'');q('.rcap').innerHTML=caps(s.cap);
-  card.svg.setAttribute('aria-label',s.cap.replace(/<[^>]+>/g,''));
-  q('.cdots').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',String(j===k)));
-  q('.rprev').disabled=k===0;q('.rnext').disabled=k===n-1;
-  const b=q('.rbody');if(!first){b.classList.remove('vin');void b.offsetWidth;b.classList.add('vin')}
-  draw(card)}
+function draw(card,k){const svg=card.slides[k].querySelector('svg');if(!svg.parentNode.clientWidth)return;
+  const f=card.cd.slides[k].draw(svg,k===card.i?card:{hov:null});svg.innerHTML=f.s;if(k===card.i)card.hits=f.hits}
+function drawAll(card){card.slides.forEach((_,k)=>draw(card,k))}
+function place(card){const sl=card.slides[card.i];card.track.style.transform=`translateX(${(card.car.clientWidth-sl.offsetWidth)/2-sl.offsetLeft}px)`}
+function go(card,k,first){const n=card.slides.length;k=Math.max(0,Math.min(n-1,k));if(k===card.i&&!first)return;
+  const was=card.i;card.i=k;card.hov=null;card.slides.forEach((sl,j)=>{sl.classList.toggle('on',j===k);sl.classList.toggle('near',Math.abs(j-k)===1);sl.querySelector('.rtip').hidden=true;sl.setAttribute('aria-hidden',String(j!==k))});
+  card.el.querySelectorAll('.cdots button').forEach((b,j)=>b.setAttribute('aria-selected',String(j===k)));
+  card.el.querySelector('.rprev').disabled=k===0;card.el.querySelector('.rnext').disabled=k===n-1;
+  place(card);if(first)drawAll(card);else{draw(card,was);draw(card,k)}}
 let hold=null;
 function expand(card){if(open)close();open=card;hold=document.createElement('div');hold.className='rhold';hold.style.height=card.el.offsetHeight+'px';
-  card.el.before(hold);card.el.classList.add('big');shade.hidden=false;document.body.style.overflow='hidden';card.el.querySelector('.rclose').focus({preventScroll:true});draw(card)}
-function close(){if(!open)return;const c=open;open=null;c.el.classList.remove('big');hold.remove();shade.hidden=true;document.body.style.overflow='';c.el.focus({preventScroll:true});draw(c)}
+  card.el.before(hold);card.el.classList.add('big');shade.hidden=false;document.body.style.overflow='hidden';card.el.querySelector('.rclose').focus({preventScroll:true});place(card);drawAll(card)}
+function close(){if(!open)return;const c=open;open=null;c.el.classList.remove('big');hold.remove();shade.hidden=true;document.body.style.overflow='';c.el.focus({preventScroll:true});place(c);drawAll(c)}
 shade.addEventListener('click',close);addEventListener('hashchange',close);
-const redraw=()=>cards.forEach(draw);addEventListener('resize',redraw);addEventListener('load',redraw);if(document.fonts)document.fonts.ready.then(redraw);
+const redraw=()=>cards.forEach(c=>{place(c);drawAll(c)});addEventListener('resize',redraw);addEventListener('load',redraw);if(document.fonts)document.fonts.ready.then(redraw);
 document.addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(open,open.i+1);else if(e.key==='ArrowLeft')go(open,open.i-1)});
 }
 </script>
