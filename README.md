@@ -4,13 +4,13 @@ We ask how early after a natural image appears each part of the mouse visual sys
 
 **Question**: How soon after a natural image appears can each area of the mouse visual system tell which image it is, and how long after it first responds?
 
-**Data**
+**Data**:
 
 Allen Visual Coding Neuropixels (Brain Observatory 1.1): 6 mice, all 8 areas (LGN, LP, V1, LM, RL, AL, PM, AM).
 118 natural images, each shown 50 times for 250 ms, back to back.
 Spikes are counted from image onset to t ms, for t = 10–250 ms.
 
-**Analysis**
+**Analysis**:
 
 Decoding: nearest-centroid with 5 round-robin folds, on 100 random picks of 20 units per area.
 Information onset: the first window that stays above a block-shuffled chance threshold of 1.30% (chance is 0.85%).
@@ -23,32 +23,32 @@ a simulated implant;
 PCA dimensions;
 experiments A–D on image content.
 
-**Findings**
+**Findings**:
 
-**Experiment 1:**
+**Experiment 1:**:
 Information onset rises with hierarchy score: LGN 58 ms; V1, LM, AL and RL 68–76; AM 88; PM 98; LP 127.
 That is 36 ms per unit of score, p = 0.066, or 0.008 without LP (chosen post hoc).
 The result holds with 10 or 40 units, with only still periods, and with logistic regression.
-**Experiment 2:**
+**Experiment 2:**:
 Firing changes 20–50 ms before the image can be named (LP 75 ms).
 The gap tends to grow up the hierarchy (p = 0.11).
-**Experiment 3:**
+**Experiment 3:**:
 A repeat two images earlier shrinks the late cortical response by 5–14%, and the effect fades over 2–5 s.
 Repeats are named less often by 250 ms, but not sooner.
 The Fritsche et al. result replicates on gratings in V1.
-**Experiment 4 (pooling):**
+**Experiment 4 (pooling):**:
 Pooling all online areas (20 units each) reaches 50% correct by 250 ms, against 36% for the best single area. That gain comes from having more units.
 With the total fixed at 40 units, spreading them across areas does worse than the best single area (21% vs 27% at 250 ms), with either decoder.
-**Experiment 5 (implant):**
+**Experiment 5 (implant):**:
 The brightness code is at chance.
 A code chosen with the decoder as judge reaches 4.8%, about 5.6 times chance.
 Recording-based calibration helps only with 240 or more small phosphenes, reaching up to 15%, against 87% for real vision.
 PCA: identity starts in 2–4 dimensions at 80 ms and spreads to 5–10 by 250 ms, with no hierarchy trend.
-**A–D:**
+**A–D:**:
 Images with more fine detail are recognized a few ms later (+0.12, p = 0.009), and this accounts for the edge result.
 Two separate halves of the units and logistic regression both show it.
 
-**Interpretation.**
+**Interpretation**:
 
 The timing of information, not just of spikes, follows the hierarchy, loosely.
 LM, AL and RL come online with V1, which fits parallel rather than serial routing.
@@ -56,9 +56,9 @@ Early spikes say that something changed. Identity builds over the next 20–50 m
 Adaptation changes how much an area knows, not when it starts knowing.
 Other decoders: both decoders used are linear models of spike counts, and they agree on onsets. So we expect more flexible decoders to raise accuracy without moving onsets much. A decoder that uses spike timing within the window is the one most likely to find identity earlier. The fine-detail lag is the result most likely to depend on the decoder.
 
-Contributions
+**Contributions**:
 
-**Georgia Dawahare**
+**Georgia Dawahare**:
 the project and its question;
 the decoding pipeline;
 experiments 1–5 and the PCA analysis;
@@ -66,7 +66,8 @@ Figures 1–3 and 4A–B;
 the demo;
 review and merging of A–D;
 the paper.
-**Albin Rahman**
+
+**Albin Rahman**:
 experiments A–D, built on her pipeline: the mouse view, the speed measure, the shuffle test, the coarse-to-fine bands and the C/D checks;
 the time-to-half fix;
 the demo's fine-detail view;
