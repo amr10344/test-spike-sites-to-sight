@@ -21,7 +21,7 @@
 \setlength{\bibsep}{1pt}
 \renewcommand{\bibfont}{\footnotesize}
 \renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.1}\setcounter{topnumber}{3}
-\graphicspath{{../figures/}{./}}
+\graphicspath{{../figures/}{figures/}{paper/}{./}}  % works whether LaTeX runs in paper/ (build.sh) or the repo root (Overleaf)
 \newcommand{\pending}[1]{\colorbox{yellow!40}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}}
 \newcommand{\fillin}[1]{\colorbox{yellow!40}{#1}}  % short items the authors still have to fill in or confirm
 
@@ -142,6 +142,6 @@ These are measurements of readout by linear decoders from 20 units, and are lowe
 \textbf{Funding and competing interests.} \fillin{Funding: none.} \fillin{The authors declare no competing interests.}
 
 \bibliographystyle{plainnat}
-\bibliography{references}
+\IfFileExists{references.bib}{\bibliography{references}}{\bibliography{paper/references}}
 
 \end{document}
