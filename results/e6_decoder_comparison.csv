@@ -1,4 +1,4 @@
-decoder,threshold (%),slope (ms per hierarchy unit),slope p,slope p without LP,mean gap (ms),smallest gap (ms),gap slope p,LGN (ms),LP (ms),V1 (ms),LM (ms),RL (ms),AL (ms),PM (ms),AM (ms),mouse-areas with both,mean change (ms),earlier / same / later,Wilcoxon p,accuracy at 250 ms (%),nearest-centroid at 250 ms (%)
-nearest-centroid,1.3024,33.2194,0.0169,0.0139,31.4211,16.0,0.0319,58.0,85.0,68.3333,74.0,77.0,72.0,100.0,88.3333,,,,,,
-Poisson,1.2842,31.8683,0.0184,0.0163,32.6053,16.0,0.0325,60.0,85.0,70.8333,74.0,78.0,73.0,100.0,90.0,38.0,1.1842,2 / 29 / 7,0.1289,9.3558,9.5817
-LDA,1.2781,33.0659,0.0185,0.0149,30.8947,16.0,0.0327,58.0,80.0,68.3333,70.0,79.0,72.0,100.0,88.3333,39.0,-0.641,4 / 33 / 2,0.2188,10.3438,9.5817
+decoder,threshold (%),slope (ms per hierarchy unit),slope p,slope p without LP,mean gap (ms),smallest gap (ms),gap slope p,LGN (ms),LP (ms),V1 (ms),LM (ms),RL (ms),AL (ms),PM (ms),AM (ms),mouse-areas with both,mean change (ms),earlier / same / later,latency lost / gained,Wilcoxon p,accuracy at 250 ms (%),nearest-centroid at 250 ms (%)
+nearest-centroid,1.3024,33.2194,0.0169,0.0139,31.4737,16.0,0.0299,58.0,85.0,68.3333,74.0,77.0,72.0,100.0,88.3333,,,,,,,
+Poisson,1.2842,31.8683,0.0184,0.0163,32.6579,16.0,0.0309,60.0,85.0,70.8333,74.0,78.0,73.0,100.0,90.0,38.0,1.1842,2 / 29 / 7,1 / 0,0.1289,9.3558,9.5817
+LDA,1.2781,33.0659,0.0185,0.0149,30.9474,16.0,0.0303,58.0,80.0,68.3333,70.0,79.0,72.0,100.0,88.3333,39.0,-0.641,4 / 33 / 2,0 / 0,0.2188,10.3438,9.5817
