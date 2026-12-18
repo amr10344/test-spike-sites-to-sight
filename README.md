@@ -1,77 +1,51 @@
 # Multi-regional decoding over time in the mouse visual system
 
-We ask how early after a natural image appears each part of the mouse visual system carries enough spikes to tell which image it was. We use the Allen Visual Coding Neuropixels dataset.
+We ask how early after a natural image appears each part of the mouse visual system carries enough spikes to tell which image it was. We use the Allen Visual Coding Neuropixels dataset. The paper is in `paper/` (`paper.pdf`).
 
-**Question**: How soon after a natural image appears can each area of the mouse visual system tell which image it is, and how long after it first responds?
+## Summary (QDAFI)
 
-**Data**:
+**Question.** How soon after a natural image appears can each area of the mouse visual system tell which image it is, and how long after it first responds?
 
-Allen Visual Coding Neuropixels (Brain Observatory 1.1): 6 mice, all 8 areas (LGN, LP, V1, LM, RL, AL, PM, AM).
-118 natural images, each shown 50 times for 250 ms, back to back.
-Spikes are counted from image onset to t ms, for t = 10–250 ms.
+**Data.**
+- Allen Visual Coding Neuropixels (Brain Observatory 1.1): 6 mice, all 8 areas (LGN, LP, V1, LM, RL, AL, PM, AM).
+- 118 natural images, each shown 50 times for 250 ms, back to back.
+- Spikes counted from image onset to *t* ms, for *t* = 10–250 ms.
 
-**Analysis**:
+**Analysis.**
+- Decoding: nearest-centroid with 5 round-robin folds, on 100 random picks of 20 units per area.
+- Information onset: the first window that stays above a block-shuffled chance threshold of 1.30% (chance is 0.85%).
+- Response onset: when the same 20 units first change their firing. The gap is information onset minus response onset.
+- Hierarchy tests: within-mouse slopes against the anatomical hierarchy score, with *p*-values from all 40,320 ways of reassigning the scores.
+- Further analyses: repeats (response size and decoding timing, with a gratings replication), pooling across areas, a simulated implant, PCA dimensions, and image content (notebooks A–D).
 
-Decoding: nearest-centroid with 5 round-robin folds, on 100 random picks of 20 units per area.
-Information onset: the first window that stays above a block-shuffled chance threshold of 1.30% (chance is 0.85%).
-Response onset: when the same 20 units first change their firing. The gap is information onset minus response onset.
-Hierarchy tests: within-mouse slopes against the anatomical hierarchy score, with p-values from all 40,320 ways of reassigning the scores.
-Experiments 3–5 and the add-ons:
-repeats, measured by response size and decoding timing, with a gratings replication;
-pooling across areas;
-a simulated implant;
-PCA dimensions;
-experiments A–D on image content.
+**Findings.**
+- **Experiment 1 (decoding over time):** information onset rises with hierarchy score: LGN 58 ms; V1, LM, AL and RL 68–76; AM 88; PM 98; LP 127. That is 36 ms per unit of score, *p* = 0.066, or 0.008 without LP (chosen post hoc). It holds with 10 or 40 units, with only still periods, and with logistic regression.
+- **Experiment 2 (response onset and gap):** firing changes 19–49 ms before the image can be named (LP 75 ms). The gap tends to grow up the hierarchy (*p* = 0.11), and part of it is built in, because the response test is more sensitive than the decoder.
+- **Experiment 3 (repeats):** a repeat two images earlier shrinks the late cortical response by 5–14%, fading over 2–5 s. Repeats are named less often by 250 ms, but not sooner. Fritsche et al. (2022) replicates on gratings in V1.
+- **Experiment 4 (pooling):** pooling all online areas (20 units each) reaches 50% correct by 250 ms, against 36% for the best single area, because it has more units. With the total fixed at 40 units, spreading them across areas does worse than the best single area (21% vs 27% at 250 ms), with either decoder.
+- **Experiment 5 (simulated implant, repository only):** the brightness code is at chance. A code chosen with the decoder as judge reaches 4.8%, about 5.6 times chance. Recording-based calibration helps only with 240 or more small phosphenes, reaching up to 15%, against 87% for real vision.
+- **PCA:** identity starts in 2–4 dimensions at 80 ms and spreads to 5–10 by 250 ms, with no hierarchy trend.
+- **Image content (A–D):** images with more fine detail are recognized a few ms later (+0.12, *p* = 0.009), which accounts for the edge result. Two separate halves of the units and logistic regression both show it.
 
-**Findings**:
+**Interpretation.**
+- The timing of information, not just of spikes, follows the hierarchy, loosely. LM, AL and RL come online with V1, which fits parallel rather than serial routing.
+- Early spikes say *that* something changed. Identity builds over the next 19–49 ms (75 in LP), coarse first and fine later, along a growing number of dimensions.
+- Adaptation changes how much an area knows, not when it starts knowing.
+- Other decoders: both decoders used are linear models of spike counts, and they agree on onsets, so more flexible decoders should raise accuracy without moving onsets much. A decoder that uses spike timing within the window is the one most likely to find identity earlier. The fine-detail lag is the result most likely to depend on the decoder.
 
-**Experiment 1:**:
-Information onset rises with hierarchy score: LGN 58 ms; V1, LM, AL and RL 68–76; AM 88; PM 98; LP 127.
-That is 36 ms per unit of score, p = 0.066, or 0.008 without LP (chosen post hoc).
-The result holds with 10 or 40 units, with only still periods, and with logistic regression.
-**Experiment 2:**:
-Firing changes 20–50 ms before the image can be named (LP 75 ms).
-The gap tends to grow up the hierarchy (p = 0.11).
-**Experiment 3:**:
-A repeat two images earlier shrinks the late cortical response by 5–14%, and the effect fades over 2–5 s.
-Repeats are named less often by 250 ms, but not sooner.
-The Fritsche et al. result replicates on gratings in V1.
-**Experiment 4 (pooling):**:
-Pooling all online areas (20 units each) reaches 50% correct by 250 ms, against 36% for the best single area. That gain comes from having more units.
-With the total fixed at 40 units, spreading them across areas does worse than the best single area (21% vs 27% at 250 ms), with either decoder.
-**Experiment 5 (implant):**:
-The brightness code is at chance.
-A code chosen with the decoder as judge reaches 4.8%, about 5.6 times chance.
-Recording-based calibration helps only with 240 or more small phosphenes, reaching up to 15%, against 87% for real vision.
-PCA: identity starts in 2–4 dimensions at 80 ms and spreads to 5–10 by 250 ms, with no hierarchy trend.
-**A–D:**:
-Images with more fine detail are recognized a few ms later (+0.12, p = 0.009), and this accounts for the edge result.
-Two separate halves of the units and logistic regression both show it.
+**Contributions.**
+- **Georgia Dawahare:** the project and its question; the decoding pipeline; experiments 1–5 and the PCA analysis; Figures 1–3 and 4A–B; the demo; review and merging of A–D; the paper.
+- **Albin Rahman:** notebooks A–D, built on that pipeline (the mouse view, the speed measure, the shuffle test, the coarse-to-fine bands and the C/D checks); the time-to-half fix; the demo's fine-detail view; revisions to the paper's image-content, other-decoders and declarations sections.
 
-**Interpretation**:
+## Experiments and notebooks
 
-The timing of information, not just of spikes, follows the hierarchy, loosely.
-LM, AL and RL come online with V1, which fits parallel rather than serial routing.
-Early spikes say that something changed. Identity builds over the next 20–50 ms, coarse first and fine later, along a growing number of dimensions.
-Adaptation changes how much an area knows, not when it starts knowing.
-Other decoders: both decoders used are linear models of spike counts, and they agree on onsets. So we expect more flexible decoders to raise accuracy without moving onsets much. A decoder that uses spike timing within the window is the one most likely to find identity earlier. The fine-detail lag is the result most likely to depend on the decoder.
-
-**Contributions**:
-
-**Georgia Dawahare**:
-the project and its question;
-the decoding pipeline;
-experiments 1–5 and the PCA analysis;
-Figures 1–3 and 4A–B;
-the demo;
-review and merging of A–D;
-the paper.
-
-**Albin Rahman**:
-experiments A–D, built on her pipeline: the mouse view, the speed measure, the shuffle test, the coarse-to-fine bands and the C/D checks;
-the time-to-half fix;
-the demo's fine-detail view;
-revisions to the paper's image
+1. **Decoding over time (core):** notebooks 03 to 11.
+2. **Latency, jitter and the response gap:** notebooks 12 and 13.
+3. **Repeats:** response size (14), decoding timing (15) and the gratings replication (16, spec: `docs/experiment3c.md`).
+4. **Pooled decoding:** notebook 17 (spec: `docs/experiment4.md`).
+5. **Simulated implant (add-on):** notebook 18 (spec: `docs/experiment5.md`).
+- **Dimension reduction:** notebook 19.
+- **Image content (added question):** notebooks A to D.
 
 ## Setup
 
