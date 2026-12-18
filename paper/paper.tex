@@ -23,10 +23,9 @@
 \renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.1}\setcounter{topnumber}{3}
 \graphicspath{{../figures/}{figures/}{paper/}{./}}  % works whether LaTeX runs in paper/ (build.sh) or the repo root (Overleaf)
 \newcommand{\pending}[1]{\colorbox{yellow!40}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}}
-\newcommand{\fillin}[1]{\colorbox{yellow!40}{#1}}  % short items the authors still have to fill in or confirm
 
 \title{\vspace{-0.4in}\large\bfseries Multi-regional decoding over time in the mouse visual system}
-\author{\normalsize Georgia Dawahare, Albin Rahman \\ \small New York University, New York, NY, USA \\ \small Correspondence: \fillin{corresponding author's email}}
+\author{\normalsize Georgia Dawahare, Albin Rahman \\ \small New York University, New York, NY, USA \\ \small Correspondence: \texttt{ggd2046@nyu.edu}, \texttt{amr10344@nyu.edu}}
 \date{\vspace{-0.25in}}
 
 \begin{document}
@@ -136,10 +135,9 @@ These are measurements of readout by linear decoders from 20 units, and are lowe
 
 \textbf{Ethics.} No new animal experiments were done. The recordings were made by the Allen Institute under procedures approved by its Institutional Animal Care and Use Committee \citep{siegle2021}.
 
-\textbf{Acknowledgements.} We thank the Allen Institute for making the dataset openly available. This work began as a project for Neural Data Science (DS-GA 3001.003) at NYU.
-\pending{Analysis code and text were drafted with the help of Claude Code (Anthropic); the authors checked all analyses and text and take responsibility for them.}
+\textbf{Acknowledgements.} We thank the Allen Institute for making the dataset openly available. This work began as a project for Neural Data Science (DS-GA 3001.003) at NYU. Analysis code and text were drafted with the help of Claude Code (Anthropic); the authors checked all analyses and text and take responsibility for them.
 
-\textbf{Funding and competing interests.} \fillin{Funding: none.} \fillin{The authors declare no competing interests.}
+\textbf{Funding and competing interests.} Funding: none. The authors declare no competing interests.
 
 \bibliographystyle{plainnat}
 \IfFileExists{references.bib}{\bibliography{references}}{\bibliography{paper/references}}
