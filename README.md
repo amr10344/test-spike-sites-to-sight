@@ -35,7 +35,8 @@ We ask how early after a natural image appears each part of the mouse visual sys
 
 **Contributions.**
 - **Georgia Dawahare:** the project and its question; the decoding pipeline; experiments 1–5 and the PCA analysis; Figures 1–3 and 4A–B; the demo; review and merging of A–D; the paper.
-- **Albin Rahman:** notebooks A–D, built on that pipeline (the mouse view, the speed measure, the shuffle test, the coarse-to-fine bands and the C/D checks); the time-to-half fix; the demo's fine-detail view; revisions to the paper's image-content, other-decoders and declarations sections.
+- **Albin Rahman:** the image-content question and notebooks A–D, built on that pipeline (the mouse view, the speed measure, the shuffle test, the coarse-to-fine bands and the C/D checks); the demo's fine-detail view; revisions to the paper's image-content, other-decoders and declarations sections.
+- Both authors reviewed and corrected each other's analyses.
 
 ## Experiments and notebooks
 
