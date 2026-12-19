@@ -3,6 +3,7 @@ from itertools import permutations
 
 import numpy as np
 import pandas as pd
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.linear_model import LogisticRegression
 
 from project import DERIVED_DIR
@@ -122,6 +123,45 @@ def logistic_accuracy(X, y, fold, C):
         Z = zscore(X, train)
         for k in range(X.shape[1]):
             model = LogisticRegression(C=C, max_iter=1000).fit(Z[train, k], y[train])
+            correct[k] += (model.predict(Z[test, k]) == y[test]).sum()
+    return correct / len(y)
+
+
+def poisson_accuracy(X, y, fold, picks, pseudocount=0.1):
+    """Accuracy for each pick and window (picks x windows), with a Poisson naive Bayes decoder on raw spike counts (notebook 20).
+
+    Each image's expected count per unit is its mean over the training showings, nudged by pseudocount so that a unit silent
+    for an image in training doesn't rule that image out. A test showing goes to the image under which its counts are most
+    likely if every unit fires independently with Poisson noise: the largest sum over units of count * log(rate) - rate.
+    X may hold anything counted from spikes per unit (summed windows, or 10 ms bins flattened as extra "units").
+    """
+    correct = np.zeros((len(picks), X.shape[1], len(y)), dtype=bool)
+    for f in np.unique(fold):
+        train, test = fold != f, fold == f
+        n = np.bincount(y[train], minlength=N_IMAGES)
+        rate = np.stack([X[train & (y == i)].sum(axis=0) for i in range(N_IMAGES)], axis=1)  # windows x images x units, summed
+        rate = (rate + pseudocount) / (n[None, :, None] + 1)
+        X_test = np.ascontiguousarray(X[test].transpose(1, 0, 2))  # windows x test showings x units
+        for p, units in enumerate(picks):
+            r = rate[:, :, units]
+            score = X_test[:, :, units] @ np.log(r).transpose(0, 2, 1) - r.sum(axis=2)[:, None, :]  # windows x showings x images
+            correct[p][:, test] = score.argmax(axis=2) == y[test]
+    return correct.mean(axis=-1)
+
+
+def lda_accuracy(X, y, fold):
+    """Accuracy for each window, with linear discriminant analysis (notebook 20).
+
+    Unlike nearest-centroid, LDA learns how units vary together: it measures distance to each image's centroid after
+    accounting for the covariance shared by all images, estimated with Ledoit-Wolf shrinkage toward a diagonal so that
+    it stays stable with about 40 training showings per image.
+    """
+    correct = np.zeros(X.shape[1])
+    for f in np.unique(fold):
+        train, test = fold != f, fold == f
+        Z = zscore(X, train)
+        for k in range(X.shape[1]):
+            model = LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto").fit(Z[train, k], y[train])
             correct[k] += (model.predict(Z[test, k]) == y[test]).sum()
     return correct / len(y)
 
